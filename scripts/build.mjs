@@ -81,6 +81,8 @@ const asset = (file) => '/assets/' + file;
 const stylesheets = '<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/headings.css">';
 const button = (href, label, variant = 'primary') =>
   '<a class="button button--' + variant + '" href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a>';
+const whatsappLink = (className, content) =>
+  '<a class="' + className + '" href="https://wa.me/' + whatsapp + '" target="_blank" rel="noopener">' + content + '</a>';
 
 function wordmark(locale) {
   return '<a class="wordmark" href="' + pathFor(locale) + '"><span class="brand-icon" aria-hidden="true">CED</span><span class="brand-name">' + brand + '</span></a>';
@@ -93,7 +95,7 @@ function header(locale, page, t) {
   ).join('');
   return '<header class="site-header"><div class="utility-bar"><div class="wrap utility-inner">' + wordmark(locale) +
     '<span class="utility-description">' + t.brandLine +
-    '</span><a class="utility-whatsapp" href="https://wa.me/' + whatsapp + '">WhatsApp <span>+' + whatsapp + '</span></a>' +
+    '</span>' + whatsappLink('utility-whatsapp', 'WhatsApp <span>+' + whatsapp + '</span>') +
     '<a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + '</a></div></div><div class="wrap header-inner">' +
     '<nav class="site-nav" id="site-nav" aria-label="' + (locale === 'en' ? 'Main navigation' : '主导航') + '">' + navLinks + '</nav>' +
     '<div class="header-actions"><a class="language-link" data-language-switch href="' + pathFor(other, page) + '" lang="' + other + '" hreflang="' + other + '">' + content[other].language + '</a>' +
@@ -114,7 +116,7 @@ function footer(locale, t) {
 function contactDock(locale) {
   const label = locale === 'en' ? 'Contact' : '联系';
   return '<aside class="contact-dock" aria-label="' + label + '">' +
-    '<a class="dock-wa" href="https://wa.me/' + whatsapp + '">WhatsApp</a>' +
+    whatsappLink('dock-wa', 'WhatsApp') +
     '<details><summary>' + label + ' <span aria-hidden="true">＋</span></summary><div class="dock-links">' +
     '<a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + '</a>' +
     (facebook ? '<a href="' + escapeHtml(facebook) + '">Facebook</a>' : '') +
@@ -348,7 +350,7 @@ function contact(locale, t) {
   const config = email ? ' data-contact-email="' + escapeHtml(email) + '"' : '';
   const channels = '<div class="button-row">' +
     (email ? button('mailto:' + email, c.emailContact, 'dark-outline') : '') +
-    (whatsapp ? button('https://wa.me/' + whatsapp, c.whatsapp, 'dark-outline') : '') + '</div>';
+    (whatsapp ? whatsappLink('button button--dark-outline', escapeHtml(c.whatsapp)) : '') + '</div>';
   return lead(c) + '<section class="section wrap inquiry-layout"><div><h2 class="heading-2">' + c.formTitle + '</h2><p>' + c.note + '</p>' +
     channels + '</div><div><noscript><p>' + c.noScript + '</p></noscript><form class="inquiry-form" method="post" data-inquiry' +
     config + ' data-subject="' + escapeHtml(c.briefLabel) + '">' +
