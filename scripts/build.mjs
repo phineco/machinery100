@@ -307,11 +307,13 @@ function manufacturing(locale, t) {
   const gallery = (items, title) =>
     '<section class="gallery-section"><h2 class="heading-2">' + title + '</h2>' + photoGallery(locale, items) + '</section>';
   return lead(topic) +
-    '<section class="section wrap tour-section"><figure class="tour-figure"><img src="' + asset('tour-poster.webp') +
-    '" loading="lazy" decoding="async" alt="' + t.photoCredit + '"><div class="video-slot" data-video-slot hidden></div></figure>' +
-    '<div><h2 class="heading-2">' + topic.tourTitle + '</h2><p>' + topic.tourNote + '</p><button type="button" class="button button--dark" data-video="' +
+    '<section class="section wrap tour-section"><div class="tour-copy"><h2 class="heading-2">' + topic.tourTitle + '</h2><p>' + topic.tourNote + '</p>' +
+    '<noscript><a href="' + asset('workshop-tour.mp4') + '">' + topic.videoFallback + '</a></noscript></div>' +
+    '<figure class="tour-figure"><img src="' + asset('tour-poster.webp') +
+    '" width="544" height="680" loading="lazy" decoding="async" alt="' + t.photoCredit + '">' +
+    '<button type="button" class="button button--dark tour-play" data-video="' +
     asset('workshop-tour.mp4') + '" data-video-label="' + topic.videoLabel + '" hidden>' + topic.play + '</button>' +
-    '<noscript><a href="' + asset('workshop-tour.mp4') + '">' + topic.videoFallback + '</a></noscript></div></section>' +
+    '<div class="video-slot" data-video-slot hidden></div></figure></section>' +
     '<div class="section wrap gallery-stack">' +
     gallery(equipment, topic.equipmentTitle) +
     gallery(workshop, topic.workshopTitle) + '</div>' +
