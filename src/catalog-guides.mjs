@@ -1,7 +1,6 @@
 export const catalogGuides = {
   M02: {
     slug: 'mini-excavators-1-2t',
-    image: 'mini-excavator-small.webp',
     related: ['A01', 'A25'],
     en: [
       'A 1–2 t mini excavator is a starting point for trenching, landscaping and work with limited access. Compare actual machine width with your narrowest gate or passage.',

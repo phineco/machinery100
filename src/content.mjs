@@ -10,7 +10,8 @@ export const content = {
       all: 'All', category: 'Category', weight: 'Excavator weight class', travel: 'Travel',
       travelLabels: { tracked: 'Tracked', wheeled: 'Wheeled', 'walk-behind': 'Walk-behind' },
       noResults: 'No categories match these filters. Choose All to clear a filter.',
-      details: 'Selection guide', related: 'Related categories'
+      details: 'Selection guide', related: 'Related categories',
+      imageNote: 'Images show product types. Confirm the actual configuration and fit when requesting a quote.'
     },
     skip: 'Skip to content',
     brandLine: 'Compact machines, attachments and spare parts',
@@ -208,7 +209,8 @@ export const content = {
       all: '全部', category: '品类', weight: '挖掘机吨位', travel: '行走方式',
       travelLabels: { tracked: '履带式', wheeled: '轮式', 'walk-behind': '手扶式' },
       noResults: '没有符合条件的品类。可选择「全部」清除对应筛选。',
-      details: '选型说明', related: '相关品类'
+      details: '选型说明', related: '相关品类',
+      imageNote: '图片为品类示意，实际配置与适配信息请在询价时确认。'
     },
     skip: '跳到正文',
     brandLine: '小微工程机械、属具与配件采购',

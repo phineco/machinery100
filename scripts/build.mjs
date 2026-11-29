@@ -13,9 +13,20 @@ const catalog = JSON.parse(await readFile(new URL('../src/catalog.json', import.
 const groups = JSON.parse(await readFile(new URL('../src/catalog-groups.json', import.meta.url), 'utf8'));
 const entries = Object.entries(catalog).flatMap(([type, items]) => items.map((item) => ({ ...item, type })));
 const itemsById = new Map(entries.map((item) => [item.id, item]));
+const localCatalogImage = /^\/assets\/catalog\/[a-z0-9-]+\.(?:avif|jpe?g|png|webp)$/;
 if (itemsById.size !== entries.length || entries.some((item) =>
   !/^[MAS]\d{2}$/.test(item.id) || !item.en?.trim() || !item['zh-CN']?.trim() || !groups[item.group])) {
   throw new Error('Catalog entries must have unique IDs, bilingual names and a valid group');
+}
+for (const { id, imageUrl } of entries) {
+  if (imageUrl === undefined || localCatalogImage.test(imageUrl)) continue;
+  try {
+    const external = new URL(imageUrl);
+    if (external.protocol === 'https:' && !external.username && !external.password) continue;
+  } catch {
+    // Report the catalog item that needs correction.
+  }
+  throw new Error('Invalid imageUrl for catalog item ' + id + '. Use /assets/catalog/ or a public HTTPS image URL.');
 }
 
 const locales = Object.keys(content);
@@ -209,6 +220,13 @@ function itemActions(locale, item) {
     t.purchase.add + '</button></div>';
 }
 
+function catalogImage(locale, item, lazy = false) {
+  if (!item.imageUrl) return '';
+  return '<img class="category-image" src="' + escapeHtml(item.imageUrl) +
+    '" width="768" height="576" decoding="async"' + (lazy ? ' loading="lazy"' : '') +
+    ' alt="' + escapeHtml(item[locale]) + '">';
+}
+
 function sourcing(locale, page, t) {
   const topic = t[page];
   const items = entries.filter((item) => item.type === page);
@@ -224,10 +242,8 @@ function sourcing(locale, page, t) {
   const cards = items.map((item) => {
     const guide = catalogGuides[item.id];
     const category = groups[item.group][locale];
-    const photo = guide?.image ? '<img class="category-image" src="' + asset(guide.image) +
-      '" width="600" height="400" loading="lazy" alt="' + escapeHtml(t.home.caption) + '">' : '';
     return '<li id="' + item.id + '" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
-      '" data-weight-band="' + (item.weightBand ?? '') + '">' + photo + '<div class="category-card">' +
+      '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
       '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + escapeHtml(item[locale]) + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
       (guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + t.purchase.details + ' →</a>' : '') +
@@ -235,6 +251,7 @@ function sourcing(locale, page, t) {
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
     '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +
+    '<p class="catalog-image-note">' + t.purchase.imageNote + '</p>' +
     '<form class="catalog-filters" data-filters hidden>' + filters + '<output aria-live="polite">' +
     items.length + ' / ' + items.length + '</output></form><ul class="category-list">' + cards + '</ul>' +
     '<p class="filter-empty" data-filter-empty hidden>' + t.purchase.noResults + '</p></section>' +
@@ -244,8 +261,8 @@ function sourcing(locale, page, t) {
 function guidePage(locale, item, t) {
   const guide = catalogGuides[item.id];
   const [intro, ...facts] = guide[locale];
-  const photo = guide.image ? '<figure><img src="' + asset(guide.image) + '" width="600" height="400" alt="' +
-    t.home.caption + '"><figcaption>' + t.home.caption + '</figcaption></figure>' : '';
+  const photo = item.imageUrl ? '<figure>' + catalogImage(locale, item) +
+    '<figcaption>' + t.purchase.imageNote + '</figcaption></figure>' : '';
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, item.type, item[locale]) +
     '<div class="guide-layout"><div><h1 class="heading-1">' + escapeHtml(item[locale]) + '</h1><p class="catalog-intro">' + intro +
     '</p><dl>' + facts.map(([label, value]) => '<div><dt>' + escapeHtml(label) + '</dt><dd>' +
@@ -368,7 +385,9 @@ async function render() {
   await Promise.all([
     ...Object.values(capabilityImages).map(({ file }) => access(join(root, 'src/assets', file))),
     ...workshop.map(({ file }) => access(join(root, 'src/assets', file))),
-    ...equipment.map(({ file }) => access(join(root, 'src/assets', file)))
+    ...equipment.map(({ file }) => access(join(root, 'src/assets', file))),
+    ...entries.filter(({ imageUrl }) => localCatalogImage.test(imageUrl))
+      .map(({ imageUrl }) => access(join(root, 'src', imageUrl.slice(1))))
   ]);
   await mkdir(dist, { recursive: true });
   await cp(join(root, 'src/assets'), join(dist, 'assets'), { recursive: true });
@@ -396,7 +415,8 @@ async function render() {
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     (siteUrl ? locales.flatMap((lang) => Object.keys(routes).map((key) => '<url><loc>' + siteUrl + pathFor(lang, key) + '</loc></url>')).join('\n') : '') +
     '</urlset>\n');
-  console.log('Built ' + locales.length * Object.keys(routes).length + ' pages into dist/ with ' + (await readdir(join(dist, 'assets'))).length + ' assets.');
+  const assets = await readdir(join(dist, 'assets'), { recursive: true, withFileTypes: true });
+  console.log('Built ' + locales.length * Object.keys(routes).length + ' pages into dist/ with ' + assets.filter((entry) => entry.isFile()).length + ' assets.');
 }
 
 await render();

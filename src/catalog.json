@@ -9,7 +9,9 @@
       "weightBand": "0.8–1",
       "aliases": [
         "mini excavator 1 ton"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m01.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M01"
     },
     {
       "id": "M02",
@@ -20,7 +22,9 @@
       "weightBand": "1–2",
       "aliases": [
         "1.5 ton mini excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m02.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M02"
     },
     {
       "id": "M03",
@@ -31,7 +35,9 @@
       "weightBand": "2–3",
       "aliases": [
         "2 ton mini excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m03.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M03"
     },
     {
       "id": "M04",
@@ -42,7 +48,9 @@
       "weightBand": "3–5",
       "aliases": [
         "3.5 ton mini excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m04.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M04"
     },
     {
       "id": "M05",
@@ -53,7 +61,9 @@
       "weightBand": "5–8",
       "aliases": [
         "8 ton excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m05.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M05"
     },
     {
       "id": "M06",
@@ -63,7 +73,9 @@
       "travel": "wheeled",
       "aliases": [
         "skid steer loader for sale"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m06.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M06"
     },
     {
       "id": "M07",
@@ -73,7 +85,9 @@
       "travel": "tracked",
       "aliases": [
         "tracked skid steer"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m07.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M07"
     },
     {
       "id": "M08",
@@ -83,7 +97,9 @@
       "travel": "wheeled",
       "aliases": [
         "mini wheel loader 5 ton"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m08.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M08"
     },
     {
       "id": "M09",
@@ -93,7 +109,9 @@
       "travel": "wheeled",
       "aliases": [
         "mini forklift for construction"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m09.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M09"
     },
     {
       "id": "M10",
@@ -103,7 +121,9 @@
       "travel": "walk-behind",
       "aliases": [
         "walk behind roller compactor"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m10.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M10"
     },
     {
       "id": "M11",
@@ -113,7 +133,9 @@
       "travel": "wheeled",
       "aliases": [
         "ride on road roller"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/m11.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M11"
     }
   ],
   "attachments": [
@@ -124,7 +146,9 @@
       "group": "digging",
       "aliases": [
         "excavator bucket for sale"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a01.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A01"
     },
     {
       "id": "A02",
@@ -133,7 +157,9 @@
       "group": "digging",
       "aliases": [
         "tilting grading bucket"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a02.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A02"
     },
     {
       "id": "A03",
@@ -142,7 +168,9 @@
       "group": "digging",
       "aliases": [
         "ditch cleaning bucket"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a03.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A03"
     },
     {
       "id": "A04",
@@ -151,7 +179,9 @@
       "group": "digging",
       "aliases": [
         "pallet forks for skid steer"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a04.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A04"
     },
     {
       "id": "A05",
@@ -160,7 +190,9 @@
       "group": "digging",
       "aliases": [
         "excavator log grapple"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a05.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A05"
     },
     {
       "id": "A06",
@@ -169,7 +201,9 @@
       "group": "digging",
       "aliases": [
         "hydraulic thumb for excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a06.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A06"
     },
     {
       "id": "A07",
@@ -178,7 +212,9 @@
       "group": "digging",
       "aliases": [
         "excavator ripper"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a07.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A07"
     },
     {
       "id": "A08",
@@ -187,7 +223,9 @@
       "group": "breaking",
       "aliases": [
         "hydraulic breaker 20 ton"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a08.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A08"
     },
     {
       "id": "A09",
@@ -196,7 +234,9 @@
       "group": "breaking",
       "aliases": [
         "excavator hydraulic shear"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a09.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A09"
     },
     {
       "id": "A10",
@@ -205,7 +245,9 @@
       "group": "breaking",
       "aliases": [
         "concrete pulverizer attachment"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a10.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A10"
     },
     {
       "id": "A11",
@@ -214,7 +256,9 @@
       "group": "breaking",
       "aliases": [
         "excavator rotator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a11.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A11"
     },
     {
       "id": "A12",
@@ -223,7 +267,9 @@
       "group": "drilling",
       "aliases": [
         "excavator auger drive"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a12.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A12"
     },
     {
       "id": "A13",
@@ -232,7 +278,9 @@
       "group": "drilling",
       "aliases": [
         "trencher attachment for excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a13.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A13"
     },
     {
       "id": "A14",
@@ -241,7 +289,9 @@
       "group": "drilling",
       "aliases": [
         "tree planting auger"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a14.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A14"
     },
     {
       "id": "A15",
@@ -250,7 +300,9 @@
       "group": "maintenance",
       "aliases": [
         "skid steer angle broom"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a15.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A15"
     },
     {
       "id": "A16",
@@ -259,7 +311,9 @@
       "group": "maintenance",
       "aliases": [
         "skid steer snow blower"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a16.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A16"
     },
     {
       "id": "A17",
@@ -268,7 +322,9 @@
       "group": "maintenance",
       "aliases": [
         "skid steer sweeper"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a17.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A17"
     },
     {
       "id": "A18",
@@ -277,7 +333,9 @@
       "group": "maintenance",
       "aliases": [
         "flail mower for excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a18.webp",
+      "imageSource": "https://digga.com/flail-mower"
     },
     {
       "id": "A19",
@@ -286,7 +344,9 @@
       "group": "maintenance",
       "aliases": [
         "dust suppression water sprayer"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a19.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A19"
     },
     {
       "id": "A20",
@@ -295,7 +355,9 @@
       "group": "compaction",
       "aliases": [
         "hydraulic compactor attachment"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a20.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A20"
     },
     {
       "id": "A21",
@@ -304,7 +366,9 @@
       "group": "compaction",
       "aliases": [
         "compactor wheel for excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a21.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A21"
     },
     {
       "id": "A22",
@@ -313,7 +377,9 @@
       "group": "compaction",
       "aliases": [
         "dozer blade for skid steer"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a22.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A22"
     },
     {
       "id": "A23",
@@ -322,7 +388,9 @@
       "group": "compaction",
       "aliases": [
         "grader blade attachment"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a23.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A23"
     },
     {
       "id": "A24",
@@ -331,7 +399,9 @@
       "group": "coupling",
       "aliases": [
         "mechanical quick coupler"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a24.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A24"
     },
     {
       "id": "A25",
@@ -340,7 +410,9 @@
       "group": "coupling",
       "aliases": [
         "hydraulic quick coupler excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a25.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A25"
     },
     {
       "id": "A26",
@@ -349,7 +421,9 @@
       "group": "coupling",
       "aliases": [
         "tilt quick coupler"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a26.webp",
+      "imageSource": "https://www.amiattachments.com/product/power-tilt-hydraulic-pin-grab-coupler/"
     },
     {
       "id": "A27",
@@ -358,7 +432,9 @@
       "group": "specialty",
       "aliases": [
         "screening bucket for excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a27.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A27"
     },
     {
       "id": "A28",
@@ -367,7 +443,9 @@
       "group": "specialty",
       "aliases": [
         "excavator milling attachment"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a28.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A28"
     },
     {
       "id": "A29",
@@ -376,7 +454,9 @@
       "group": "specialty",
       "aliases": [
         "long reach excavator boom"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/a29.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/a/A29"
     }
   ],
   "parts": [
@@ -387,7 +467,9 @@
       "group": "hydraulics",
       "aliases": [
         "hydraulic hose assembly"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s01.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S01"
     },
     {
       "id": "S02",
@@ -396,7 +478,9 @@
       "group": "hydraulics",
       "aliases": [
         "hydraulic fittings"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s02.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S02"
     },
     {
       "id": "S03",
@@ -405,7 +489,9 @@
       "group": "hydraulics",
       "aliases": [
         "excavator seal kit"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s03.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S03"
     },
     {
       "id": "S04",
@@ -414,7 +500,9 @@
       "group": "hydraulics",
       "aliases": [
         "excavator hydraulic cylinder"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s04.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S04"
     },
     {
       "id": "S05",
@@ -423,7 +511,9 @@
       "group": "hydraulics",
       "aliases": [
         "excavator hydraulic pump"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s05.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S05"
     },
     {
       "id": "S06",
@@ -432,7 +522,9 @@
       "group": "hydraulics",
       "aliases": [
         "excavator travel motor"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s06.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S06"
     },
     {
       "id": "S07",
@@ -441,7 +533,9 @@
       "group": "hydraulics",
       "aliases": [
         "excavator control valve"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s07.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S07"
     },
     {
       "id": "S08",
@@ -450,7 +544,9 @@
       "group": "engine",
       "aliases": [
         "excavator filter element"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s08.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S08"
     },
     {
       "id": "S09",
@@ -459,7 +555,9 @@
       "group": "engine",
       "aliases": [
         "excavator belt"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s09.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S09"
     },
     {
       "id": "S10",
@@ -468,7 +566,9 @@
       "group": "engine",
       "aliases": [
         "diesel injector excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s10.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S10"
     },
     {
       "id": "S11",
@@ -477,7 +577,9 @@
       "group": "engine",
       "aliases": [
         "engine gasket kit"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s11.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S11"
     },
     {
       "id": "S12",
@@ -486,7 +588,9 @@
       "group": "engine",
       "aliases": [
         "excavator water pump"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s12.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S12"
     },
     {
       "id": "S13",
@@ -495,7 +599,9 @@
       "group": "undercarriage",
       "aliases": [
         "track shoe excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s13.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S13"
     },
     {
       "id": "S14",
@@ -504,7 +610,9 @@
       "group": "undercarriage",
       "aliases": [
         "track roller excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s14.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S14"
     },
     {
       "id": "S15",
@@ -513,7 +621,9 @@
       "group": "undercarriage",
       "aliases": [
         "carrier roller"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s15.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S15"
     },
     {
       "id": "S16",
@@ -522,7 +632,9 @@
       "group": "undercarriage",
       "aliases": [
         "idler excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s16.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S16"
     },
     {
       "id": "S17",
@@ -531,7 +643,9 @@
       "group": "undercarriage",
       "aliases": [
         "sprocket excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s17.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S17"
     },
     {
       "id": "S18",
@@ -540,7 +654,9 @@
       "group": "undercarriage",
       "aliases": [
         "track chain assembly"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s18.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S18"
     },
     {
       "id": "S19",
@@ -549,7 +665,9 @@
       "group": "drive",
       "aliases": [
         "slewing bearing excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s19.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S19"
     },
     {
       "id": "S20",
@@ -558,7 +676,9 @@
       "group": "drive",
       "aliases": [
         "slewing drive"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s20.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S20"
     },
     {
       "id": "S21",
@@ -567,7 +687,9 @@
       "group": "drive",
       "aliases": [
         "travel gearbox excavator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s21.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S21"
     },
     {
       "id": "S22",
@@ -576,7 +698,9 @@
       "group": "drive",
       "aliases": [
         "excavator driveshaft"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s22.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S22"
     },
     {
       "id": "S23",
@@ -585,7 +709,9 @@
       "group": "wear",
       "aliases": [
         "excavator bucket teeth"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s23.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S23"
     },
     {
       "id": "S24",
@@ -594,7 +720,9 @@
       "group": "wear",
       "aliases": [
         "bucket tooth pin"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s24.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S24"
     },
     {
       "id": "S25",
@@ -603,7 +731,9 @@
       "group": "wear",
       "aliases": [
         "excavator pin and bushing"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s25.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S25"
     },
     {
       "id": "S26",
@@ -612,7 +742,9 @@
       "group": "wear",
       "aliases": [
         "cutting edge bucket"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s26.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S26"
     },
     {
       "id": "S27",
@@ -621,7 +753,9 @@
       "group": "electrical",
       "aliases": [
         "excavator wiring harness"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s27.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S27"
     },
     {
       "id": "S28",
@@ -630,7 +764,9 @@
       "group": "electrical",
       "aliases": [
         "excavator sensor"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s28.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S28"
     },
     {
       "id": "S29",
@@ -639,7 +775,9 @@
       "group": "electrical",
       "aliases": [
         "excavator work lamp"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s29.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S29"
     },
     {
       "id": "S30",
@@ -648,7 +786,9 @@
       "group": "electrical",
       "aliases": [
         "excavator instrument panel"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s30.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S30"
     },
     {
       "id": "S31",
@@ -657,7 +797,9 @@
       "group": "tool-parts",
       "aliases": [
         "hydraulic breaker chisel"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s31.webp",
+      "imageSource": "https://www.bighammerco.net/products/okada-orv800s-points-and-chisels"
     },
     {
       "id": "S32",
@@ -666,7 +808,9 @@
       "group": "tool-parts",
       "aliases": [
         "breaker seal kit"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s32.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S32"
     },
     {
       "id": "S33",
@@ -675,7 +819,9 @@
       "group": "tool-parts",
       "aliases": [
         "breaker accumulator"
-      ]
+      ],
+      "imageUrl": "/assets/catalog/s33.webp",
+      "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/s/S33"
     }
   ]
 }

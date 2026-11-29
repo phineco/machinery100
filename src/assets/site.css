@@ -260,13 +260,14 @@ p { margin: 0; }
 .catalog-page { padding-block: clamp(24px, 4.5vw, 65px) 0; }
 .breadcrumb { margin-bottom: clamp(18px, 3vw, 38px); color: var(--muted); font-size: .87rem; }
 .catalog-intro { max-width: 68ch; margin-block: .8rem 1.5rem; color: var(--muted); }
+.catalog-image-note { margin: -12px 0 16px; font-size: .9rem; }
 .catalog-filters { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: end; }
 .catalog-filters label { display: grid; font-size: .88rem; gap: .22rem; }
 .catalog-filters select { min-height: 44px; max-width: 100%; border: 1px solid var(--control-line); border-radius: 4px; color: var(--ink); background: var(--white); padding: .45rem; }
 .catalog-filters output { margin: 0 0 .6rem auto; color: var(--muted); font-size: .88rem; }
 .category-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap: 14px; }
 .category-list li { border-radius: 6px; overflow: clip; scroll-margin-block: 1rem; }
-.category-list .category-image { width: 100%; height: auto; }
+.category-image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--mist); }
 .category-list .category-card { display: grid; gap: .65rem; padding: 1rem; }
 .category-card p, .guide-layout figcaption { color: var(--muted); font-size: .85rem; }
 .category-card a.text-link { display: inline; padding: 0; justify-self: start; }
