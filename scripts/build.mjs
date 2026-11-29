@@ -97,8 +97,8 @@ function header(locale, page, t) {
     '<a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + '</a></div></div><div class="wrap header-inner">' +
     '<nav class="site-nav" id="site-nav" aria-label="' + (locale === 'en' ? 'Main navigation' : '主导航') + '">' + navLinks + '</nav>' +
     '<div class="header-actions"><a class="language-link" data-language-switch href="' + pathFor(other, page) + '" lang="' + other + '" hreflang="' + other + '">' + content[other].language + '</a>' +
-    '<a class="header-search" href="' + pathFor(locale) + '#catalog-search">' +
-    (locale === 'en' ? 'Search' : '搜索') + '</a><a class="header-list" href="' + pathFor(locale, 'contact') + '#quote-list">' +
+    '<a class="header-search" href="' + pathFor(locale, t.search[page] ? page : 'home') + '#catalog-search">' +
+    t.search.action + '</a><a class="header-list" href="' + pathFor(locale, 'contact') + '#quote-list">' +
     t.purchase.list + '<span data-quote-count></span></a>' + button(contactFor(locale), t.request) +
     '</div></div></header>';
 }
@@ -189,24 +189,30 @@ function homeInquiries(locale, t) {
     button(contactFor(locale), t.request) + '</div><div class="buyer-grid">' + audiences + '</div></div></section>';
 }
 
-function home(locale, t) {
-  const results = entries.map((item) => '<li data-search-name="' +
+function catalogSearch(locale, t, page, searchableItems) {
+  const { label, placeholder, terms } = t.search[page];
+  const isHome = page === 'home';
+  const results = searchableItems.map((item) => '<li data-search-id="' + item.id + '" data-search-name="' +
     escapeHtml([item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
       ...(item.verifiedCrossReferences ?? []), ...(item.models ?? [])].filter(Boolean).join(' ')) + '"><a href="' +
-    itemPath(locale, item) + '">' + escapeHtml(item[locale]) + '</a></li>').join('');
-  const shortcuts = t.home.searchTerms.map((term) =>
+    (isHome ? itemPath(locale, item) : '#' + item.id) + '">' + escapeHtml(item[locale]) + '</a></li>').join('');
+  const shortcuts = terms.map((term) =>
     '<button type="button" data-search-term="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>'
   ).join('');
+  return '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search hidden>' +
+    '<label for="catalog-query">' + escapeHtml(label) + '</label>' +
+    '<div class="search-field"><div class="search-bar"><input type="search" id="catalog-query" autocomplete="off" required maxlength="100"' +
+    ' aria-controls="catalog-search-results" placeholder="' + escapeHtml(placeholder) + '">' +
+    '<button type="submit" class="button button--primary">' + t.search.action + '</button></div>' +
+    '<div class="search-results" id="catalog-search-results" hidden><ul>' + results + '</ul><p data-no-match>' + t.search.empty +
+    ' <a href="' + contactFor(locale, isHome ? 'parts' : page) + '">' + t.search.inquire + '</a></p></div></div>' +
+    '<div class="search-shortcuts">' + shortcuts + '</div></form>';
+}
+
+function home(locale, t) {
   return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1 class="heading-1 heading--home-hero">' +
     escapeHtml(t.home.headline) + '</h1><p class="hero-intro">' + escapeHtml(t.home.intro) + '</p>' +
-    '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search hidden>' +
-    '<label for="catalog-query">' + escapeHtml(t.home.search) + '</label>' +
-    '<div class="search-field"><div class="search-bar"><input type="search" id="catalog-query" autocomplete="off" required maxlength="100"' +
-    ' placeholder="' + escapeHtml(t.home.placeholder) + '">' +
-    '<button type="submit" class="button button--primary">' + t.home.searchAction + '</button></div>' +
-    '<div class="search-results" hidden><ul>' + results + '</ul><p data-no-match>' + t.home.empty +
-    ' <a href="' + contactFor(locale, 'parts') + '">' + t.home.inquire + '</a></p></div></div>' +
-    '<div class="search-shortcuts">' + shortcuts + '</div></form>' +
+    catalogSearch(locale, t, 'home', entries) +
     '<div class="hero-links"><a href="#catalog" class="text-link">' + t.home.sourcing + ' ↓</a>' +
     button(contactFor(locale), t.request, 'outline') +
     '</div></div><figure class="hero-photo"><img src="' + asset('mini-excavator.webp') +
@@ -258,7 +264,7 @@ function sourcing(locale, page, t) {
   const cards = items.map((item) => {
     const guide = catalogGuides[item.id];
     const category = groups[item.group][locale];
-    return '<li id="' + item.id + '" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
+    return '<li id="' + item.id + '" tabindex="-1" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
       '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + escapeHtml(item[locale]) + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
@@ -268,6 +274,7 @@ function sourcing(locale, page, t) {
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
     '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +
     '<p class="catalog-image-note">' + t.purchase.imageNote + '</p>' +
+    catalogSearch(locale, t, page, items) +
     '<form class="catalog-filters" data-filters hidden>' + filters + '<output aria-live="polite">' +
     items.length + ' / ' + items.length + '</output></form><ul class="category-list">' + cards + '</ul>' +
     '<p class="filter-empty" data-filter-empty hidden>' + t.purchase.noResults + '</p></section>' +

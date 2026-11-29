@@ -1,22 +1,5 @@
 import { inquiryLimits, inquiryMessage, prepareInquiry } from './inquiry-payload.js';
 
-const filters = document.querySelector('[data-filters]');
-if (filters) {
-  const categories = [...document.querySelectorAll('.category-list > li')];
-  const fields = [...filters.querySelectorAll('select')];
-  const feedback = filters.querySelector('output');
-  const empty = document.querySelector('[data-filter-empty]');
-  filters.hidden = false;
-  filters.addEventListener('change', () => {
-    for (const card of categories) {
-      card.hidden = !fields.every((field) => !field.value || card.dataset[field.name] === field.value);
-    }
-    const visible = categories.filter((card) => !card.hidden).length;
-    feedback.value = visible + ' / ' + categories.length;
-    empty.hidden = visible > 0;
-  });
-}
-
 const lookup = document.getElementById('inquiry-items');
 const items = lookup ? JSON.parse(lookup.textContent) : {};
 const quoteList = new Map();
@@ -61,35 +44,65 @@ for (const button of document.querySelectorAll('[data-add-quote]')) {
 
 const catalogSearch = document.querySelector('[data-catalog-search]');
 if (catalogSearch) {
+  const filters = document.querySelector('[data-filters]');
+  const fields = [...(filters?.querySelectorAll('select') ?? [])];
+  const feedback = filters?.querySelector('output');
+  const filterEmpty = document.querySelector('[data-filter-empty]');
   const query = catalogSearch.querySelector('input');
   const results = catalogSearch.querySelector('.search-results');
-  const rows = [...results.querySelectorAll('li')];
   const empty = results.querySelector('[data-no-match]');
   const inquiryLink = empty.querySelector('a');
   const inquiryUrl = new URL(inquiryLink.href);
-  function filterCategories() {
+  const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-');
+  const compact = (value) => value.replace(/[\s-]/g, '');
+  const rows = [...results.querySelectorAll('[data-search-id]')].map((row) => {
+    const name = normalize(row.dataset.searchName);
+    return {
+      row, name, compactName: compact(name), link: row.querySelector('a'),
+      card: filters ? document.getElementById(row.dataset.searchId) : null
+    };
+  });
+  let matchingLinks = [];
+
+  function updateSearch(openResults = false) {
     const term = query.value.trim();
-    const words = term.toLowerCase().split(/\s+/);
-    const normalized = term.toLowerCase().replace(/[\s-]/g, '');
-    const canNormalize = normalized && /[0-9]/.test(normalized);
-    let count = 0;
-    for (const row of rows) {
-      const name = row.dataset.searchName.toLowerCase();
-      row.hidden = !words.every((word) => name.includes(word)) &&
-        !(canNormalize && name.replace(/[\s-]/g, '').includes(normalized));
-      if (!row.hidden) count++;
+    const normalTerm = normalize(term);
+    const words = normalTerm.split(/\s+/);
+    const compactTerm = compact(normalTerm);
+    const canMatchCompact = /[0-9]/.test(compactTerm);
+    const selected = fields.filter((field) => field.value);
+    matchingLinks = [];
+    for (const { row, name, compactName, link, card } of rows) {
+      const matchesText = words.every((word) => name.includes(word)) ||
+        (canMatchCompact && compactName.includes(compactTerm));
+      const matchesFilters = !card || selected.every((field) => card.dataset[field.name] === field.value);
+      const visible = matchesText && matchesFilters;
+      row.hidden = !visible;
+      if (card) card.hidden = !visible;
+      if (visible) matchingLinks.push(link);
     }
-    empty.hidden = count > 0;
+    if (feedback) {
+      const total = matchingLinks.length + ' / ' + rows.length;
+      if (feedback.value !== total) feedback.value = total;
+      filterEmpty.hidden = matchingLinks.length > 0;
+    }
+    empty.hidden = matchingLinks.length > 0;
     inquiryUrl.searchParams.set('q', term);
     inquiryLink.href = inquiryUrl.href;
-    results.hidden = !term;
+    results.hidden = !openResults || !term;
   }
   catalogSearch.hidden = false;
-  query.addEventListener('input', filterCategories);
-  query.addEventListener('focus', filterCategories);
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('change', () => updateSearch());
+  }
+  updateSearch();
+  query.addEventListener('input', () => updateSearch(true));
+  query.addEventListener('focus', () => updateSearch(true));
+
   function focusFirstResult() {
-    filterCategories();
-    if (!results.hidden) (results.querySelector('li:not([hidden]) a') ?? inquiryLink).focus();
+    updateSearch(true);
+    if (!results.hidden) (matchingLinks[0] ?? inquiryLink).focus();
   }
   catalogSearch.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -109,14 +122,23 @@ if (catalogSearch) {
   catalogSearch.addEventListener('focusout', (event) => {
     if (!catalogSearch.contains(event.relatedTarget)) results.hidden = true;
   });
+  results.addEventListener('click', (event) => {
+    if (event.target.closest('a')) results.hidden = true;
+  });
   catalogSearch.addEventListener('keydown', (event) => {
+    if (event.isComposing || results.hidden) return;
     if (event.key === 'Escape') {
+      event.preventDefault();
       query.focus();
       results.hidden = true;
-    }
-    if (event.key === 'ArrowDown' && event.target === query && !results.hidden) {
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const links = matchingLinks.length ? matchingLinks : [inquiryLink];
+      const index = links.indexOf(event.target);
+      if (event.target !== query && index === -1) return;
       event.preventDefault();
-      focusFirstResult();
+      if (event.key === 'ArrowDown') links[Math.min(index + 1, links.length - 1)].focus();
+      else if (index === 0) query.focus();
+      else if (index > 0) links[index - 1].focus();
     }
   });
 }
