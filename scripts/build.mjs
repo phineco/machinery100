@@ -194,14 +194,17 @@ function homeInquiries(locale, t) {
 function catalogSearch(locale, t, page, searchableItems) {
   const { label, placeholder, terms } = t.search[page];
   const isHome = page === 'home';
-  const results = searchableItems.map((item) => '<li data-search-id="' + item.id + '" data-search-name="' +
-    escapeHtml([item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
-      ...(item.verifiedCrossReferences ?? []), ...(item.models ?? [])].filter(Boolean).join(' ')) + '"><a href="' +
-    (isHome ? itemPath(locale, item) : '#' + item.id) + '">' + escapeHtml(item[locale]) + '</a></li>').join('');
+  const results = searchableItems.map((item) => {
+    const searchTerms = [item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
+      ...(item.verifiedCrossReferences ?? []), ...(item.models ?? [])].filter(Boolean);
+    const href = isHome ? pathFor(locale, item.type) : '#' + item.id;
+    return '<li data-search-id="' + item.id + '" data-search-terms="' + escapeHtml(JSON.stringify(searchTerms)) +
+      '"><a href="' + href + '">' + escapeHtml(item[locale]) + '</a></li>';
+  }).join('');
   const shortcuts = terms.map((term) =>
     '<button type="button" data-search-term="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>'
   ).join('');
-  return '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search hidden>' +
+  return '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search="' + page + '" hidden>' +
     '<div class="search-heading"><label for="catalog-query">' + escapeHtml(label) + '</label>' +
     '<button type="reset" class="button button--outline" aria-label="' + escapeHtml(isHome ? t.search.resetSearch : t.search.resetFilters) + '">' +
     escapeHtml(t.search.reset) + '</button></div>' +

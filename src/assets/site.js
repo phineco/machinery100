@@ -44,6 +44,7 @@ for (const button of document.querySelectorAll('[data-add-quote]')) {
 
 const catalogSearch = document.querySelector('[data-catalog-search]');
 if (catalogSearch) {
+  const isHome = catalogSearch.dataset.catalogSearch === 'home';
   const filters = document.querySelector('[data-filters]');
   const fields = [...(filters?.querySelectorAll('select') ?? [])];
   const feedback = filters?.querySelector('output');
@@ -53,12 +54,14 @@ if (catalogSearch) {
   const empty = results.querySelector('[data-no-match]');
   const inquiryLink = empty.querySelector('a');
   const inquiryUrl = new URL(inquiryLink.href);
-  const normalize = (value) => value.normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-');
+  const normalize = (value) => String(value).normalize('NFKC').toLowerCase()
+    .replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
   const compact = (value) => value.replace(/[\s-]/g, '');
   const rows = [...results.querySelectorAll('[data-search-id]')].map((row) => {
-    const name = normalize(row.dataset.searchName);
+    const terms = JSON.parse(row.dataset.searchTerms).map(normalize);
+    const name = terms.join(' ');
     return {
-      row, name, compactName: compact(name), link: row.querySelector('a'),
+      row, terms, name, compactName: compact(name), link: row.querySelector('a'),
       card: filters ? document.getElementById(row.dataset.searchId) : null
     };
   });
@@ -72,14 +75,25 @@ if (catalogSearch) {
     const canMatchCompact = /[0-9]/.test(compactTerm);
     const selected = fields.filter((field) => field.value);
     matchingLinks = [];
-    for (const { row, name, compactName, link, card } of rows) {
+    let bestLink;
+    let bestRank = -1;
+    for (const { row, terms, name, compactName, link, card } of rows) {
       const matchesText = words.every((word) => name.includes(word)) ||
         (canMatchCompact && compactName.includes(compactTerm));
       const matchesFilters = !card || selected.every((field) => card.dataset[field.name] === field.value);
       const visible = matchesText && matchesFilters;
       row.hidden = !visible;
       if (card) card.hidden = !visible;
-      if (visible) matchingLinks.push(link);
+      if (!visible) continue;
+      matchingLinks.push(link);
+      if (isHome && openResults && term) {
+        const exact = terms.some((value) => value === normalTerm || (canMatchCompact && compact(value) === compactTerm));
+        const rank = exact ? 2 : terms.some((value) => value.includes(normalTerm)) ? 1 : 0;
+        if (rank > bestRank) {
+          bestRank = rank;
+          bestLink = link;
+        }
+      }
     }
     if (feedback) {
       const total = matchingLinks.length + ' / ' + rows.length;
@@ -89,38 +103,47 @@ if (catalogSearch) {
     empty.hidden = matchingLinks.length > 0;
     inquiryUrl.searchParams.set('q', term);
     inquiryLink.href = inquiryUrl.href;
-    results.hidden = !openResults || !term;
+    results.hidden = !openResults || !term || (isHome && matchingLinks.length > 0);
+    return bestLink;
   }
   catalogSearch.hidden = false;
   if (filters) {
+    query.value = (new URLSearchParams(location.search).get('q') ?? '').slice(0, query.maxLength);
     filters.hidden = false;
     filters.addEventListener('change', () => updateSearch());
   }
   updateSearch();
-  query.addEventListener('input', () => updateSearch(true));
-  query.addEventListener('focus', () => updateSearch(true));
+  query.addEventListener('input', () => updateSearch(!isHome));
+  query.addEventListener('focus', () => updateSearch(!isHome));
 
-  function focusFirstResult() {
-    updateSearch(true);
+  function submitSearch() {
+    const bestLink = updateSearch(true);
+    if (bestLink) {
+      const destination = new URL(bestLink.href);
+      destination.searchParams.set('q', query.value.trim());
+      location.assign(destination);
+      return;
+    }
     if (!results.hidden) (matchingLinks[0] ?? inquiryLink).focus();
   }
   catalogSearch.addEventListener('submit', (event) => {
     event.preventDefault();
-    focusFirstResult();
+    submitSearch();
   });
   catalogSearch.addEventListener('reset', (event) => {
     event.preventDefault();
     query.value = '';
     filters?.reset();
-    if (rows.some(({ card }) => card && '#' + card.id === location.hash)) {
-      history.replaceState(history.state, '', location.pathname + location.search);
-    }
+    const url = new URL(location.href);
+    if (filters) url.searchParams.delete('q');
+    if (rows.some(({ card }) => card && '#' + card.id === url.hash)) url.hash = '';
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
     updateSearch();
   });
   for (const shortcut of catalogSearch.querySelectorAll('[data-search-term]')) {
     shortcut.addEventListener('click', () => {
       query.value = shortcut.dataset.searchTerm;
-      focusFirstResult();
+      submitSearch();
     });
   }
   function focusFromHeader() {

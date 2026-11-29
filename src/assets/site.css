@@ -249,6 +249,7 @@ p { margin: 0; }
 .search-shortcuts button { appearance: none; min-height: 28px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); }
 .search-shortcuts button:hover { border-color: var(--copper); }
 .search-results { position: absolute; top: 100%; inset-inline: 0; z-index: 4; max-height: 15rem; overflow-y: auto; background: var(--white); border: 1px solid var(--control-line); box-shadow: var(--surface-shadow); }
+.hero .search-results { position: static; margin-top: 8px; }
 .search-results ul, .category-list { list-style: none; margin: 0; padding: 0; }
 .search-results li a, .category-list a { display: block; padding: .75rem 1rem; text-decoration: none; }
 .search-results li a:hover, .category-list a:hover { background: var(--mist); }
