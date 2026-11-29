@@ -108,6 +108,15 @@ if (catalogSearch) {
     event.preventDefault();
     focusFirstResult();
   });
+  catalogSearch.addEventListener('reset', (event) => {
+    event.preventDefault();
+    query.value = '';
+    filters?.reset();
+    if (rows.some(({ card }) => card && '#' + card.id === location.hash)) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    updateSearch();
+  });
   for (const shortcut of catalogSearch.querySelectorAll('[data-search-term]')) {
     shortcut.addEventListener('click', () => {
       query.value = shortcut.dataset.searchTerm;

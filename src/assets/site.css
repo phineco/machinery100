@@ -236,7 +236,9 @@ p { margin: 0; }
 }
 
 .catalog-search { margin-top: 20px; }
-.catalog-search label { display: block; color: var(--ink); font-weight: 650; margin-bottom: 6px; }
+.search-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.search-heading label { color: var(--ink); font-weight: 650; }
+.search-heading .button { min-height: 34px; padding: .35rem .65rem; }
 .search-field { position: relative; }
 .search-bar { display: flex; gap: 10px; align-items: center; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); box-shadow: var(--surface-shadow); }
 .search-bar:focus-within { border-color: var(--control-line); }

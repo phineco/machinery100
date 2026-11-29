@@ -200,7 +200,9 @@ function catalogSearch(locale, t, page, searchableItems) {
     '<button type="button" data-search-term="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>'
   ).join('');
   return '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search hidden>' +
-    '<label for="catalog-query">' + escapeHtml(label) + '</label>' +
+    '<div class="search-heading"><label for="catalog-query">' + escapeHtml(label) + '</label>' +
+    '<button type="reset" class="button button--outline" aria-label="' + escapeHtml(isHome ? t.search.resetSearch : t.search.resetFilters) + '">' +
+    escapeHtml(t.search.reset) + '</button></div>' +
     '<div class="search-field"><div class="search-bar"><input type="search" id="catalog-query" autocomplete="off" required maxlength="100"' +
     ' aria-controls="catalog-search-results" placeholder="' + escapeHtml(placeholder) + '">' +
     '<button type="submit" class="button button--primary">' + t.search.action + '</button></div>' +

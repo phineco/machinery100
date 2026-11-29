@@ -15,6 +15,9 @@ export const content = {
     },
     search: {
       action: 'Search',
+      reset: 'Reset',
+      resetSearch: 'Reset search',
+      resetFilters: 'Reset search and filters',
       empty: 'No matching category. Send your requirements so we can check availability and fit.',
       inquire: 'Ask about this item',
       home: { label: 'Search the product catalog', placeholder: 'e.g. mini excavator', terms: ['Mini excavator 1–2t', 'Breaker', 'Filters', 'Quick coupler'] },
@@ -220,6 +223,9 @@ export const content = {
     },
     search: {
       action: '搜索',
+      reset: '重置',
+      resetSearch: '重置搜索',
+      resetFilters: '重置搜索和筛选',
       empty: '暂无匹配品类。可提交采购需求，由我们核对适配和供货情况。',
       inquire: '询问此产品',
       home: { label: '搜索产品目录', placeholder: '例如：微型挖掘机', terms: ['1–2 t 微型挖掘机', '破碎锤', '滤芯', '快换接头'] },
