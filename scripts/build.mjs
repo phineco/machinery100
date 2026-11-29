@@ -88,13 +88,13 @@ function wordmark(locale) {
 
 function header(locale, page, t) {
   const other = locale === 'en' ? 'zh-CN' : 'en';
-  const navLinks = navPages.map((key) =>
+  const navLinks = ['home', ...navPages].map((key) =>
     '<a href="' + pathFor(locale, key) + '"' + (page === key ? ' aria-current="page"' : itemsById.get(page)?.type === key ? ' data-current' : '') + '>' + t.nav[key] + '</a>'
   ).join('');
-  return '<header class="site-header"><div class="utility-bar"><div class="wrap utility-inner"><span>' + t.brandLine +
-    '</span><a href="https://wa.me/' + whatsapp + '">WhatsApp <span>+' + whatsapp + '</span></a>' +
+  return '<header class="site-header"><div class="utility-bar"><div class="wrap utility-inner">' + wordmark(locale) +
+    '<span class="utility-description">' + t.brandLine +
+    '</span><a class="utility-whatsapp" href="https://wa.me/' + whatsapp + '">WhatsApp <span>+' + whatsapp + '</span></a>' +
     '<a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + '</a></div></div><div class="wrap header-inner">' +
-    wordmark(locale) +
     '<nav class="site-nav" id="site-nav" aria-label="' + (locale === 'en' ? 'Main navigation' : '主导航') + '">' + navLinks + '</nav>' +
     '<div class="header-actions"><a class="language-link" data-language-switch href="' + pathFor(other, page) + '" lang="' + other + '" hreflang="' + other + '">' + content[other].language + '</a>' +
     '<a class="header-search" href="' + pathFor(locale) + '#catalog-search">' +
