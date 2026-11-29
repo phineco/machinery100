@@ -13,7 +13,7 @@
   --heading-inquiry-list-size: 1.15rem;
 }
 
-h1, h2, h3 {
+.heading-1, .heading-2, .heading-3 {
   margin: 0;
   color: var(--ink);
   font-weight: 650;
@@ -21,16 +21,16 @@ h1, h2, h3 {
   line-height: 1.22;
 }
 
-h1 { font-size: var(--heading-h1-size); line-height: 1.16; }
-h2 { font-size: var(--heading-h2-size); }
-h3 { font-size: var(--heading-h3-size); }
+.heading-1 { font-size: var(--heading-h1-size); line-height: 1.16; }
+.heading-2 { font-size: var(--heading-h2-size); }
+.heading-3 { font-size: var(--heading-h3-size); }
 
 @media (max-width: 800px) {
-  h1 { font-size: var(--heading-h1-mobile-size); }
-  h2 { font-size: var(--heading-h2-mobile-size); }
-  h3 { font-size: var(--heading-h3-mobile-size); }
+  .heading-1 { font-size: var(--heading-h1-mobile-size); }
+  .heading-2 { font-size: var(--heading-h2-mobile-size); }
+  .heading-3 { font-size: var(--heading-h3-mobile-size); }
 }
 
-.capability-card h3, .buyer-card h2, .category-card h2 { font-size: var(--heading-card-size); }
-.guide-related h2 { font-size: var(--heading-related-size); }
-.quote-list h3 { font-size: var(--heading-inquiry-list-size); }
+.heading--card { font-size: var(--heading-card-size); }
+.heading--related { font-size: var(--heading-related-size); }
+.heading--inquiry-list { font-size: var(--heading-inquiry-list-size); }

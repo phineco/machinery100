@@ -119,18 +119,18 @@ function photoGallery(locale, photos) {
 }
 
 function checklist(title, entries) {
-  return '<section class="section wrap list-section"><h2>' + title + '</h2><ul class="detail-list">' +
-    entries.map(([label, description]) => '<li><h3>' + label + '</h3><p>' + description + '</p></li>').join('') +
+  return '<section class="section wrap list-section"><h2 class="heading-2">' + title + '</h2><ul class="detail-list">' +
+    entries.map(([label, description]) => '<li><h3 class="heading-3">' + label + '</h3><p>' + description + '</p></li>').join('') +
     '</ul></section>';
 }
 
 function callToAction(locale, t, type, label = t.request) {
-  return '<section class="section cta-section"><div class="wrap cta-inner"><div><h2>' + t.ctaTitle + '</h2>' +
+  return '<section class="section cta-section"><div class="wrap cta-inner"><div><h2 class="heading-2">' + t.ctaTitle + '</h2>' +
     '<p>' + t.ctaText + '</p></div>' + button(contactFor(locale, type), label) + '</div></section>';
 }
 
 function lead(t, extra = '') {
-  return '<section class="page-lead"><div class="wrap page-lead-inner"><div><h1>' + t.title + '</h1><p>' +
+  return '<section class="page-lead"><div class="wrap page-lead-inner"><div><h1 class="heading-1">' + t.title + '</h1><p>' +
     t.description + '</p>' + extra + '</div></div></section>';
 }
 
@@ -139,10 +139,10 @@ function capabilitySection(locale, topic) {
     const photo = capabilityImages[key];
     return '<article class="capability-card"><img src="' + asset(photo.file) + '" width="' +
       photo.width + '" height="' + photo.height + '" alt="' + escapeHtml(item.alt) + '" loading="lazy" decoding="async">' +
-      '<div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.description) + '</p></div></article>';
+      '<div><h3 class="heading-3 heading--card">' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.description) + '</p></div></article>';
   }).join('');
   return '<section class="section capability-section" id="capabilities" aria-labelledby="capabilities-title"><div class="wrap">' +
-    '<div class="capability-heading"><div><h2 id="capabilities-title">' + escapeHtml(topic.title) +
+    '<div class="capability-heading"><div><h2 class="heading-2" id="capabilities-title">' + escapeHtml(topic.title) +
     '</h2><p>' + escapeHtml(topic.intro) + '</p></div>' +
     button(contactFor(locale), topic.action, 'dark-outline') + '</div>' +
     '<div class="capability-grid">' + cards + '</div></div></section>';
@@ -150,11 +150,11 @@ function capabilitySection(locale, topic) {
 
 function home(locale, t) {
   const tiles = Object.keys(catalog).map((key) =>
-    '<a class="sourcing-tile" href="' + pathFor(locale, key) + '"><h3>' +
+    '<a class="sourcing-tile" href="' + pathFor(locale, key) + '"><h3 class="heading-3">' +
     t[key].title + '</h3><p>' + t[key].description + '</p><span class="text-link">' + (locale === 'en' ? 'Browse categories' : '浏览品类') + ' →</span></a>'
   ).join('');
   const audiences = t.audiences.map((item) =>
-    '<article class="buyer-card"><h2><a href="' + contactFor(locale, item.type) + '">' + item.action +
+    '<article class="buyer-card"><h2 class="heading-2 heading--card"><a href="' + contactFor(locale, item.type) + '">' + item.action +
     '</a></h2><p>' + item.detail + '</p></article>'
   ).join('');
   const results = entries.map((item) => '<li data-search-name="' +
@@ -165,7 +165,7 @@ function home(locale, t) {
     '<button type="button" data-search-term="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>'
   ).join('');
   return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="hero-brand">' + brand +
-    '</div><h1>' + escapeHtml(t.home.headline) + '</h1><p class="hero-intro">' + t.home.intro + '</p>' +
+    '</div><h1 class="heading-1">' + escapeHtml(t.home.headline) + '</h1><p class="hero-intro">' + t.home.intro + '</p>' +
     '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search hidden>' +
     '<div class="search-field"><div class="search-bar"><input type="search" id="catalog-query" autocomplete="off" required maxlength="100"' +
     ' aria-label="' + escapeHtml(t.home.search) + '" placeholder="' + escapeHtml(t.home.placeholder) + '">' +
@@ -181,10 +181,10 @@ function home(locale, t) {
     '" fetchpriority="high"><figcaption>' + t.home.caption + '</figcaption></figure></div></section>' +
     '<section class="buyers" aria-label="' + escapeHtml(t.home.audienceTitle) + '"><div class="wrap buyer-grid">' +
     audiences + '</div></section>' +
-    '<section class="section wrap sourcing" id="catalog"><h2>' + t.home.sourcing + '</h2><div class="sourcing-grid">' +
+    '<section class="section wrap sourcing" id="catalog"><h2 class="heading-2">' + t.home.sourcing + '</h2><div class="sourcing-grid">' +
     tiles + '</div></section>' + capabilitySection(locale, t.capabilities) +
     '<section class="factory-band"><div class="wrap factory-band-inner"><img loading="lazy" decoding="async" src="' +
-    asset('workshop-machinery.webp') + '" alt="' + t.photoCredit + '"><div><h2>' + t.home.manufacturingTitle +
+    asset('workshop-machinery.webp') + '" alt="' + t.photoCredit + '"><div><h2 class="heading-2">' + t.home.manufacturingTitle +
     '</h2><p>' + t.home.manufacturingText + '</p>' + button(pathFor(locale, 'manufacturing'), t.factoryLink, 'outline') +
     '</div></div></section>' + callToAction(locale, t);
 }
@@ -228,13 +228,13 @@ function sourcing(locale, page, t) {
       '" width="600" height="400" loading="lazy" alt="' + escapeHtml(t.home.caption) + '">' : '';
     return '<li id="' + item.id + '" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + photo + '<div class="category-card">' +
-      '<p>' + escapeHtml(category) + '</p><h2>' + escapeHtml(item[locale]) + '</h2>' +
+      '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + escapeHtml(item[locale]) + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
       (guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + t.purchase.details + ' →</a>' : '') +
       itemActions(locale, item) + '</div></li>';
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
-    '<h1>' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +
+    '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +
     '<form class="catalog-filters" data-filters hidden>' + filters + '<output aria-live="polite">' +
     items.length + ' / ' + items.length + '</output></form><ul class="category-list">' + cards + '</ul>' +
     '<p class="filter-empty" data-filter-empty hidden>' + t.purchase.noResults + '</p></section>' +
@@ -247,10 +247,10 @@ function guidePage(locale, item, t) {
   const photo = guide.image ? '<figure><img src="' + asset(guide.image) + '" width="600" height="400" alt="' +
     t.home.caption + '"><figcaption>' + t.home.caption + '</figcaption></figure>' : '';
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, item.type, item[locale]) +
-    '<div class="guide-layout"><div><h1>' + escapeHtml(item[locale]) + '</h1><p class="catalog-intro">' + intro +
+    '<div class="guide-layout"><div><h1 class="heading-1">' + escapeHtml(item[locale]) + '</h1><p class="catalog-intro">' + intro +
     '</p><dl>' + facts.map(([label, value]) => '<div><dt>' + escapeHtml(label) + '</dt><dd>' +
       escapeHtml(value) + '</dd></div>').join('') + '</dl>' + itemActions(locale, item) + '</div>' + photo +
-    '</div><div class="guide-related"><h2>' + t.purchase.related + '</h2><ul class="category-list">' +
+    '</div><div class="guide-related"><h2 class="heading-2 heading--related">' + t.purchase.related + '</h2><ul class="category-list">' +
     guide.related.map((id) => {
       const related = itemsById.get(id);
       return '<li><div class="category-card"><a class="text-link" href="' + itemPath(locale, related) + '">' +
@@ -261,35 +261,35 @@ function guidePage(locale, item, t) {
 function manufacturing(locale, t) {
   const topic = t.manufacturing;
   const gallery = (items, title) =>
-    '<section class="gallery-section"><h2>' + title + '</h2>' + photoGallery(locale, items) + '</section>';
+    '<section class="gallery-section"><h2 class="heading-2">' + title + '</h2>' + photoGallery(locale, items) + '</section>';
   return lead(topic) +
     '<section class="section wrap tour-section"><figure class="tour-figure"><img src="' + asset('tour-poster.webp') +
     '" loading="lazy" decoding="async" alt="' + t.photoCredit + '"><div class="video-slot" data-video-slot hidden></div></figure>' +
-    '<div><h2>' + topic.tourTitle + '</h2><p>' + topic.tourNote + '</p><button type="button" class="button button--dark" data-video="' +
+    '<div><h2 class="heading-2">' + topic.tourTitle + '</h2><p>' + topic.tourNote + '</p><button type="button" class="button button--dark" data-video="' +
     asset('workshop-tour.mp4') + '" data-video-label="' + topic.videoLabel + '" hidden>' + topic.play + '</button>' +
     '<noscript><a href="' + asset('workshop-tour.mp4') + '">' + topic.videoFallback + '</a></noscript></div></section>' +
     '<div class="section wrap gallery-stack">' +
     gallery(equipment, topic.equipmentTitle) +
     gallery(workshop, topic.workshopTitle) + '</div>' +
-    '<section class="section cta-section"><div class="wrap cta-inner"><div><h2>' + topic.qualityTitle + '</h2><p>' +
+    '<section class="section cta-section"><div class="wrap cta-inner"><div><h2 class="heading-2">' + topic.qualityTitle + '</h2><p>' +
     topic.qualityText + '</p></div>' + button(contactFor(locale), t.request) + '</div></section>';
 }
 
 function delivery(locale, t) {
   const topic = t.delivery;
   const steps = topic.steps.map(([title, description]) =>
-    '<li class="delivery-card"><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(description) + '</p></li>'
+    '<li class="delivery-card"><h3 class="heading-3">' + escapeHtml(title) + '</h3><p>' + escapeHtml(description) + '</p></li>'
   ).join('');
   const shipping = topic.shipping.map(([title, description]) =>
-    '<article class="delivery-card"><h3>' + escapeHtml(title) + '</h3><p>' + escapeHtml(description) + '</p></article>'
+    '<article class="delivery-card"><h3 class="heading-3">' + escapeHtml(title) + '</h3><p>' + escapeHtml(description) + '</p></article>'
   ).join('');
   return lead(topic, button(contactFor(locale), t.request)) +
-    '<section class="section wrap delivery-section"><h2>' + escapeHtml(topic.processTitle) +
+    '<section class="section wrap delivery-section"><h2 class="heading-2">' + escapeHtml(topic.processTitle) +
     '</h2><ol class="delivery-grid delivery-steps">' + steps + '</ol></section>' +
-    '<section class="section delivery-band"><div class="wrap delivery-section"><h2>' + escapeHtml(topic.shippingTitle) +
+    '<section class="section delivery-band"><div class="wrap delivery-section"><h2 class="heading-2">' + escapeHtml(topic.shippingTitle) +
     '</h2><div class="delivery-grid">' + shipping + '</div><p>' + escapeHtml(topic.shippingNote) + '</p></div></section>' +
     checklist(topic.termsTitle, topic.terms) +
-    '<section class="section delivery-band"><div class="wrap cta-inner"><div><h2>' + escapeHtml(topic.inspectionTitle) +
+    '<section class="section delivery-band"><div class="wrap cta-inner"><div><h2 class="heading-2">' + escapeHtml(topic.inspectionTitle) +
     '</h2><p>' + escapeHtml(topic.inspectionDescription) + '</p></div>' +
     button(pathFor(locale, 'manufacturing'), t.factoryLink, 'outline') + '</div></section>';
 }
@@ -307,7 +307,7 @@ function contact(locale, t) {
   const channels = '<div class="button-row">' +
     (email ? button('mailto:' + email, c.emailContact, 'dark-outline') : '') +
     (whatsapp ? button('https://wa.me/' + whatsapp, c.whatsapp, 'dark-outline') : '') + '</div>';
-  return lead(c) + '<section class="section wrap inquiry-layout"><div><h2>' + c.formTitle + '</h2><p>' + c.note + '</p>' +
+  return lead(c) + '<section class="section wrap inquiry-layout"><div><h2 class="heading-2">' + c.formTitle + '</h2><p>' + c.note + '</p>' +
     channels + '</div><div><noscript><p>' + c.noScript + '</p></noscript><form class="inquiry-form" method="post" data-inquiry' +
     config + ' data-subject="' + escapeHtml(c.briefLabel) + '">' +
     '<fieldset class="inquiry-fields"><div class="form-grid">' + field('name', 'text', 'name') + field('email', 'email', 'email') +
@@ -316,7 +316,7 @@ function contact(locale, t) {
     options + '</select></label></div>' +
     '<label>' + c.labels.requirements + '<textarea name="requirements" required maxlength="' +
     inquiryLimits.message + '" rows="5" aria-describedby="inquiry-hint inquiry-budget"></textarea></label>' +
-    '<section id="quote-list" class="quote-list" hidden><h3>' + t.purchase.list + '</h3><p data-quote-empty>' +
+    '<section id="quote-list" class="quote-list" hidden><h3 class="heading-3 heading--inquiry-list">' + t.purchase.list + '</h3><p data-quote-empty>' +
     t.purchase.empty + '</p><div data-quote-lines data-remove="' + t.purchase.remove + '" data-quantity="' +
     t.purchase.quantity + '"></div></section>' +
     '<label data-inquiry-files hidden>' + t.purchase.files + '<input type="file" name="files" multiple ' +
@@ -389,7 +389,7 @@ async function render() {
     }
   }
   await writeFile(join(dist, 'index.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/en/"><title>China Equipment Direct</title><p><a href="/en/">English</a> · <a lang="zh-CN" href="/zh-CN/">简体中文</a></p></html>\n');
-  await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' + stylesheets + '<title>Page not found | China Equipment Direct</title><main class="section wrap"><h1>' + content.en.notFound + ' / ' + content['zh-CN'].notFound + '</h1><p><a href="/en/">Home</a> · <a lang="zh-CN" href="/zh-CN/">首页</a></p></main></html>\n');
+  await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' + stylesheets + '<title>Page not found | China Equipment Direct</title><main class="section wrap"><h1 class="heading-1">' + content.en.notFound + ' / ' + content['zh-CN'].notFound + '</h1><p><a href="/en/">Home</a> · <a lang="zh-CN" href="/zh-CN/">首页</a></p></main></html>\n');
   const robots = siteUrl ? 'User-agent: *\nAllow: /\nSitemap: ' + siteUrl + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n';
   await writeFile(join(dist, 'robots.txt'), robots);
   await writeFile(join(dist, 'sitemap.xml'),
