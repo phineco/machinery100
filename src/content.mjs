@@ -29,20 +29,23 @@ export const content = {
     photoCredit: 'On-site photo at a manufacturing partner’s workshop in China',
     home: {
       title: 'Mini excavators, attachments and spare parts from China',
-      headline: 'Compact machines, attachments and spare parts from China',
-      search: 'Search the catalog',
+      headline: 'Source compact equipment from China',
+      search: 'Search the product catalog',
       searchAction: 'Search',
-      commonSearches: 'Common searches',
       searchTerms: ['Mini excavator 1–2t', 'Breaker', 'Filters', 'Quick coupler'],
-      placeholder: 'Try mini excavator, quick coupler or hydraulic pump',
+      placeholder: 'e.g. mini excavator',
       empty: 'No matching category. Send the model or part number for a fit check.',
       inquire: 'Ask about this item',
       caption: 'Mini excavator · equipment illustration',
-      intro: 'Share your machine model, attachment interface or spare part number. We check fit and availability with suppliers in China, including attachments for small, medium and large machines.',
-      sourcing: 'Browse the sourcing catalog',
-      manufacturingTitle: 'Inside our manufacturing partners’ workshops',
-      manufacturingText: 'See workshop floors and production equipment. For an individual order, ask us to confirm which processes and inspection records apply.',
-      audienceTitle: 'How do you buy?'
+      intro: 'Find mini machines, attachments for small to large carriers, and replacement parts. We check fit and availability with factories and suppliers in China.',
+      sourcing: 'Browse by product',
+      categoryNotes: {
+        equipment: 'Mini excavators, skid steers, loaders and rollers.',
+        attachments: 'Buckets, breakers and couplers for small to large carriers.',
+        parts: 'Hydraulic, engine and drivetrain parts. Match by model or part number.'
+      },
+      quoteTitle: 'Tell us what you need',
+      quoteText: 'Send a machine model, part number, photo or purchase list so we can review your request.'
     },
     capabilities: {
       title: 'Manufacturing capabilities',
@@ -228,20 +231,23 @@ export const content = {
     photoCredit: '中国合作工厂车间实拍',
     home: {
       title: '小微工程机械、大中小型主机属具与配件采购',
-      headline: '小微工程机械、属具与配件采购',
-      search: '搜索采购目录',
+      headline: '从中国采购小微工程机械',
+      search: '搜索产品目录',
       searchAction: '搜索',
-      commonSearches: '常用搜索',
       searchTerms: ['1–2 t 微型挖掘机', '破碎锤', '滤芯', '快换接头'],
-      placeholder: '试试微型挖掘机、快换接头或液压泵',
+      placeholder: '例如：微型挖掘机',
       empty: '目录暂无匹配类别，可提交机型或件号，由我们核对。',
       inquire: '询问此产品',
       caption: '微型挖掘机 · 机型示意图',
-      intro: '提供整机型号、属具接口或配件件号，我们会与中国工厂和供应商核对适配和供货情况。属具询价覆盖大、中、小型主机。',
-      sourcing: '浏览采购目录',
-      manufacturingTitle: '走进合作工厂',
-      manufacturingText: '查看现场车间和生产设备。您可以按订单要求核对适用的生产工序及检验资料。',
-      audienceTitle: '按采购场景进入'
+      intro: '整机、属具、配件均可按需询价。属具覆盖大、中、小型主机，我们与国内厂商核对适配和供货情况。',
+      sourcing: '按产品浏览',
+      categoryNotes: {
+        equipment: '微型挖掘机、滑移装载机、小型装载机和压路机。',
+        attachments: '为大、中、小型主机选配挖斗、破碎锤和快换接头。',
+        parts: '液压、发动机和传动配件，可按机型或件号核对。'
+      },
+      quoteTitle: '提交您的采购需求',
+      quoteText: '可提供设备型号、零件号、照片或采购清单，便于我们核对。'
     },
     capabilities: {
       title: '生产加工能力',

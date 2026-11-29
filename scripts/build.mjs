@@ -145,7 +145,8 @@ function lead(t, extra = '') {
     t.description + '</p>' + extra + '</div></div></section>';
 }
 
-function capabilitySection(locale, topic) {
+function capabilitySection(locale, t) {
+  const topic = t.capabilities;
   const cards = Object.entries(topic.items).map(([key, item]) => {
     const photo = capabilityImages[key];
     return '<article class="capability-card"><img src="' + asset(photo.file) + '" width="' +
@@ -153,21 +154,42 @@ function capabilitySection(locale, topic) {
       '<div><h3 class="heading-3 heading--card">' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.description) + '</p></div></article>';
   }).join('');
   return '<section class="section capability-section" id="capabilities" aria-labelledby="capabilities-title"><div class="wrap">' +
-    '<div class="capability-heading"><div><h2 class="heading-2" id="capabilities-title">' + escapeHtml(topic.title) +
-    '</h2><p>' + escapeHtml(topic.intro) + '</p></div>' +
-    button(contactFor(locale), topic.action, 'dark-outline') + '</div>' +
+    '<div class="capability-overview"><div><h2 class="heading-2 heading--home-section" id="capabilities-title">' + escapeHtml(topic.title) +
+    '</h2><p>' + escapeHtml(topic.intro) + '</p><div class="button-row">' +
+    button(pathFor(locale, 'manufacturing'), t.factoryLink, 'outline') +
+    '<a class="text-link" href="' + contactFor(locale) + '">' + escapeHtml(topic.action) + '</a></div></div>' +
+    '<figure><img loading="lazy" decoding="async" src="' + asset('workshop-machinery.webp') +
+    '" width="1200" height="900" alt="' + escapeHtml(t.photoCredit) +
+    '"><figcaption>' + escapeHtml(t.photoCredit) + '</figcaption></figure></div>' +
     '<div class="capability-grid">' + cards + '</div></div></section>';
 }
 
-function home(locale, t) {
-  const tiles = Object.keys(catalog).map((key) =>
-    '<a class="sourcing-tile" href="' + pathFor(locale, key) + '"><h3 class="heading-3">' +
-    t[key].title + '</h3><p>' + t[key].description + '</p><span class="text-link">' + (locale === 'en' ? 'Browse categories' : '浏览品类') + ' →</span></a>'
+const homeCatalogCovers = { equipment: 'M07', attachments: 'A25', parts: 'S22' };
+
+function homeCatalog(locale, t) {
+  const cards = Object.entries(homeCatalogCovers).map(([key, id]) =>
+    '<a class="sourcing-tile" href="' + pathFor(locale, key) + '" aria-labelledby="catalog-' + key + '" aria-describedby="catalog-' + key + '-note">' +
+    catalogImage(locale, itemsById.get(id), true) + '<div class="sourcing-tile-copy"><h3 class="heading-3" id="catalog-' + key + '">' +
+    escapeHtml(t[key].title) + '<span aria-hidden="true">→</span></h3><p id="catalog-' + key + '-note">' +
+    escapeHtml(t.home.categoryNotes[key]) + '</p></div></a>'
   ).join('');
+  return '<section class="section wrap sourcing" id="catalog" aria-labelledby="catalog-title">' +
+    '<h2 class="heading-2 heading--home-section" id="catalog-title">' + escapeHtml(t.home.sourcing) +
+    '</h2><div class="sourcing-grid">' + cards + '</div></section>';
+}
+
+function homeInquiries(locale, t) {
   const audiences = t.audiences.map((item) =>
-    '<article class="buyer-card"><h2 class="heading-2 heading--card"><a href="' + contactFor(locale, item.type) + '">' + item.action +
-    '</a></h2><p>' + item.detail + '</p></article>'
+    '<a class="buyer-card" href="' + contactFor(locale, item.type) + '"><h3 class="heading-3">' +
+    escapeHtml(item.action) + '<span aria-hidden="true"> →</span></h3><p>' + escapeHtml(item.detail) + '</p></a>'
   ).join('');
+  return '<section class="section wrap home-inquiries" aria-labelledby="home-inquiry-title"><div class="home-inquiry-panel">' +
+    '<div class="home-inquiry-heading"><div><h2 class="heading-2 heading--home-section" id="home-inquiry-title">' +
+    escapeHtml(t.home.quoteTitle) + '</h2><p>' + escapeHtml(t.home.quoteText) + '</p></div>' +
+    button(contactFor(locale), t.request) + '</div><div class="buyer-grid">' + audiences + '</div></div></section>';
+}
+
+function home(locale, t) {
   const results = entries.map((item) => '<li data-search-name="' +
     escapeHtml([item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
       ...(item.verifiedCrossReferences ?? []), ...(item.models ?? [])].filter(Boolean).join(' ')) + '"><a href="' +
@@ -175,29 +197,23 @@ function home(locale, t) {
   const shortcuts = t.home.searchTerms.map((term) =>
     '<button type="button" data-search-term="' + escapeHtml(term) + '">' + escapeHtml(term) + '</button>'
   ).join('');
-  return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><div class="hero-brand">' + brand +
-    '</div><h1 class="heading-1">' + escapeHtml(t.home.headline) + '</h1><p class="hero-intro">' + t.home.intro + '</p>' +
+  return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1 class="heading-1 heading--home-hero">' +
+    escapeHtml(t.home.headline) + '</h1><p class="hero-intro">' + escapeHtml(t.home.intro) + '</p>' +
     '<form class="catalog-search" id="catalog-search" role="search" data-catalog-search hidden>' +
+    '<label for="catalog-query">' + escapeHtml(t.home.search) + '</label>' +
     '<div class="search-field"><div class="search-bar"><input type="search" id="catalog-query" autocomplete="off" required maxlength="100"' +
-    ' aria-label="' + escapeHtml(t.home.search) + '" placeholder="' + escapeHtml(t.home.placeholder) + '">' +
+    ' placeholder="' + escapeHtml(t.home.placeholder) + '">' +
     '<button type="submit" class="button button--primary">' + t.home.searchAction + '</button></div>' +
     '<div class="search-results" hidden><ul>' + results + '</ul><p data-no-match>' + t.home.empty +
     ' <a href="' + contactFor(locale, 'parts') + '">' + t.home.inquire + '</a></p></div></div>' +
-    '<div class="search-shortcuts"><span>' + t.home.commonSearches + '</span>' + shortcuts + '</div></form>' +
-    '<div class="hero-links"><a href="#catalog">' + t.home.sourcing + '</a>' +
-    '<a href="' + contactFor(locale) + '">' + t.request + ' →</a>' +
+    '<div class="search-shortcuts">' + shortcuts + '</div></form>' +
+    '<div class="hero-links"><a href="#catalog" class="text-link">' + t.home.sourcing + ' ↓</a>' +
+    button(contactFor(locale), t.request, 'outline') +
     '</div></div><figure class="hero-photo"><img src="' + asset('mini-excavator.webp') +
     '" srcset="' + asset('mini-excavator-small.webp') + ' 600w, ' + asset('mini-excavator.webp') +
-    ' 1200w" sizes="(max-width: 800px) calc(100vw - 56px), (max-width: 1200px) 46vw, 522px" width="1200" height="800" alt="' + t.home.caption +
+    ' 1200w" sizes="(max-width: 780px) calc(100vw - 56px), (max-width: 1200px) 46vw, 552px" width="1200" height="800" alt="' + t.home.caption +
     '" fetchpriority="high"><figcaption>' + t.home.caption + '</figcaption></figure></div></section>' +
-    '<section class="buyers" aria-label="' + escapeHtml(t.home.audienceTitle) + '"><div class="wrap buyer-grid">' +
-    audiences + '</div></section>' +
-    '<section class="section wrap sourcing" id="catalog"><h2 class="heading-2">' + t.home.sourcing + '</h2><div class="sourcing-grid">' +
-    tiles + '</div></section>' + capabilitySection(locale, t.capabilities) +
-    '<section class="factory-band"><div class="wrap factory-band-inner"><img loading="lazy" decoding="async" src="' +
-    asset('workshop-machinery.webp') + '" alt="' + t.photoCredit + '"><div><h2 class="heading-2">' + t.home.manufacturingTitle +
-    '</h2><p>' + t.home.manufacturingText + '</p>' + button(pathFor(locale, 'manufacturing'), t.factoryLink, 'outline') +
-    '</div></div></section>' + callToAction(locale, t);
+    homeCatalog(locale, t) + capabilitySection(locale, t) + homeInquiries(locale, t);
 }
 
 const itemPath = (locale, item) => catalogGuides[item.id]
@@ -221,7 +237,7 @@ function itemActions(locale, item) {
 }
 
 function catalogImage(locale, item, lazy = false) {
-  if (!item.imageUrl) return '';
+  if (!item?.imageUrl) return '';
   return '<img class="category-image" src="' + escapeHtml(item.imageUrl) +
     '" width="768" height="576" decoding="async"' + (lazy ? ' loading="lazy"' : '') +
     ' alt="' + escapeHtml(item[locale]) + '">';

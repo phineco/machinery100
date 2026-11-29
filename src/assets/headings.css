@@ -8,6 +8,9 @@
   --heading-h3-mobile-size: 16px;
 
   /* Component headings */
+  --heading-home-hero-size: clamp(2.4rem, 4vw, 3.5rem);
+  --heading-home-hero-mobile-size: clamp(2rem, 6vw, 2.65rem);
+  --heading-home-section-size: clamp(1.6rem, 2.5vw, 2.2rem);
   --heading-card-size: 13.5px;
   --heading-related-size: 1.4rem;
   --heading-inquiry-list-size: 1.15rem;
@@ -32,5 +35,11 @@
 }
 
 .heading--card { font-size: var(--heading-card-size); }
+.heading--home-hero { font-size: var(--heading-home-hero-size); line-height: 1.1; text-wrap: balance; }
+.heading--home-section { font-size: var(--heading-home-section-size); }
 .heading--related { font-size: var(--heading-related-size); }
 .heading--inquiry-list { font-size: var(--heading-inquiry-list-size); }
+
+@media (max-width: 800px) {
+  .heading--home-hero { font-size: var(--heading-home-hero-mobile-size); }
+}
