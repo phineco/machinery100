@@ -349,8 +349,9 @@ function contact(locale, t) {
   const hints = Object.entries(c.hints).map(([key, text]) => ' data-hint-' + key + '="' + escapeHtml(text) + '"').join('');
   const messages = Object.entries({ ...c.messages, invalidFiles: t.purchase.invalidFiles,
     storageError: t.purchase.storageError, pending: t.purchase.pending, received: t.purchase.received }).map(([key, text]) => ' data-' + key + '="' + escapeHtml(text) + '"').join('');
+  const requiredLabel = (key) => '<span class="inquiry-required-label">' + escapeHtml(c.labels[key]) + '</span>';
   const field = (key, type, autocomplete, required = true) =>
-    '<label>' + c.labels[key] + '<input name="' + key + '" type="' + type + '" autocomplete="' + autocomplete +
+    '<label>' + (required ? requiredLabel(key) : escapeHtml(c.labels[key])) + '<input name="' + key + '" type="' + type + '" autocomplete="' + autocomplete +
     '" maxlength="' + inquiryLimits[key] + '"' + (required ? ' required' : '') + '></label>';
   const config = email ? ' data-contact-email="' + escapeHtml(email) + '"' : '';
   const channels = '<div class="button-row">' +
@@ -359,9 +360,10 @@ function contact(locale, t) {
   return lead(c) + '<section class="section wrap inquiry-layout"><div><h2 class="heading-2">' + c.formTitle + '</h2><p>' + c.note + '</p>' +
     channels + '</div><div><noscript><p>' + c.noScript + '</p></noscript><form class="inquiry-form" method="post" data-inquiry' +
     config + ' data-subject="' + escapeHtml(c.briefLabel) + '">' +
-    '<fieldset class="inquiry-fields"><div class="form-grid">' + field('name', 'text', 'name') + field('email', 'email', 'email') +
+    '<fieldset class="inquiry-fields"><p class="inquiry-required-note">' + escapeHtml(c.requiredNote) + '</p><div class="form-grid">' +
+    field('name', 'text', 'name') + field('email', 'email', 'email') +
     field('phoneNumber', 'tel', 'tel', false) + field('country', 'text', 'country-name') +
-    '<label>' + c.labels.type + '<select name="type" required><option value="">' + c.select + '</option>' +
+    '<label>' + requiredLabel('type') + '<select name="type" required><option value="">' + c.select + '</option>' +
     options + '</select></label></div>' +
     '<label>' + c.labels.requirements + '<textarea name="requirements" required maxlength="' +
     inquiryLimits.message + '" rows="5" aria-describedby="inquiry-hint inquiry-budget"></textarea></label>' +

@@ -161,6 +161,8 @@ p { margin: 0; }
 .inquiry-layout > div > p { color: var(--muted); margin-bottom: 1.25rem; max-width: 44ch; }
 .inquiry-form { padding: clamp(17px, 3vw, 36px); background: var(--white); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--surface-shadow); display: grid; gap: 1rem; align-items: start; }
 .inquiry-fields { display: grid; gap: 1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.inquiry-required-note { font-size: .9rem; }
+.inquiry-required-label::after { content: " *"; color: #953624; }
 .inquiry-form label { display: grid; gap: .35rem; font-weight: 600; }
 .inquiry-form :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 44px; background: var(--white); color: var(--ink); padding: .55rem; border: 1px solid var(--control-line); border-radius: 4px; font-weight: 400; }
 .inquiry-form select { appearance: none; padding-right: 2rem; background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%); background-position: calc(100% - 17px) center, calc(100% - 12px) center; background-size: 5px 5px; background-repeat: no-repeat; }

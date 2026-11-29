@@ -165,6 +165,7 @@ export const content = {
       formTitle: 'Send an inquiry',
       note: 'Share your requirements with our team. You can also save a draft to finish later.',
       draftNote: 'Your draft is ready to review.',
+      requiredNote: 'Fields marked * are required.',
       select: 'Choose an inquiry type',
       labels: {
         name: 'Name',
@@ -373,6 +374,7 @@ export const content = {
       formTitle: '发送询盘',
       note: '填写采购需求后可直接发送给我们，也可以先保存草稿。',
       draftNote: '询盘草稿已生成，请核对内容。',
+      requiredNote: '带 * 的字段为必填项。',
       select: '请选择采购类型',
       labels: {
         name: '联系人',
