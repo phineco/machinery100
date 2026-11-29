@@ -1,0 +1,36 @@
+/* Desktop and mobile heading sizes */
+:root {
+  --heading-h1-size: 43px;
+  --heading-h2-size: 29px;
+  --heading-h3-size: 21px;
+  --heading-h1-mobile-size: 31px;
+  --heading-h2-mobile-size: 23px;
+  --heading-h3-mobile-size: 21px;
+
+  /* Component headings */
+  --heading-card-size: 15.5px;
+  --heading-related-size: 1.4rem;
+  --heading-inquiry-list-size: 1.15rem;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -.012em;
+  line-height: 1.22;
+}
+
+h1 { font-size: var(--heading-h1-size); line-height: 1.16; }
+h2 { font-size: var(--heading-h2-size); }
+h3 { font-size: var(--heading-h3-size); }
+
+@media (max-width: 800px) {
+  h1 { font-size: var(--heading-h1-mobile-size); }
+  h2 { font-size: var(--heading-h2-mobile-size); }
+  h3 { font-size: var(--heading-h3-mobile-size); }
+}
+
+.capability-card h3, .buyer-card h2, .category-card h2 { font-size: var(--heading-card-size); }
+.guide-related h2 { font-size: var(--heading-related-size); }
+.quote-list h3 { font-size: var(--heading-inquiry-list-size); }

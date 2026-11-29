@@ -67,6 +67,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
 const pathFor = (locale, page = 'home') => '/' + locale + '/' + routes[page];
 const contactFor = (locale, type) => pathFor(locale, 'contact') + (type ? '?type=' + type : '');
 const asset = (file) => '/assets/' + file;
+const stylesheets = '<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/headings.css">';
 const button = (href, label, variant = 'primary') =>
   '<a class="button button--' + variant + '" href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a>';
 
@@ -359,7 +360,7 @@ function head(locale, key, t) {
   }).replaceAll('<', '\\u003c') + '</script>' : '';
   return '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + escapeHtml(title) + ' | ' + brand + '</title><meta name="description" content="' + escapeHtml(description) + '">' +
-    alternatives + schema + '<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/site.css">' +
+    alternatives + schema + '<link rel="icon" href="/assets/favicon.png">' + stylesheets +
     '<script src="/assets/site.js" type="module"></script>';
 }
 
@@ -388,7 +389,7 @@ async function render() {
     }
   }
   await writeFile(join(dist, 'index.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/en/"><title>China Equipment Direct</title><p><a href="/en/">English</a> · <a lang="zh-CN" href="/zh-CN/">简体中文</a></p></html>\n');
-  await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"><title>Page not found | China Equipment Direct</title><main class="section wrap"><h1>' + content.en.notFound + ' / ' + content['zh-CN'].notFound + '</h1><p><a href="/en/">Home</a> · <a lang="zh-CN" href="/zh-CN/">首页</a></p></main></html>\n');
+  await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' + stylesheets + '<title>Page not found | China Equipment Direct</title><main class="section wrap"><h1>' + content.en.notFound + ' / ' + content['zh-CN'].notFound + '</h1><p><a href="/en/">Home</a> · <a lang="zh-CN" href="/zh-CN/">首页</a></p></main></html>\n');
   const robots = siteUrl ? 'User-agent: *\nAllow: /\nSitemap: ' + siteUrl + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n';
   await writeFile(join(dist, 'robots.txt'), robots);
   await writeFile(join(dist, 'sitemap.xml'),
