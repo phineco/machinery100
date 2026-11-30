@@ -161,7 +161,9 @@ export function createInquiryHandler({ production = false, env = process.env } =
 
   async function uploadFiles(endpoint, saveEndpoint, files, destination) {
     if (!endpoint) return { error: 'upload_unconfigured' };
-    const credential = uploadToken || (new URL(endpoint).origin === new URL(saveEndpoint).origin ? token : '');
+    const uploadUrl = new URL(endpoint);
+    uploadUrl.searchParams.set('uploadPath', 'machinery100');
+    const credential = uploadToken || (uploadUrl.origin === new URL(saveEndpoint).origin ? token : '');
     const references = [];
     for (const file of files) {
       const receipt = join(destination, file.storedName + '.uploaded');
@@ -174,7 +176,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
       form.set('file', new Blob([file.buffer], { type: file.contentType }), file.originalName);
       let reference;
       try {
-        const result = await fetch(endpoint, {
+        const result = await fetch(uploadUrl, {
           method: 'POST',
           redirect: 'error',
           headers: credential ? { Authorization: 'Bearer ' + credential, token: credential } : {},
@@ -185,7 +187,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
           await result.body?.cancel();
           return { error: [401, 403].includes(result.status) ? 'upload_auth' : 'upload_failed' };
         }
-        reference = uploadReference(await result.text(), endpoint);
+        reference = uploadReference(await result.text(), uploadUrl);
         if (!reference) {
           console.warn('[inquiries] Java upload response did not contain a recognized file path', result.status);
           return { error: 'upload_failed' };
@@ -196,7 +198,8 @@ export function createInquiryHandler({ production = false, env = process.env } =
       await writeFile(receipt, reference + '\n', { mode: 0o600 });
       references.push(reference);
     }
-    return { file: references.length === 1 ? references[0] : references.map((url) => url.replaceAll(',', '%2C')).join(',') };
+    const filepath = references.length === 1 ? references[0] : references.map((url) => url.replaceAll(',', '%2C')).join(',');
+    return { filepath };
   }
 
   async function deliverArchive(stored, archive, endpoint, uploadEndpoint) {
@@ -226,7 +229,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
           await writeFile(notification, upload.error + '\n', { mode: 0o600 });
           return upload.error;
         }
-        payload = { ...payload, file: upload.file };
+        payload = { ...payload, filepath: upload.filepath };
       }
       // Record that saving may have started before calling Java. Retries must not repeat an ambiguous save.
       await writeFile(notification, 'pending\n', { mode: 0o600 });
