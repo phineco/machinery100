@@ -1,5 +1,6 @@
 import { open, readFile, unlink, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { homedir } from 'node:os';
+import { isAbsolute, join } from 'node:path';
 import { prepareArchive, saveArchive, privateInquiryDirectory, uploadLimit } from './inquiry-archive.mjs';
 import { prepareInquiry } from '../src/assets/inquiry-payload.js';
 
@@ -91,6 +92,10 @@ export function createInquiryHandler({ production = false, env = process.env } =
   const siteOrigin = env.SITE_URL?.trim().replace(/\/+$/, '') || (production ? publicOrigin : '');
   const token = env.INQUIRY_API_TOKEN;
   const uploadToken = env.INQUIRY_UPLOAD_API_TOKEN?.trim();
+  const configuredArchive = env.INQUIRY_DATA_DIR?.trim();
+  const stateHome = env.XDG_STATE_HOME?.trim() || '';
+  const defaultArchive = join(isAbsolute(stateHome) ? stateHome : join(homedir(), '.local', 'state'),
+    'machinery100', 'inquiries');
 
   let directory;
   if (configuredEndpoint) validateEndpoint(configuredEndpoint);
@@ -207,13 +212,13 @@ export function createInquiryHandler({ production = false, env = process.env } =
     }
   }
 
-  async function archiveInquiry(response, body, contentType, endpoint, uploadEndpoint) {
+  async function archiveInquiry(response, body, contentType, endpoint, uploadEndpoint, archivePath) {
     try {
-      directory ??= privateInquiryDirectory(env.INQUIRY_DATA_DIR?.trim());
-      const privateDirectory = await directory;
-      if (!privateDirectory) return json(response, 503, { error: 'storage_unavailable' });
       const archive = await prepareArchive(body, contentType);
       if (archive.error) return json(response, 400, { error: archive.error });
+      if (!archivePath) return json(response, 503, { error: 'storage_unavailable' });
+      directory ??= privateInquiryDirectory(archivePath);
+      const privateDirectory = await directory;
       const stored = await saveArchive(privateDirectory, archive);
       if (stored.conflict) return json(response, 409, { error: 'submission_conflict' });
 
@@ -244,12 +249,12 @@ export function createInquiryHandler({ production = false, env = process.env } =
         (fetchSite !== 'same-origin' && origin && origin !== expectedOrigin)) {
       return json(response, 403, { error: 'origin' });
     }
-    const endpoint = configuredEndpoint || (production || publicSiteRequest ? defaultInquiryEndpoint : '');
+    const liveSite = production || publicSiteRequest;
+    const endpoint = configuredEndpoint || (liveSite ? defaultInquiryEndpoint : '');
     const contentType = request.headers['content-type'] ?? '';
     const mime = contentType.split(';')[0].trim().toLowerCase();
     const multipart = mime === 'multipart/form-data';
     if (!multipart && mime !== 'application/json') return json(response, 415, { error: 'content_type' });
-    if (multipart && !env.INQUIRY_DATA_DIR?.trim()) return json(response, 503, { error: 'storage_unavailable' });
 
     let body, data;
     try {
@@ -259,8 +264,11 @@ export function createInquiryHandler({ production = false, env = process.env } =
       return json(response, 400, { error: multipart ? 'invalid_body' : 'invalid_json' });
     }
     if (body === tooLarge) return json(response, 413, { error: 'too_large' }, { Connection: 'close' });
-    const uploadEndpoint = configuredUpload || (production || publicSiteRequest ? defaultUploadEndpoint : '');
-    if (multipart) return archiveInquiry(response, body, contentType, endpoint, uploadEndpoint);
+    if (multipart) {
+      const uploadEndpoint = configuredUpload || (liveSite ? defaultUploadEndpoint : '');
+      const archivePath = configuredArchive || (liveSite ? defaultArchive : '');
+      return archiveInquiry(response, body, contentType, endpoint, uploadEndpoint, archivePath);
+    }
 
     const { payload, error } = prepareInquiry(data);
     if (error) return json(response, 400, { error });

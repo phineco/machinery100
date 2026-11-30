@@ -67,7 +67,9 @@ Java 侧接收 `name`、`email`、`phoneNumber`、`message`、`productId`。合�
 
 ## 询价单及附件
 
-设置 Node 进程的 `INQUIRY_DATA_DIR` 为持久的绝对路径，例如 `/var/lib/machinery100/inquiries`，并给运行账号写入权限。该目录应独立于代码发布目录和 Nginx 的公开站点目录。宝塔反代将 `client_max_body_size 11m;` 配置到询盘接口所在的 location。站内允许最多 3 个文件，单个 5 MB，合计 10 MB。
+生产默认在 Node 运行账号的 `~/.local/state/machinery100/inquiries` 自动创建私有归档目录。若运行环境已设置绝对路径的 `XDG_STATE_HOME`，则使用其下的 `machinery100/inquiries`。可通过 `INQUIRY_DATA_DIR` 指定已有的持久绝对路径，例如 `/var/lib/machinery100/inquiries`。该路径优先使用，需位于公开站点目录之外且对服务账号可写。遇到 `503 storage_unavailable` 时，检查 Node 日志里的归档错误和该路径的写入权限。
+
+宝塔反代将 `client_max_body_size 11m;` 配置到询盘接口所在的 location。站内允许最多 3 个文件，单个 5 MB，合计 10 MB。本地预览测试归档时使用单独的 `INQUIRY_DATA_DIR`。
 
 带清单或附件的询盘先保存为 `CED-<编号>/inquiry.json` 和原文件。存在附件时，Node 逐个以 multipart 的 `file` 字段上传至 `https://q.scyllatech.cn/quant/file/upload`。各文件都返回下载链接后，才向 `saveInquiry` 发送询盘和 `file` 字段。单个附件沿用 Java 返回的链接。多个附件暂按逗号拼接为字符串，生产保存格式仍需与 Java 确认。
 
