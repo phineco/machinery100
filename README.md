@@ -51,9 +51,9 @@ npm run build
 
 ## 生产询盘配置
 
-运行 `npm start` 时默认使用已有的 `https://q.scyllatech.cn/quant/machiapi/saveInquiry`。可通过服务端环境变量 `INQUIRY_API_URL` 覆盖完整地址，或通过 `API_BASE_URL` 覆盖 Java 根地址。也兼容旧部署的 `NEXT_PUBLIC_API_BASE_URL`。如果上游要求认证，将 `INQUIRY_API_TOKEN` 放在 Node.js 进程环境中。
+浏览器提交到同源 `/api/inquiries`，Node 校验表单并转发到 `https://q.scyllatech.cn/quant/machiapi/saveInquiry`。生产模式和官网的同源请求默认使用该地址，无需设置 Java 接口变量。本地预览可通过 `INQUIRY_API_URL` 指向模拟接口。也支持 `API_BASE_URL` 和旧部署的 `NEXT_PUBLIC_API_BASE_URL` 覆盖 Java 根地址。上游需要认证时，在 Node.js 进程环境设置 `INQUIRY_API_TOKEN`。
 
-构建和 Node.js 进程都使用 `SITE_URL=https://www.machinery100.com`。宝塔使用 `npm start` 启动生产服务。反向代理应传递原站 Host、Origin 和 Sec-Fetch-Site，保留同源路径。浏览器明确发出跨源请求时接口返回 `403 origin`。没有 Sec-Fetch-Site 的客户端使用配置的站点来源校验。例如 Node.js 使用默认端口时可配置：
+官网与生产构建默认使用 `https://www.machinery100.com`，切换正式域名时才需要设置 `SITE_URL`。宝塔使用 `npm start` 启动生产服务。反向代理应传递原站 Host、Origin 和 Sec-Fetch-Site，保留同源路径。浏览器明确发出跨源请求时接口返回 `403 origin`。例如 Node.js 使用默认端口时可配置：
 
 ```nginx
 location = /api/inquiries {

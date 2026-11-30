@@ -5,7 +5,8 @@ import { prepareInquiry } from '../src/assets/inquiry-payload.js';
 
 import { publicOrigin } from '../src/identity.mjs';
 
-const defaultProductionApi = 'https://q.scyllatech.cn/quant';
+const defaultInquiryEndpoint = 'https://q.scyllatech.cn/quant/machiapi/saveInquiry';
+const publicHost = new URL(publicOrigin).host;
 const javaSuccess = '保存留言信息成功';
 const acceptedCodes = new Set([0, 200, '0', '200', 'success', 'SUCCESS']);
 const acceptedStatuses = new Set([...acceptedCodes, 'ok']);
@@ -55,21 +56,20 @@ async function readBody(request, limit = requestLimit) {
 }
 
 export function createInquiryHandler({ production = false, env = process.env } = {}) {
-  const base = env.API_BASE_URL?.trim() || env.NEXT_PUBLIC_API_BASE_URL?.trim() ||
-    (production ? defaultProductionApi : '');
-  const endpoint = env.INQUIRY_API_URL?.trim() || (base && base.replace(/\/+$/, '') + '/machiapi/saveInquiry');
+  const base = env.API_BASE_URL?.trim() || env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  const configuredEndpoint = env.INQUIRY_API_URL?.trim() || (base && base.replace(/\/+$/, '') + '/machiapi/saveInquiry');
   const siteOrigin = env.SITE_URL?.trim().replace(/\/+$/, '') || (production ? publicOrigin : '');
   const token = env.INQUIRY_API_TOKEN;
 
   let directory;
-  if (endpoint) {
-    const url = new URL(endpoint);
+  if (configuredEndpoint) {
+    const url = new URL(configuredEndpoint);
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
       throw new Error('The inquiry API must be an HTTP(S) URL without embedded credentials.');
     }
   }
 
-  async function notify(payload) {
+  async function notify(endpoint, payload) {
     if (!endpoint) return 'unconfigured';
     try {
       const upstream = await fetch(endpoint, {
@@ -101,7 +101,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
     }
   }
 
-  async function archiveInquiry(response, body, contentType) {
+  async function archiveInquiry(response, body, contentType, endpoint) {
     try {
       directory ??= privateInquiryDirectory(env.INQUIRY_DATA_DIR?.trim());
       const privateDirectory = await directory;
@@ -114,7 +114,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
       const notification = join(stored.destination, 'notification.txt');
       let delivery = 'pending';
       if (stored.created) {
-        delivery = await notify(archive.payload);
+        delivery = await notify(endpoint, archive.payload);
         await writeFile(notification, delivery + '\n', { mode: 0o600 }).catch(() => {
           console.warn('[inquiries] Could not save notification status for', archive.reference);
         });
@@ -135,12 +135,15 @@ export function createInquiryHandler({ production = false, env = process.env } =
     if (request.method !== 'POST') return json(response, 405, { error: 'method' }, { Allow: 'POST' });
     const origin = request.headers.origin;
     const fetchSite = request.headers['sec-fetch-site'];
-    const expectedOrigin = siteOrigin || 'http://' + request.headers.host;
+    const publicSiteRequest = origin === publicOrigin &&
+      (fetchSite === 'same-origin' || request.headers.host === publicHost);
+    const expectedOrigin = siteOrigin || (publicSiteRequest ? publicOrigin : 'http://' + request.headers.host);
     // The browser compares public origins before TLS termination or proxy host rewriting.
     if (fetchSite === 'cross-site' || fetchSite === 'same-site' ||
         (fetchSite !== 'same-origin' && origin && origin !== expectedOrigin)) {
       return json(response, 403, { error: 'origin' });
     }
+    const endpoint = configuredEndpoint || (production || publicSiteRequest ? defaultInquiryEndpoint : '');
     const contentType = request.headers['content-type'] ?? '';
     const mime = contentType.split(';')[0].trim().toLowerCase();
     const multipart = mime === 'multipart/form-data';
@@ -155,11 +158,11 @@ export function createInquiryHandler({ production = false, env = process.env } =
       return json(response, 400, { error: multipart ? 'invalid_body' : 'invalid_json' });
     }
     if (body === tooLarge) return json(response, 413, { error: 'too_large' }, { Connection: 'close' });
-    if (multipart) return archiveInquiry(response, body, contentType);
+    if (multipart) return archiveInquiry(response, body, contentType, endpoint);
 
     const { payload, error } = prepareInquiry(data);
     if (error) return json(response, 400, { error });
-    const delivery = await notify(payload);
+    const delivery = await notify(endpoint, payload);
     if (delivery === 'unconfigured') return json(response, 503, { error: delivery });
     if (delivery !== 'submitted') return json(response, 502, { error: delivery });
     return json(response, 201, { success: true, delivery });
