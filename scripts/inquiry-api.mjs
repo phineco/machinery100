@@ -62,13 +62,39 @@ async function readOptional(path) {
 }
 
 function uploadReference(body, endpoint) {
-  const reference = body.trim();
-  if (!/^(?:https?:\/\/|\/(?!\/))/i.test(reference) || /[<>\p{Cc}]/u.test(reference) ||
-      !URL.canParse(reference, endpoint)) return '';
-  const url = new URL(reference, endpoint);
-  if (url.username || url.password || !url.pathname.endsWith('/file/download') ||
-      !url.searchParams.get('uploadPath') || !url.searchParams.get('name')) return '';
-  return reference;
+  const text = body.trim();
+  let result;
+  try {
+    result = JSON.parse(text);
+  } catch {
+    result = text;
+  }
+
+  const candidates = [];
+  for (const entry of [result, result?.data, result?.result]) {
+    if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+      if (entry.error || [false, 'false'].includes(entry.success) || [false, 'false'].includes(entry.result) ||
+          (Object.hasOwn(entry, 'code') && !acceptedCodes.has(entry.code)) ||
+          (Object.hasOwn(entry, 'status') && !acceptedStatuses.has(entry.status))) return '';
+      candidates.push(entry.file, entry.path, entry.url, entry.fileUrl, entry.downloadUrl);
+    } else {
+      candidates.push(entry);
+    }
+  }
+
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string') continue;
+    const reference = candidate.trim();
+    if (/[<>\\\p{Cc}]/u.test(reference)) continue;
+    const absoluteUrl = /^https?:\/\/[^/\s?#]/i.test(reference);
+    const path = reference.split(/[?#]/, 1)[0];
+    const relativePath = /^(?:\/[^/]|[^\s/:]+\/[^/])/.test(path);
+    const fileName = /^[^\s/:]+\.(?:jpe?g|png|webp|xlsx?|csv)$/i.test(path);
+    if ((!absoluteUrl && !relativePath && !fileName) || !URL.canParse(reference, endpoint)) continue;
+    const url = new URL(reference, endpoint);
+    if (!url.username && !url.password) return reference;
+  }
+  return '';
 }
 
 async function readBody(request, limit = requestLimit) {
@@ -160,10 +186,13 @@ export function createInquiryHandler({ production = false, env = process.env } =
           return { error: [401, 403].includes(result.status) ? 'upload_auth' : 'upload_failed' };
         }
         reference = uploadReference(await result.text(), endpoint);
+        if (!reference) {
+          console.warn('[inquiries] Java upload response did not contain a recognized file path', result.status);
+          return { error: 'upload_failed' };
+        }
       } catch {
         return { error: 'upload_failed' };
       }
-      if (!reference) return { error: 'upload_failed' };
       await writeFile(receipt, reference + '\n', { mode: 0o600 });
       references.push(reference);
     }

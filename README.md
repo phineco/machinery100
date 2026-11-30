@@ -71,7 +71,7 @@ Java 侧接收 `name`、`email`、`phoneNumber`、`message`、`productId`。合�
 
 宝塔反代将 `client_max_body_size 11m;` 配置到询盘接口所在的 location。站内允许最多 3 个文件，单个 5 MB，合计 10 MB。本地预览测试归档时使用单独的 `INQUIRY_DATA_DIR`。
 
-带清单或附件的询盘先保存为 `CED-<编号>/inquiry.json` 和原文件。存在附件时，Node 逐个以 multipart 的 `file` 字段上传至 `https://q.scyllatech.cn/quant/machiapi/upload`。各文件都返回下载链接后，才向 `saveInquiry` 发送询盘和 `file` 字段。单个附件沿用 Java 返回的链接。多个附件暂按逗号拼接为字符串，生产保存格式仍需与 Java 确认。
+带清单或附件的询盘先保存为 `CED-<编号>/inquiry.json` 和原文件。存在附件时，Node 逐个以 multipart 的 `file` 字段上传至 `https://q.scyllatech.cn/quant/machiapi/upload`。Node 从纯文本或 JSON 回执中读取文件地址。全部上传成功后，把地址写入 `saveInquiry` 请求 JSON 的顶层 `file` 字段。单个附件保留 Java 返回的地址，多个地址暂按逗号拼接为字符串，生产保存格式仍需与 Java 确认。
 
 Java 上传接口需服务端凭证。上传与保存接口同源时默认复用 `INQUIRY_API_TOKEN`，也可用 `INQUIRY_UPLOAD_API_TOKEN` 单独配置。测试时可用 `INQUIRY_UPLOAD_API_URL` 指向模拟接口，保存接口则通过 `INQUIRY_API_URL` 配置。清单或附件触发本地归档时，同一编号重试会复用已上传文件的链接。`notification.txt` 记录上传或保存状态，便于销售按编号跟进。
 
