@@ -229,7 +229,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
           await writeFile(notification, upload.error + '\n', { mode: 0o600 });
           return upload.error;
         }
-        payload = { ...payload, filepath: upload.filepath };
+        payload = { ...payload, memo: upload.filepath };
       }
       // Record that saving may have started before calling Java. Retries must not repeat an ambiguous save.
       await writeFile(notification, 'pending\n', { mode: 0o600 });
