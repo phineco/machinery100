@@ -7,7 +7,7 @@ import { prepareInquiry } from '../src/assets/inquiry-payload.js';
 import { publicOrigin } from '../src/identity.mjs';
 
 const defaultInquiryEndpoint = 'https://q.scyllatech.cn/quant/machiapi/saveInquiry';
-const defaultUploadEndpoint = 'https://q.scyllatech.cn/quant/file/upload';
+const defaultUploadEndpoint = 'https://q.scyllatech.cn/quant/machiapi/upload';
 const publicHost = new URL(publicOrigin).host;
 const javaSuccess = '保存留言信息成功';
 const acceptedCodes = new Set([0, 200, '0', '200', 'success', 'SUCCESS']);
@@ -88,7 +88,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
   const base = env.API_BASE_URL?.trim() || env.NEXT_PUBLIC_API_BASE_URL?.trim();
   const configuredEndpoint = env.INQUIRY_API_URL?.trim() || (base && base.replace(/\/+$/, '') + '/machiapi/saveInquiry');
   const configuredUpload = env.INQUIRY_UPLOAD_API_URL?.trim() ||
-    (configuredEndpoint && new URL('../file/upload', configuredEndpoint).href);
+    (configuredEndpoint && new URL('./upload', configuredEndpoint).href);
   const siteOrigin = env.SITE_URL?.trim().replace(/\/+$/, '') || (production ? publicOrigin : '');
   const token = env.INQUIRY_API_TOKEN;
   const uploadToken = env.INQUIRY_UPLOAD_API_TOKEN?.trim();
