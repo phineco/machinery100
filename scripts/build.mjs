@@ -359,7 +359,9 @@ function contact(locale, t) {
   const options = Object.entries(c.types).map(([key, label]) => '<option value="' + key + '">' + label + '</option>').join('');
   const hints = Object.entries(c.hints).map(([key, text]) => ' data-hint-' + key + '="' + escapeHtml(text) + '"').join('');
   const messages = Object.entries({ ...c.messages, invalidFiles: t.purchase.invalidFiles,
-    storageError: t.purchase.storageError, pending: t.purchase.pending, received: t.purchase.received }).map(([key, text]) => ' data-' + key + '="' + escapeHtml(text) + '"').join('');
+    storageError: t.purchase.storageError, pending: t.purchase.pending, received: t.purchase.received })
+    .map(([key, text]) => ' data-' + key.replace(/[A-Z]/g, (letter) => '-' + letter.toLowerCase()) +
+      '="' + escapeHtml(text) + '"').join('');
   const requiredLabel = (key) => '<span class="inquiry-required-label">' + escapeHtml(c.labels[key]) + '</span>';
   const field = (key, type, autocomplete, required = true) =>
     '<label>' + (required ? requiredLabel(key) : escapeHtml(c.labels[key])) + '<input name="' + key + '" type="' + type + '" autocomplete="' + autocomplete +

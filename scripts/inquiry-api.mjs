@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { open, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { prepareArchive, saveArchive, privateInquiryDirectory, uploadLimit } from './inquiry-archive.mjs';
 import { prepareInquiry } from '../src/assets/inquiry-payload.js';
@@ -6,12 +6,14 @@ import { prepareInquiry } from '../src/assets/inquiry-payload.js';
 import { publicOrigin } from '../src/identity.mjs';
 
 const defaultInquiryEndpoint = 'https://q.scyllatech.cn/quant/machiapi/saveInquiry';
+const defaultUploadEndpoint = 'https://q.scyllatech.cn/quant/file/upload';
 const publicHost = new URL(publicOrigin).host;
 const javaSuccess = '保存留言信息成功';
 const acceptedCodes = new Set([0, 200, '0', '200', 'success', 'SUCCESS']);
 const acceptedStatuses = new Set([...acceptedCodes, 'ok']);
 const requestLimit = 12000;
 const tooLarge = Symbol('tooLarge');
+const retryableUploadErrors = new Set(['upload_failed', 'upload_auth', 'upload_unconfigured']);
 
 function acknowledged(body) {
   const text = body.trim();
@@ -42,6 +44,32 @@ function json(response, status, body, headers = {}) {
   response.end(JSON.stringify(body));
 }
 
+function validateEndpoint(endpoint) {
+  const url = new URL(endpoint);
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+    throw new Error('The Java endpoint must be an HTTP(S) URL without embedded credentials.');
+  }
+}
+
+async function readOptional(path) {
+  try {
+    return (await readFile(path, 'utf8')).trim();
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  }
+}
+
+function uploadReference(body, endpoint) {
+  const reference = body.trim();
+  if (!/^(?:https?:\/\/|\/(?!\/))/i.test(reference) || /[<>\p{Cc}]/u.test(reference) ||
+      !URL.canParse(reference, endpoint)) return '';
+  const url = new URL(reference, endpoint);
+  if (url.username || url.password || !url.pathname.endsWith('/file/download') ||
+      !url.searchParams.get('uploadPath') || !url.searchParams.get('name')) return '';
+  return reference;
+}
+
 async function readBody(request, limit = requestLimit) {
   if (Number(request.headers['content-length']) > limit) return tooLarge;
 
@@ -58,16 +86,15 @@ async function readBody(request, limit = requestLimit) {
 export function createInquiryHandler({ production = false, env = process.env } = {}) {
   const base = env.API_BASE_URL?.trim() || env.NEXT_PUBLIC_API_BASE_URL?.trim();
   const configuredEndpoint = env.INQUIRY_API_URL?.trim() || (base && base.replace(/\/+$/, '') + '/machiapi/saveInquiry');
+  const configuredUpload = env.INQUIRY_UPLOAD_API_URL?.trim() ||
+    (configuredEndpoint && new URL('../file/upload', configuredEndpoint).href);
   const siteOrigin = env.SITE_URL?.trim().replace(/\/+$/, '') || (production ? publicOrigin : '');
   const token = env.INQUIRY_API_TOKEN;
+  const uploadToken = env.INQUIRY_UPLOAD_API_TOKEN?.trim();
 
   let directory;
-  if (configuredEndpoint) {
-    const url = new URL(configuredEndpoint);
-    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
-      throw new Error('The inquiry API must be an HTTP(S) URL without embedded credentials.');
-    }
-  }
+  if (configuredEndpoint) validateEndpoint(configuredEndpoint);
+  if (configuredUpload) validateEndpoint(configuredUpload);
 
   async function notify(endpoint, payload) {
     if (!endpoint) return 'unconfigured';
@@ -101,7 +128,86 @@ export function createInquiryHandler({ production = false, env = process.env } =
     }
   }
 
-  async function archiveInquiry(response, body, contentType, endpoint) {
+  async function uploadFiles(endpoint, saveEndpoint, files, destination) {
+    if (!endpoint) return { error: 'upload_unconfigured' };
+    const credential = uploadToken || (new URL(endpoint).origin === new URL(saveEndpoint).origin ? token : '');
+    const references = [];
+    for (const file of files) {
+      const receipt = join(destination, file.storedName + '.uploaded');
+      const saved = await readOptional(receipt);
+      if (saved) {
+        references.push(saved);
+        continue;
+      }
+      const form = new FormData();
+      form.set('file', new Blob([file.buffer], { type: file.contentType }), file.originalName);
+      let reference;
+      try {
+        const result = await fetch(endpoint, {
+          method: 'POST',
+          redirect: 'error',
+          headers: credential ? { Authorization: 'Bearer ' + credential, token: credential } : {},
+          body: form,
+          signal: AbortSignal.timeout(15000)
+        });
+        if (!result.ok) {
+          await result.body?.cancel();
+          return { error: [401, 403].includes(result.status) ? 'upload_auth' : 'upload_failed' };
+        }
+        reference = uploadReference(await result.text(), endpoint);
+      } catch {
+        return { error: 'upload_failed' };
+      }
+      if (!reference) return { error: 'upload_failed' };
+      await writeFile(receipt, reference + '\n', { mode: 0o600 });
+      references.push(reference);
+    }
+    return { file: references.length === 1 ? references[0] : references.map((url) => url.replaceAll(',', '%2C')).join(',') };
+  }
+
+  async function deliverArchive(stored, archive, endpoint, uploadEndpoint) {
+    const notification = join(stored.destination, 'notification.txt');
+    const previous = await readOptional(notification);
+    if (!stored.created && !retryableUploadErrors.has(previous)) {
+      return previous || (archive.files.length ? 'upload_in_progress' : 'pending');
+    }
+
+    const lockPath = join(stored.destination, 'delivery.lock');
+    let lock;
+    try {
+      lock = await open(lockPath, 'wx', 0o600);
+    } catch (error) {
+      if (error.code === 'EEXIST') return archive.files.length ? 'upload_in_progress' : 'pending';
+      throw error;
+    }
+    try {
+      const latest = await readOptional(notification);
+      if (latest && !retryableUploadErrors.has(latest)) return latest;
+      let payload = archive.payload;
+      if (archive.files.length) {
+        const upload = endpoint
+          ? await uploadFiles(uploadEndpoint, endpoint, archive.files, stored.destination)
+          : { error: 'upload_unconfigured' };
+        if (upload.error) {
+          await writeFile(notification, upload.error + '\n', { mode: 0o600 });
+          return upload.error;
+        }
+        payload = { ...payload, file: upload.file };
+      }
+      // Record that saving may have started before calling Java. Retries must not repeat an ambiguous save.
+      await writeFile(notification, 'pending\n', { mode: 0o600 });
+      const delivery = await notify(endpoint, payload);
+      await writeFile(notification, delivery + '\n', { mode: 0o600 }).catch(() => {
+        console.warn('[inquiries] Could not save notification status for', archive.reference);
+      });
+      return delivery;
+    } finally {
+      await lock.close();
+      await unlink(lockPath);
+    }
+  }
+
+  async function archiveInquiry(response, body, contentType, endpoint, uploadEndpoint) {
     try {
       directory ??= privateInquiryDirectory(env.INQUIRY_DATA_DIR?.trim());
       const privateDirectory = await directory;
@@ -111,15 +217,10 @@ export function createInquiryHandler({ production = false, env = process.env } =
       const stored = await saveArchive(privateDirectory, archive);
       if (stored.conflict) return json(response, 409, { error: 'submission_conflict' });
 
-      const notification = join(stored.destination, 'notification.txt');
-      let delivery = 'pending';
-      if (stored.created) {
-        delivery = await notify(endpoint, archive.payload);
-        await writeFile(notification, delivery + '\n', { mode: 0o600 }).catch(() => {
-          console.warn('[inquiries] Could not save notification status for', archive.reference);
-        });
-      } else {
-        delivery = (await readFile(notification, 'utf8').catch(() => 'pending')).trim();
+      const delivery = await deliverArchive(stored, archive, endpoint, uploadEndpoint);
+      if (retryableUploadErrors.has(delivery) || delivery === 'upload_in_progress') {
+        const status = delivery === 'upload_in_progress' ? 409 : delivery === 'upload_unconfigured' ? 503 : 502;
+        return json(response, status, { error: delivery });
       }
       return json(response, 201, {
         success: true, reference: archive.reference, delivery: delivery === 'submitted' ? 'submitted' : 'saved'
@@ -158,7 +259,8 @@ export function createInquiryHandler({ production = false, env = process.env } =
       return json(response, 400, { error: multipart ? 'invalid_body' : 'invalid_json' });
     }
     if (body === tooLarge) return json(response, 413, { error: 'too_large' }, { Connection: 'close' });
-    if (multipart) return archiveInquiry(response, body, contentType, endpoint);
+    const uploadEndpoint = configuredUpload || (production || publicSiteRequest ? defaultUploadEndpoint : '');
+    if (multipart) return archiveInquiry(response, body, contentType, endpoint, uploadEndpoint);
 
     const { payload, error } = prepareInquiry(data);
     if (error) return json(response, 400, { error });

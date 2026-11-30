@@ -203,6 +203,10 @@ export const content = {
       budget: 'Combined inquiry length:',
       messages: {
         sending: 'Sending your inquiry…',
+        uploading: 'Uploading attachments and sending your inquiry…',
+        uploadFailed: 'The attachments could not be uploaded. Your input has been kept. Please try again.',
+        uploadUnavailable: 'Attachment uploads are temporarily unavailable. Your input has been kept.',
+        uploadInProgress: 'An attachment upload is already in progress. Please wait before trying again.',
         success: 'Your inquiry has been submitted.',
         tooLong: 'Please shorten your requirements. The full inquiry includes your destination and inquiry type.',
         invalid: 'Check the form fields and your email address before sending.',
@@ -426,6 +430,10 @@ export const content = {
       budget: '合并询盘长度：',
       messages: {
         sending: '正在发送询盘……',
+        uploading: '正在上传附件并发送询盘……',
+        uploadFailed: '附件上传未完成，已保留填写内容，请重试。',
+        uploadUnavailable: '附件上传暂不可用，已保留填写内容。',
+        uploadInProgress: '该询盘的附件仍在上传，请稍候再试。',
         success: '您的询盘已提交。',
         tooLong: '请精简采购需求。合并留言包含目的地和采购类型。',
         invalid: '请检查表单填写内容，并确认邮箱地址无误。',

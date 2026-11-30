@@ -338,15 +338,20 @@ if (form) {
       message_too_long: 'tooLong',
       invalid_fields: 'invalid',
       invalid_submission: 'invalid',
+      invalid_files: 'invalidFiles',
+      storage_unavailable: 'storageError',
+      submission_conflict: 'storageError',
       origin: 'originBlocked',
       unconfigured: 'unavailable',
+      upload_auth: 'uploadUnavailable',
+      upload_unconfigured: 'uploadUnavailable',
+      upload_failed: 'uploadFailed',
+      upload_in_progress: 'uploadInProgress',
       delivery_failed: 'failed'
     };
-    if ([404, 405, 503].includes(response.status)) {
-      showStatus('unavailable');
-      return;
-    }
-    showStatus(Object.hasOwn(errors, result?.error) ? errors[result.error] : 'unconfirmed');
+    if (Object.hasOwn(errors, result?.error)) showStatus(errors[result.error]);
+    else if ([404, 405, 503].includes(response.status)) showStatus('unavailable');
+    else showStatus('unconfirmed');
   }
 
   type.value = initialType || (quoteList.size ? (quoteList.size === 1 ? items[quoteList.keys().next().value].type : 'project') : '');
@@ -421,7 +426,7 @@ if (form) {
     }
 
     fields.disabled = true;
-    showStatus('sending', 'sending');
+    showStatus(files.length ? 'uploading' : 'sending', 'sending');
     try {
       const response = await fetch('/api/inquiries', {
         method: 'POST',
@@ -437,10 +442,6 @@ if (form) {
         submissionId = undefined;
         showStatus(result.delivery === 'submitted' ? 'success' : 'pending', 'success');
         status.textContent += ' ' + status.dataset.received + result.reference;
-      } else if (extended && result?.error === 'invalid_files') {
-        showStatus('invalidFiles');
-      } else if (extended && response.status >= 400 && result?.error !== 'origin') {
-        showStatus('storageError');
       } else if (response.status === 201 && result?.success === true && result.delivery === 'submitted') {
         resetFields();
         showStatus('success', 'success');

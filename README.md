@@ -69,6 +69,8 @@ Java 侧接收 `name`、`email`、`phoneNumber`、`message`、`productId`。合�
 
 设置 Node 进程的 `INQUIRY_DATA_DIR` 为持久的绝对路径，例如 `/var/lib/machinery100/inquiries`，并给运行账号写入权限。该目录应独立于代码发布目录和 Nginx 的公开站点目录。宝塔反代将 `client_max_body_size 11m;` 配置到询盘接口所在的 location。站内允许最多 3 个文件，单个 5 MB，合计 10 MB。
 
-带清单或附件的询盘保存为 `CED-<编号>/inquiry.json` 和原文件，同一编号的重试复用记录。销售从私有目录按编号核对原始需求。Java 收到询盘编号、条数和摘要，`notification.txt` 记录通知结果。结果待确认或缺失时，销售可凭编号从私有目录跟进。纯文字询盘继续走既有 Java 提交流程。
+带清单或附件的询盘先保存为 `CED-<编号>/inquiry.json` 和原文件。存在附件时，Node 逐个以 multipart 的 `file` 字段上传至 `https://q.scyllatech.cn/quant/file/upload`。各文件都返回下载链接后，才向 `saveInquiry` 发送询盘和 `file` 字段。单个附件沿用 Java 返回的链接。多个附件暂按逗号拼接为字符串，生产保存格式仍需与 Java 确认。
+
+Java 上传接口需服务端凭证。上传与保存接口同源时默认复用 `INQUIRY_API_TOKEN`，也可用 `INQUIRY_UPLOAD_API_TOKEN` 单独配置。测试时可用 `INQUIRY_UPLOAD_API_URL` 指向模拟接口，保存接口则通过 `INQUIRY_API_URL` 配置。清单或附件触发本地归档时，同一编号重试会复用已上传文件的链接。`notification.txt` 记录上传或保存状态，便于销售按编号跟进。
 
 报价时可使用 [销售报价表](ops/quotation-template.csv)。每次更新保留原询盘号并递增报价版本。正式报价应逐项复核适配、数量、币种、贸易条件、交期与有效期。

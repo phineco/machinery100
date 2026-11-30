@@ -8,6 +8,10 @@ export const uploadLimit = 10_250_000;
 const catalog = JSON.parse(await readFile(new URL('../src/catalog.json', import.meta.url), 'utf8'));
 const catalogById = new Map(Object.values(catalog).flat().map((item) => [item.id, item]));
 const publicDirectory = fileURLToPath(new URL('../dist', import.meta.url));
+const attachmentContentTypes = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', csv: 'text/csv'
+};
 
 export async function privateInquiryDirectory(directory) {
   if (!directory) return null;
@@ -72,6 +76,7 @@ export async function prepareArchive(bytes, contentType) {
     files.push({
       originalName: file.name.slice(0, 255),
       storedName: 'file-' + (index + 1) + '.' + ext,
+      contentType: attachmentContentTypes[ext],
       size: buffer.length,
       buffer
     });
@@ -81,7 +86,7 @@ export async function prepareArchive(bytes, contentType) {
   const notificationSummary = [
     'Inquiry reference: ' + reference,
     'Catalog lines: ' + lines.length + ' · Attachments: ' + files.length,
-    data.requirements.trim().slice(0, 120)
+    files.length ? data.requirements.trim() : data.requirements.trim().slice(0, 120)
   ].join('\n');
   const { payload, error } = prepareInquiry({ ...data, requirements: notificationSummary });
   if (error) return { error };
@@ -90,8 +95,8 @@ export async function prepareArchive(bytes, contentType) {
     reference, name: data.name, email: data.email, phoneNumber: data.phoneNumber,
     country: data.country, type: data.type, locale: data.locale, consent: data.consent,
     requirements: data.requirements, lines,
-    files: files.map(({ buffer, ...file }) => ({
-      ...file, sha256: createHash('sha256').update(buffer).digest('hex')
+    files: files.map(({ originalName, storedName, size, buffer }) => ({
+      originalName, storedName, size, sha256: createHash('sha256').update(buffer).digest('hex')
     }))
   };
   const digest = createHash('sha256').update(JSON.stringify(record)).digest('hex');
