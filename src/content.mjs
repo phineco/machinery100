@@ -10,7 +10,7 @@ export const content = {
       all: 'All', category: 'Category', weight: 'Excavator weight class', travel: 'Travel',
       travelLabels: { tracked: 'Tracked', wheeled: 'Wheeled', 'walk-behind': 'Walk-behind' },
       noResults: 'No matching categories. Try another search or choose All to clear a filter.',
-      details: 'Selection guide', related: 'Related categories',
+      related: 'Related categories',
       imageNote: 'Images show product types. Confirm the actual configuration and fit when requesting a quote.'
     },
     search: {
@@ -41,6 +41,7 @@ export const content = {
     photoCredit: 'On-site photo at a manufacturing partner’s workshop in China',
     home: {
       title: 'Mini excavators, attachments and spare parts from China',
+      seoDescription: 'Source mini excavators, compact loaders, excavator attachments and spare parts from China. Share your machine model or part number for a fit check and quote.',
       headline: 'Source compact equipment from China',
       caption: 'Mini excavator · equipment illustration',
       intro: 'Find mini machines, attachments for small to large carriers, and replacement parts. We check fit and availability with factories and suppliers in China.',
@@ -82,6 +83,8 @@ export const content = {
     },
     equipment: {
       title: 'Mini & compact machines',
+      seoTitle: 'Mini Excavators & Compact Construction Equipment',
+      seoDescription: 'Browse 0.8–8 t excavator weight classes, skid steer loaders, compact wheel loaders, forklifts and rollers. Request a quote for your application and destination.',
       description: 'Explore mini excavators, skid steers, compact loaders and rollers. Share the site access, operating weight and configuration you need.',
       checklistTitle: 'What to include',
       checklist: [
@@ -93,6 +96,8 @@ export const content = {
     },
     attachments: {
       title: 'Attachments by application',
+      seoTitle: 'Excavator Attachments: Buckets, Breakers & Couplers',
+      seoDescription: 'Browse excavator buckets, hydraulic breakers, augers and quick couplers. Share the machine model, pin dimensions and hydraulic requirements to check fit.',
       description: 'Source buckets, breakers, augers and quick couplers for small, medium and large machines. We check the interface for your specific carrier.',
       action: 'Request an attachment fit check',
       checklistTitle: 'How we check the fit',
@@ -104,6 +109,8 @@ export const content = {
     },
     parts: {
       title: 'Machinery spare parts',
+      seoTitle: 'Excavator & Heavy Equipment Spare Parts',
+      seoDescription: 'Browse hydraulic pumps, filters, undercarriage parts and gearboxes. Request replacement parts by part number, machine model, serial number or nameplate photo.',
       description: 'Share a part number or machine model so we can review fit and availability.',
       checklistTitle: 'What helps us check fit',
       checklist: [
@@ -120,6 +127,8 @@ export const content = {
     ],
     manufacturing: {
       title: 'Manufacturing partners in China',
+      seoTitle: 'Construction Machinery Manufacturing Partners in China',
+      seoDescription: 'See production equipment and workshop footage from our manufacturing partners in China. Discuss machining, fabrication and order-specific inspection requirements.',
       description: 'A look at the workshops and production equipment behind our sourcing network.',
       equipmentTitle: 'Production equipment',
       workshopTitle: 'Workshop environment',
@@ -133,6 +142,8 @@ export const content = {
     },
     delivery: {
       title: 'Services, delivery & support',
+      seoTitle: 'Construction Equipment Export, Inspection & Delivery',
+      seoDescription: 'See how we confirm attachment fit, review packing and inspection requirements, and arrange export shipping for construction machines, attachments and parts.',
       description: 'See how we check fit, confirm your quote, inspect the goods and prepare shipment for machines, attachments and spare parts.',
       processTitle: 'From inquiry to shipment',
       steps: [
@@ -161,6 +172,8 @@ export const content = {
     },
     contact: {
       title: 'Tell us what you’re sourcing',
+      seoTitle: 'Request a Construction Equipment & Parts Quote',
+      seoDescription: 'Get a sourcing quote for construction equipment, excavator attachments or replacement parts. Send your model, part number, photos or purchase list.',
       description: 'A list of models, a part number or a brief description of the job is enough to start.',
       formTitle: 'Send an inquiry',
       note: 'Share your requirements with our team. You can also save a draft to finish later.',
@@ -219,7 +232,7 @@ export const content = {
       all: '全部', category: '品类', weight: '挖掘机吨位', travel: '行走方式',
       travelLabels: { tracked: '履带式', wheeled: '轮式', 'walk-behind': '手扶式' },
       noResults: '没有符合条件的品类。可更换关键词，或选择「全部」清除对应筛选。',
-      details: '选型说明', related: '相关品类',
+      related: '相关品类',
       imageNote: '图片为品类示意，实际配置与适配信息请在询价时确认。'
     },
     search: {
@@ -250,6 +263,7 @@ export const content = {
     photoCredit: '中国合作工厂车间实拍',
     home: {
       title: '小微工程机械、大中小型主机属具与配件采购',
+      seoDescription: '从中国采购微型挖掘机、小型装载机、工程机械属具和维修配件。提交设备型号、件号或采购清单，核对适配和供货后获取报价。',
       headline: '从中国采购小微工程机械',
       caption: '微型挖掘机 · 机型示意图',
       intro: '整机、属具、配件均可按需询价。属具覆盖大、中、小型主机，我们与国内厂商核对适配和供货情况。',
@@ -291,6 +305,8 @@ export const content = {
     },
     equipment: {
       title: '小微工程机械',
+      seoTitle: '微型挖掘机、小型装载机与工程机械采购',
+      seoDescription: '浏览 0.8–8 吨挖掘机、滑移装载机、小型轮式装载机、叉车和压路机。提供工况、配置和目的地，确认供货并获取报价。',
       description: '按作业空间和工作重量选微型挖掘机、滑移装载机、小型装载机或压路机，再与供应商核对具体配置。',
       checklistTitle: '建议提供的信息',
       checklist: [
@@ -302,6 +318,8 @@ export const content = {
     },
     attachments: {
       title: '工程机械属具',
+      seoTitle: '挖掘机属具采购｜挖斗、破碎锤与快换接头',
+      seoDescription: '为大、中、小型挖掘机选配挖斗、液压破碎锤、螺旋钻和快换接头。按主机型号、销轴尺寸和液压条件核对适配。',
       description: '为大、中、小型主机选配挖斗、破碎锤、螺旋钻和快换接头。按作业用途选型，再核对主机接口。',
       action: '咨询属具适配',
       checklistTitle: '如何核对适配',
@@ -313,6 +331,8 @@ export const content = {
     },
     parts: {
       title: '工程机械配件',
+      seoTitle: '挖掘机与工程机械配件｜液压件、滤芯和底盘件',
+      seoDescription: '浏览液压泵、滤芯、底盘件、齿轮箱等维修配件，按零件号、设备型号、序列号或铭牌照片询配。',
       description: '提供零件号或设备型号，我们会据此核对适配和供货情况。',
       checklistTitle: '核对适配需要的信息',
       checklist: [
@@ -329,6 +349,8 @@ export const content = {
     ],
     manufacturing: {
       title: '中国制造合作工厂',
+      seoTitle: '中国工程机械制造合作工厂与加工能力',
+      seoDescription: '查看中国合作工厂的实拍巡览与生产设备，了解工程机械机加工、金属制造以及逐单核对检验资料的方式。',
       description: '查看我们在国内合作的生产车间与设备。',
       equipmentTitle: '生产设备',
       workshopTitle: '厂房环境',
@@ -342,6 +364,8 @@ export const content = {
     },
     delivery: {
       title: '交付与支持',
+      seoTitle: '工程机械出口交付、验货与运输',
+      seoDescription: '了解整机、属具和配件的出口采购流程，包含适配确认、验货、包装、集装箱运输和出运文件。',
       description: '了解整机、属具和配件从选型、适配核对、报价到验货出运的流程，以及各阶段要确认的事项。',
       processTitle: '从询盘到出运',
       steps: [
@@ -370,6 +394,8 @@ export const content = {
     },
     contact: {
       title: '告诉我们您的采购需求',
+      seoTitle: '工程机械、属具与维修配件询价',
+      seoDescription: '提交整机、属具或维修配件的采购需求。可提供型号、件号、照片或采购清单，用于适配核对和报价。',
       description: '一份机型清单、一个零件号或一段工况描述，都可以作为沟通起点。',
       formTitle: '发送询盘',
       note: '填写采购需求后可直接发送给我们，也可以先保存草稿。',

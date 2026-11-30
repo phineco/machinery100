@@ -42,7 +42,12 @@ npm run build
 | `WHATSAPP_NUMBER` | 公开号码，含国家区号且仅数字，默认 `8618949813729`。 |
 | `FACEBOOK_URL` | 官方 Facebook 主页的 HTTPS 链接，配置并构建后出现在全站悬浮联系菜单。 |
 
-`npm run dev` 构建禁止索引的本地预览。生产发布时执行 `npm run build`，然后可在已验证的 Google Search Console 站点资源提交 `/sitemap.xml`。
+## 海外搜索收录
+
+- `npm run dev` 生成禁止索引的本地预览。生产使用 `npm run build`，确认正式站的 `robots.txt` 允许抓取，并指向正式站的 `sitemap.xml`。
+- 搜索标题与描述维护在 `src/content.mjs` 和 `src/catalog-guides.mjs`。目录卡片链接到有独立选型内容的指南，指南和目录的结构化面包屑与页面一致。站点地图包含中英文对应关系和主要图片。筛选参数和询盘预填参数归并到对应的目录或联系页。
+- 正式地址统一为 `https://www.machinery100.com`。在宝塔为 `machinery100.com` 配置有效的 HTTPS 证书，并将裸域和 HTTP 版本永久重定向到 HTTPS 的 `www` 域名，保留路径及查询参数。Node 服务将根路径和 `index.html` 入口归并到正式页面。若 Nginx 直接托管静态文件，在 Nginx 配置相同跳转。
+- 部署后在已验证的 Google Search Console 和 Bing Webmaster Tools 提交 `https://www.machinery100.com/sitemap.xml`，并用 Google 的网址检查验证首页、目录页和新增选型页的可抓取状态。
 
 ## 生产询盘配置
 

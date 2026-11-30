@@ -44,16 +44,21 @@ const server = createServer(async (request, response) => {
 
   try {
     const url = new URL(request.url, 'http://' + host);
-    if (url.pathname === '/') {
-      response.writeHead(302, { Location: '/en/' }).end();
+    const pathname = url.pathname.replace(/^\/+/, '/');
+    if (pathname === '/' || pathname === '/index.html') {
+      response.writeHead(308, { Location: '/en/' + url.search }).end();
       return;
     }
-    file = resolve(base, '.' + decodeURIComponent(url.pathname));
+    file = resolve(base, '.' + decodeURIComponent(pathname));
     if (relative(base, file).startsWith('..')) throw new Error('Outside preview directory');
     details = await stat(file);
+    if (details.isFile() && pathname.endsWith('/index.html')) {
+      response.writeHead(308, { Location: pathname.slice(0, -'index.html'.length) + url.search }).end();
+      return;
+    }
     if (details.isDirectory()) {
-      if (!url.pathname.endsWith('/')) {
-        response.writeHead(308, { Location: url.pathname + '/' + url.search }).end();
+      if (!pathname.endsWith('/')) {
+        response.writeHead(308, { Location: pathname + '/' + url.search }).end();
         return;
       }
       file = join(file, 'index.html');

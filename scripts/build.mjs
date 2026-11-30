@@ -234,12 +234,22 @@ const itemPath = (locale, item) => catalogGuides[item.id]
   : pathFor(locale, item.type) + '#' + item.id;
 const quotePath = (locale, item) => contactFor(locale, item.type) + '&item=' + item.id;
 
-function breadcrumb(locale, type, current = '') {
-  const t = content[locale];
-  const section = current ? '<a href="' + pathFor(locale, type) + '">' + t.nav[type] + '</a>' : t.nav[type];
+function breadcrumbTrail(locale, page) {
+  const item = itemsById.get(page);
+  const type = item?.type ?? page;
+  const nav = content[locale].nav;
+  const trail = [['home', nav.home], [type, nav[type]]];
+  if (item) trail.push([page, item[locale]]);
+  return trail;
+}
+
+function breadcrumb(locale, page) {
+  const trail = breadcrumbTrail(locale, page);
   return '<nav class="breadcrumb" aria-label="' + (locale === 'en' ? 'Breadcrumb' : '当前位置') + '">' +
-    '<a href="' + pathFor(locale) + '">' + t.nav.home + '</a><span aria-hidden="true"> / </span>' + section +
-    (current ? '<span aria-hidden="true"> / </span>' + escapeHtml(current) : '') + '</nav>';
+    trail.map(([key, name], i) => i === trail.length - 1
+      ? '<span aria-current="page">' + escapeHtml(name) + '</span>'
+      : '<a href="' + pathFor(locale, key) + '">' + escapeHtml(name) + '</a>'
+    ).join('<span aria-hidden="true"> / </span>') + '</nav>';
 }
 
 function itemActions(locale, item) {
@@ -271,11 +281,12 @@ function sourcing(locale, page, t) {
   const cards = items.map((item) => {
     const guide = catalogGuides[item.id];
     const category = groups[item.group][locale];
+    const title = escapeHtml(item[locale]);
+    const heading = guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + title + '</a>' : title;
     return '<li id="' + item.id + '" tabindex="-1" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
-      '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + escapeHtml(item[locale]) + '</h2>' +
+      '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + heading + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
-      (guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + t.purchase.details + ' →</a>' : '') +
       itemActions(locale, item) + '</div></li>';
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
@@ -293,7 +304,7 @@ function guidePage(locale, item, t) {
   const [intro, ...facts] = guide[locale];
   const photo = item.imageUrl ? '<figure>' + catalogImage(locale, item) +
     '<figcaption>' + t.purchase.imageNote + '</figcaption></figure>' : '';
-  return '<section class="section wrap catalog-page">' + breadcrumb(locale, item.type, item[locale]) +
+  return '<section class="section wrap catalog-page">' + breadcrumb(locale, item.id) +
     '<div class="guide-layout"><div><h1 class="heading-1">' + escapeHtml(item[locale]) + '</h1><p class="catalog-intro">' + intro +
     '</p><dl>' + facts.map(([label, value]) => '<div><dt>' + escapeHtml(label) + '</dt><dd>' +
       escapeHtml(value) + '</dd></div>').join('') + '</dl>' + itemActions(locale, item) + '</div>' + photo +
@@ -396,23 +407,74 @@ const pageRenderers = {
   contact
 };
 
+function alternateUrls(key) {
+  return [...locales, 'x-default'].map((language) => [language, siteUrl + pathFor(language === 'x-default' ? 'en' : language, key)]);
+}
+
+function pageImage(locale, key, t) {
+  const item = itemsById.get(key) ?? itemsById.get(homeCatalogCovers[key]);
+  if (item?.imageUrl) return { url: new URL(item.imageUrl, siteUrl).href, alt: item[locale] };
+  if (key === 'home') return { url: siteUrl + asset('mini-excavator.webp'), alt: t.home.caption };
+  if (key === 'manufacturing') return { url: siteUrl + asset('tour-poster.webp'), alt: t.photoCredit };
+  return null;
+}
+
+function structuredData(locale, key) {
+  const graph = [];
+  if (key === 'home') {
+    const organization = { '@id': siteUrl + '/#organization' };
+    graph.push({
+      '@type': 'Organization', ...organization, name: brand, url: siteUrl + '/', logo: siteUrl + asset('favicon.png'),
+      email, telephone: '+' + whatsapp, ...(facebook ? { sameAs: [facebook] } : {})
+    }, {
+      '@type': 'WebSite', '@id': siteUrl + '/#website', url: siteUrl + '/', name: brand,
+      alternateName: 'Machinery100', inLanguage: locales, publisher: organization
+    });
+  } else if (Object.hasOwn(catalog, key) || itemsById.has(key)) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbTrail(locale, key).map(([route, name], i) => ({
+        '@type': 'ListItem', position: i + 1, name, item: siteUrl + pathFor(locale, route)
+      }))
+    });
+  }
+  if (!graph.length) return '';
+  return '<script type="application/ld+json">' +
+    JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c') + '</script>';
+}
+
 function head(locale, key, t) {
-  const item = itemsById.get(key);
-  const title = item?.[locale] ?? t[key].title;
-  const description = item ? catalogGuides[key][locale][0] : key === 'home' ? t.home.intro : t[key].description;
-  const alternatives = siteUrl
-    ? '<link rel="canonical" href="' + siteUrl + pathFor(locale, key) + '">' +
-      locales.map((lang) => '<link rel="alternate" hreflang="' + lang + '" href="' + siteUrl + pathFor(lang, key) + '">').join('') +
-      '<link rel="alternate" hreflang="x-default" href="' + siteUrl + pathFor('en', key) + '">'
-    : '<meta name="robots" content="noindex,nofollow">';
-  const schema = key === 'home' && siteUrl ? '<script type="application/ld+json">' + JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Organization', '@id': siteUrl + '/#organization',
-    name: brand, url: siteUrl, email, telephone: '+' + whatsapp, ...(facebook ? { sameAs: [facebook] } : {})
-  }).replaceAll('<', '\\u003c') + '</script>' : '';
+  const guide = catalogGuides[key];
+  const title = (guide ? guide.seoTitle[locale] : t[key].seoTitle ?? t[key].title) + ' | ' + brand;
+  const description = guide ? guide[locale][0] : t[key].seoDescription ?? t[key].description;
+  let discovery = '<meta name="robots" content="noindex,nofollow">';
+  if (siteUrl) {
+    const canonical = siteUrl + pathFor(locale, key);
+    const image = pageImage(locale, key, t);
+    const og = { type: 'website', site_name: brand, title, description, url: canonical,
+      ...(image ? { image: image.url, 'image:alt': image.alt } : {}) };
+    discovery = '<link rel="canonical" href="' + canonical + '">' +
+      alternateUrls(key).map(([lang, url]) => '<link rel="alternate" hreflang="' + lang + '" href="' + url + '">').join('') +
+      '<meta name="robots" content="max-image-preview:large">' +
+      Object.entries(og).map(([key, value]) => '<meta property="og:' + key + '" content="' + escapeHtml(value) + '">').join('') +
+      structuredData(locale, key);
+  }
   return '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>' + escapeHtml(title) + ' | ' + brand + '</title><meta name="description" content="' + escapeHtml(description) + '">' +
-    alternatives + schema + '<link rel="icon" href="/assets/favicon.png">' + stylesheets +
+    '<title>' + escapeHtml(title) + '</title><meta name="description" content="' + escapeHtml(description) + '">' +
+    discovery + '<link rel="icon" href="/assets/favicon.png">' + stylesheets +
     '<script src="/assets/site.js" type="module"></script>';
+}
+
+function sitemap() {
+  const entries = siteUrl ? locales.flatMap((locale) => Object.keys(routes).map((key) => {
+    const image = pageImage(locale, key, content[locale]);
+    return '<url><loc>' + siteUrl + pathFor(locale, key) + '</loc>' +
+      alternateUrls(key).map(([lang, url]) => '<xhtml:link rel="alternate" hreflang="' + lang + '" href="' + url + '"/>').join('') +
+      (image ? '<image:image><image:loc>' + escapeHtml(image.url) + '</image:loc></image:image>' : '') + '</url>';
+  })) : [];
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" ' +
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + entries.join('\n') + '\n</urlset>\n';
 }
 
 async function render() {
@@ -445,10 +507,7 @@ async function render() {
   await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">' + stylesheets + '<title>Page not found | China Equipment Direct</title><main class="section wrap"><h1 class="heading-1">' + content.en.notFound + ' / ' + content['zh-CN'].notFound + '</h1><p><a href="/en/">Home</a> · <a lang="zh-CN" href="/zh-CN/">首页</a></p></main></html>\n');
   const robots = siteUrl ? 'User-agent: *\nAllow: /\nSitemap: ' + siteUrl + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n';
   await writeFile(join(dist, 'robots.txt'), robots);
-  await writeFile(join(dist, 'sitemap.xml'),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    (siteUrl ? locales.flatMap((lang) => Object.keys(routes).map((key) => '<url><loc>' + siteUrl + pathFor(lang, key) + '</loc></url>')).join('\n') : '') +
-    '</urlset>\n');
+  await writeFile(join(dist, 'sitemap.xml'), sitemap());
   const assets = await readdir(join(dist, 'assets'), { recursive: true, withFileTypes: true });
   console.log('Built ' + locales.length * Object.keys(routes).length + ' pages into dist/ with ' + assets.filter((entry) => entry.isFile()).length + ' assets.');
 }
