@@ -58,7 +58,7 @@ export function createInquiryHandler({ production = false, env = process.env } =
   const base = env.API_BASE_URL?.trim() || env.NEXT_PUBLIC_API_BASE_URL?.trim() ||
     (production ? defaultProductionApi : '');
   const endpoint = env.INQUIRY_API_URL?.trim() || (base && base.replace(/\/+$/, '') + '/machiapi/saveInquiry');
-  const siteOrigin = env.SITE_URL?.trim() || (production ? publicOrigin : '');
+  const siteOrigin = env.SITE_URL?.trim().replace(/\/+$/, '') || (production ? publicOrigin : '');
   const token = env.INQUIRY_API_TOKEN;
 
   let directory;
@@ -134,7 +134,11 @@ export function createInquiryHandler({ production = false, env = process.env } =
   return async function inquiryHandler(request, response) {
     if (request.method !== 'POST') return json(response, 405, { error: 'method' }, { Allow: 'POST' });
     const origin = request.headers.origin;
-    if (origin && origin !== (siteOrigin || 'http://' + request.headers.host)) {
+    const fetchSite = request.headers['sec-fetch-site'];
+    const expectedOrigin = siteOrigin || 'http://' + request.headers.host;
+    // The browser compares public origins before TLS termination or proxy host rewriting.
+    if (fetchSite === 'cross-site' || fetchSite === 'same-site' ||
+        (fetchSite !== 'same-origin' && origin && origin !== expectedOrigin)) {
       return json(response, 403, { error: 'origin' });
     }
     const contentType = request.headers['content-type'] ?? '';

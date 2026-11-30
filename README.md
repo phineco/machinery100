@@ -53,7 +53,7 @@ npm run build
 
 运行 `npm start` 时默认使用已有的 `https://q.scyllatech.cn/quant/machiapi/saveInquiry`。可通过服务端环境变量 `INQUIRY_API_URL` 覆盖完整地址，或通过 `API_BASE_URL` 覆盖 Java 根地址。也兼容旧部署的 `NEXT_PUBLIC_API_BASE_URL`。如果上游要求认证，将 `INQUIRY_API_TOKEN` 放在 Node.js 进程环境中。
 
-构建和 Node.js 进程都使用正式的 `SITE_URL`。反向代理应传递原站 Host，保留同源路径。例如 Node.js 使用默认端口时可配置：
+构建和 Node.js 进程都使用 `SITE_URL=https://www.machinery100.com`。宝塔使用 `npm start` 启动生产服务。反向代理应传递原站 Host、Origin 和 Sec-Fetch-Site，保留同源路径。浏览器明确发出跨源请求时接口返回 `403 origin`。没有 Sec-Fetch-Site 的客户端使用配置的站点来源校验。例如 Node.js 使用默认端口时可配置：
 
 ```nginx
 location = /api/inquiries {

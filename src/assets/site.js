@@ -338,6 +338,7 @@ if (form) {
       message_too_long: 'tooLong',
       invalid_fields: 'invalid',
       invalid_submission: 'invalid',
+      origin: 'originBlocked',
       unconfigured: 'unavailable',
       delivery_failed: 'failed'
     };
@@ -438,7 +439,7 @@ if (form) {
         status.textContent += ' ' + status.dataset.received + result.reference;
       } else if (extended && result?.error === 'invalid_files') {
         showStatus('invalidFiles');
-      } else if (extended && response.status >= 400) {
+      } else if (extended && response.status >= 400 && result?.error !== 'origin') {
         showStatus('storageError');
       } else if (response.status === 201 && result?.success === true && result.delivery === 'submitted') {
         resetFields();

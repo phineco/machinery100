@@ -206,6 +206,7 @@ export const content = {
         success: 'Your inquiry has been submitted.',
         tooLong: 'Please shorten your requirements. The full inquiry includes your destination and inquiry type.',
         invalid: 'Check the form fields and your email address before sending.',
+        originBlocked: 'This page was blocked from sending the inquiry. Your input has been kept.',
         unavailable: 'Online inquiries are temporarily unavailable. Your input has been kept.',
         failed: 'Your inquiry could not be sent. Your input has been kept. Please try again later.',
         unconfirmed: 'We could not confirm receipt. Your input has been kept. Please check before sending again.'
@@ -428,6 +429,7 @@ export const content = {
         success: '您的询盘已提交。',
         tooLong: '请精简采购需求。合并留言包含目的地和采购类型。',
         invalid: '请检查表单填写内容，并确认邮箱地址无误。',
+        originBlocked: '此页面的询盘请求被拦截，已保留填写内容。',
         unavailable: '在线询盘暂不可用，已保留填写内容。',
         failed: '询盘暂时无法送达，已保留填写内容。请稍后重试。',
         unconfirmed: '暂未确认收件结果，已保留填写内容。请先核实，再决定是否重发。'
