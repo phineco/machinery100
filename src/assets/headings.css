@@ -1,11 +1,11 @@
 /* Desktop and mobile heading sizes */
 :root {
-  --heading-h1-size: 24px;
-  --heading-h2-size: 20px;
-  --heading-h3-size: 16px;
-  --heading-h1-mobile-size: 20px;
-  --heading-h2-mobile-size: 18px;
-  --heading-h3-mobile-size: 16px;
+  --heading-h1-size: 26px;
+  --heading-h2-size: 24px;
+  --heading-h3-size: 18px;
+  --heading-h1-mobile-size: 22px;
+  --heading-h2-mobile-size: 20px;
+  --heading-h3-mobile-size: 18px;
 
   /* Component headings */
   --heading-home-hero-size: clamp(2.4rem, 4vw, 3.5rem);
