@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { brand, publicOrigin } from '../src/identity.mjs';
 import { catalogGuides } from '../src/catalog-guides.mjs';
 import { content } from '../src/content.mjs';
-import { capabilityImages, equipment, workshop } from '../src/media.mjs';
+import { capabilityImages, equipment, manufacturingVideos, workshop } from '../src/media.mjs';
 import { inquiryLimits } from '../src/assets/inquiry-payload.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -332,14 +332,19 @@ function manufacturing(locale, t) {
   const topic = t.manufacturing;
   const gallery = (items, title) =>
     '<section class="gallery-section"><h2 class="heading-2">' + title + '</h2>' + photoGallery(locale, items) + '</section>';
+  const videos = Object.entries(manufacturingVideos).map(([key, { file, poster, width, height }]) => {
+    const text = topic.videos[key];
+    return '<article class="tour-card"><h2 class="heading-2">' + escapeHtml(text.title) +
+      '</h2><p>' + escapeHtml(text.note) + '</p>' +
+      '<noscript><a href="' + asset(file) + '">' + escapeHtml(text.fallback) + '</a></noscript>' +
+      '<figure class="tour-figure"><img src="' + asset(poster) + '" width="' + width + '" height="' + height +
+      '" loading="lazy" decoding="async" alt="">' +
+      '<button type="button" class="button button--dark tour-play" data-video="' + asset(file) +
+      '" data-video-label="' + escapeHtml(text.label) + '" hidden>' + escapeHtml(text.play) + '</button>' +
+      '<div class="video-slot" data-video-slot hidden></div></figure></article>';
+  }).join('');
   return lead(topic) +
-    '<section class="section wrap tour-section"><div class="tour-copy"><h2 class="heading-2">' + topic.tourTitle + '</h2><p>' + topic.tourNote + '</p>' +
-    '<noscript><a href="' + asset('workshop-tour.mp4') + '">' + topic.videoFallback + '</a></noscript></div>' +
-    '<figure class="tour-figure"><img src="' + asset('tour-poster.webp') +
-    '" width="544" height="680" loading="lazy" decoding="async" alt="' + t.photoCredit + '">' +
-    '<button type="button" class="button button--dark tour-play" data-video="' +
-    asset('workshop-tour.mp4') + '" data-video-label="' + topic.videoLabel + '" hidden>' + topic.play + '</button>' +
-    '<div class="video-slot" data-video-slot hidden></div></figure></section>' +
+    '<div class="section wrap tour-section">' + videos + '</div>' +
     '<div class="section wrap gallery-stack">' +
     gallery(equipment, topic.equipmentTitle) +
     gallery(workshop, topic.workshopTitle) + '</div>' +
@@ -429,7 +434,7 @@ function pageImage(locale, key, t) {
   const item = itemsById.get(key) ?? itemsById.get(homeCatalogCovers[key]);
   if (item?.imageUrl) return { url: new URL(item.imageUrl, siteUrl).href, alt: item[locale] };
   if (key === 'home') return { url: siteUrl + asset('mini-excavator.webp'), alt: t.home.caption };
-  if (key === 'manufacturing') return { url: siteUrl + asset('tour-poster.webp'), alt: t.photoCredit };
+  if (key === 'manufacturing') return { url: siteUrl + asset(manufacturingVideos.workshop.poster), alt: t.photoCredit };
   return null;
 }
 
@@ -496,6 +501,8 @@ async function render() {
     ...Object.values(capabilityImages).map(({ file }) => access(join(root, 'src/assets', file))),
     ...workshop.map(({ file }) => access(join(root, 'src/assets', file))),
     ...equipment.map(({ file }) => access(join(root, 'src/assets', file))),
+    ...Object.values(manufacturingVideos).flatMap(({ file, poster }) =>
+      [file, poster].map((name) => access(join(root, 'src/assets', name)))),
     ...entries.filter(({ imageUrl }) => localCatalogImage.test(imageUrl))
       .map(({ imageUrl }) => access(join(root, 'src', imageUrl.slice(1))))
   ]);

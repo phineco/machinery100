@@ -175,9 +175,9 @@ if (catalogSearch) {
   });
 }
 
-const play = document.querySelector('[data-video]');
-const slot = document.querySelector('[data-video-slot]');
-if (play && slot) {
+const videoSlots = [...document.querySelectorAll('[data-video-slot]')];
+for (const slot of videoSlots) {
+  const play = slot.parentElement.querySelector('[data-video]');
   play.hidden = false;
   play.addEventListener('click', () => {
     const video = document.createElement('video');
@@ -186,6 +186,11 @@ if (play && slot) {
     video.playsInline = true;
     video.preload = 'metadata';
     video.setAttribute('aria-label', play.dataset.videoLabel);
+    video.addEventListener('play', () => {
+      for (const other of videoSlots) {
+        if (other !== slot) other.querySelector('video')?.pause();
+      }
+    });
     slot.replaceChildren(video);
     slot.hidden = false;
     play.hidden = true;

@@ -136,11 +136,22 @@ export const content = {
       description: 'A look at the workshops and production equipment behind our sourcing network.',
       equipmentTitle: 'Production equipment',
       workshopTitle: 'Workshop environment',
-      tourTitle: 'Workshop walkthrough',
-      tourNote: 'On-site footage from a partner workshop in China.',
-      play: 'Play workshop video',
-      videoLabel: 'Workshop walkthrough, without audio',
-      videoFallback: 'Open the workshop video',
+      videos: {
+        workshop: {
+          title: 'Workshop walkthrough',
+          note: 'On-site footage from a partner workshop in China.',
+          play: 'Play workshop video',
+          label: 'Workshop walkthrough, without audio',
+          fallback: 'Open the workshop video'
+        },
+        forklift: {
+          title: 'Forklift dispatch',
+          note: 'Forklifts loaded on transport trailers.',
+          play: 'Play forklift video',
+          label: 'Forklift dispatch footage',
+          fallback: 'Open the forklift video'
+        }
+      },
       qualityTitle: 'Confirm inspection requirements for your order',
       qualityText: 'Include the model or part number and any dimensions, tolerances or documents your team needs to review. We’ll confirm what can be supplied for that item.'
     },
@@ -365,11 +376,22 @@ export const content = {
       description: '查看我们在国内合作的生产车间与设备。',
       equipmentTitle: '生产设备',
       workshopTitle: '厂房环境',
-      tourTitle: '车间巡览',
-      tourNote: '视频在国内合作工厂实地拍摄。',
-      play: '播放车间视频',
-      videoLabel: '车间巡览，无音轨',
-      videoFallback: '打开车间视频',
+      videos: {
+        workshop: {
+          title: '车间巡览',
+          note: '视频在国内合作工厂实地拍摄。',
+          play: '播放车间视频',
+          label: '车间巡览，无音轨',
+          fallback: '打开车间视频'
+        },
+        forklift: {
+          title: '叉车装运',
+          note: '叉车装车后的现场画面。',
+          play: '播放叉车视频',
+          label: '叉车装运实拍',
+          fallback: '打开叉车视频'
+        }
+      },
       qualityTitle: '按订单确认检验要求',
       qualityText: '如需查阅检验资料，请提供型号或零件号，并说明希望核对的尺寸、公差或文件，我们会确认该产品可提供的资料。'
     },

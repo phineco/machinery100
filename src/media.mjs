@@ -5,6 +5,11 @@ export const capabilityImages = {
   composites: { file: 'capability-composites.webp', width: 820, height: 551 }
 };
 
+export const manufacturingVideos = {
+  workshop: { file: 'workshop-tour.mp4', poster: 'tour-poster.webp', width: 544, height: 680 },
+  forklift: { file: 'forklift-dispatch.mp4', poster: 'forklift-dispatch-poster.webp', width: 540, height: 720 }
+};
+
 export const workshop = [
   { file: 'workshop-aerial.webp', en: 'Factory grounds from above', 'zh-CN': '工厂俯瞰', source: 'https://www.yanxuxz.com/case/119.html' },
   { file: 'workshop-cnc.webp', en: 'Machining workshop', 'zh-CN': '机加工车间', source: 'https://www.yanxuxz.com/case/123.html' },

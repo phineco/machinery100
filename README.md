@@ -21,6 +21,7 @@ npm run dev
 - 叉车与仓储搬运品类的额定载重和工况参考项目提供的电动、内燃型谱与[合力产品中心](https://www.helichina.com/product/)。配图为无品牌的设备类型示意图。旧目录条目标记为 `archived` 时，仍可识别已保存的询价单编号。
 - [首页生产加工能力来源](docs/manufacturing-capability-sources.md)记录抖音作品标题分析、新材料工艺和首页图片出处。
 - `src/media.mjs` 保存设备与场地实拍的双语描述和出处。首屏小挖使用标明为示意图的 AI 生成图。首页车间近景来自 `IMG_4768.HEIC`。巡览短片选自 `IMG_4760.MOV` 和 `IMG_4759.MOV`。
+- Manufacturing 页的叉车装运视频选自 `叉车/1.mp4` 的 00:05 至片尾，以及 `叉车/2.mp4` 的 00:08 至 00:20。两段按此顺序拼接，封面从成片截取。
 - [生产设备相册](https://www.yanxuxz.com/case/1/)与[厂房环境相册](https://www.yanxuxz.com/case/3/)的选用图片均保存在 `src/assets/`，页面浏览时从本站加载。合作工厂照片的公开使用范围由业务方在上线前确认。
 - 询盘表单支持直接提交和下载草稿。网站通过同源 `POST /api/inquiries` 转发到 Scylla Light 使用的 Java 询盘接口。返回符合约定的确认后清空表单，发送失败或结果未确认时保留输入。草稿和可选的邮件、WhatsApp 联系渠道仍可使用。
 
