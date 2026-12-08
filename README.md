@@ -18,6 +18,7 @@ npm run dev
 
 - `src/content.mjs` 保存中英文页面文案。`src/catalog.json` 单独维护两种语言的品类，初始数据来自《01_产品类目清单》。品类编号用于搜索结果定位和双语询价预填，具体型号与供货条件由业务核实。
 - 目录图片统一存放在 `src/assets/catalog/`。每个品类在 `src/catalog.json` 中以 `imageUrl` 指定展示地址，以 `imageSource` 记录图片出处。迁移到 OSS 时，上传图片、把 `imageUrl` 换成可公开访问的 HTTPS 地址并重新构建即可。整机、属具和配件共用这套字段。
+- 叉车与仓储搬运品类的额定载重和工况参考项目提供的电动、内燃型谱与[合力产品中心](https://www.helichina.com/product/)。配图为无品牌的设备类型示意图。旧目录条目标记为 `archived` 时，仍可识别已保存的询价单编号。
 - [首页生产加工能力来源](docs/manufacturing-capability-sources.md)记录抖音作品标题分析、新材料工艺和首页图片出处。
 - `src/media.mjs` 保存设备与场地实拍的双语描述和出处。首屏小挖使用标明为示意图的 AI 生成图。首页车间近景来自 `IMG_4768.HEIC`。巡览短片选自 `IMG_4760.MOV` 和 `IMG_4759.MOV`。
 - [生产设备相册](https://www.yanxuxz.com/case/1/)与[厂房环境相册](https://www.yanxuxz.com/case/3/)的选用图片均保存在 `src/assets/`，页面浏览时从本站加载。合作工厂照片的公开使用范围由业务方在上线前确认。

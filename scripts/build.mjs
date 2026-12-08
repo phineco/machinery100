@@ -12,7 +12,9 @@ const dist = join(root, 'dist');
 const catalog = JSON.parse(await readFile(new URL('../src/catalog.json', import.meta.url), 'utf8'));
 const groups = JSON.parse(await readFile(new URL('../src/catalog-groups.json', import.meta.url), 'utf8'));
 const entries = Object.entries(catalog).flatMap(([type, items]) => items.map((item) => ({ ...item, type })));
+const listedEntries = entries.filter((item) => !item.archived);
 const itemsById = new Map(entries.map((item) => [item.id, item]));
+const forkliftGroups = new Set(['electric-forklifts', 'internal-combustion-forklifts', 'warehouse-equipment']);
 const localCatalogImage = /^\/assets\/catalog\/[a-z0-9-]+\.(?:avif|jpe?g|png|webp)$/;
 if (itemsById.size !== entries.length || entries.some((item) =>
   !/^[MAS]\d{2}$/.test(item.id) || !item.en?.trim() || !item['zh-CN']?.trim() || !groups[item.group])) {
@@ -195,8 +197,14 @@ function catalogSearch(locale, t, page, searchableItems) {
   const { label, placeholder, terms } = t.search[page];
   const isHome = page === 'home';
   const results = searchableItems.map((item) => {
+    const group = groups[item.group];
+    const capacities = (item.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨']);
+    const collection = forkliftGroups.has(item.group)
+      ? [content.en.equipment.forkliftCollection, content['zh-CN'].equipment.forkliftCollection]
+      : [];
     const searchTerms = [item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
-      ...(item.verifiedCrossReferences ?? []), ...(item.models ?? [])].filter(Boolean);
+      ...(item.verifiedCrossReferences ?? []), ...(item.models ?? []), group.en, group['zh-CN'],
+      ...capacities, ...collection].filter(Boolean);
     const href = isHome ? pathFor(locale, item.type) : '#' + item.id;
     return '<li data-search-id="' + item.id + '" data-search-terms="' + escapeHtml(JSON.stringify(searchTerms)) +
       '"><a href="' + href + '">' + escapeHtml(item[locale]) + '</a></li>';
@@ -219,7 +227,7 @@ function catalogSearch(locale, t, page, searchableItems) {
 function home(locale, t) {
   return '<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><h1 class="heading-1 heading--home-hero">' +
     escapeHtml(t.home.headline) + '</h1><p class="hero-intro">' + escapeHtml(t.home.intro) + '</p>' +
-    catalogSearch(locale, t, 'home', entries) +
+    catalogSearch(locale, t, 'home', listedEntries) +
     '<div class="hero-links"><a href="#catalog" class="text-link">' + t.home.sourcing + ' ↓</a>' +
     button(contactFor(locale), t.request, 'outline') +
     '</div></div><figure class="hero-photo"><img src="' + asset('mini-excavator.webp') +
@@ -268,7 +276,7 @@ function catalogImage(locale, item, lazy = false) {
 
 function sourcing(locale, page, t) {
   const topic = t[page];
-  const items = entries.filter((item) => item.type === page);
+  const items = listedEntries.filter((item) => item.type === page);
   const filter = (name, values, label) => '<label>' + label + '<select name="' + name + '"><option value="">' +
     t.purchase.all + '</option>' + Object.entries(values).map(([value, text]) =>
       '<option value="' + value + '">' + escapeHtml(text) + '</option>').join('') + '</select></label>';
@@ -283,11 +291,15 @@ function sourcing(locale, page, t) {
     const category = groups[item.group][locale];
     const title = escapeHtml(item[locale]);
     const heading = guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + title + '</a>' : title;
+    const capacity = item.ratedCapacities
+      ? '<p><strong>' + t.purchase.ratedCapacity + '</strong> ' + item.ratedCapacities.join(' / ') + ' ' + t.purchase.tonnes + '</p>'
+      : '';
+    const application = item.application ? '<p>' + escapeHtml(item.application[locale]) + '</p>' : '';
     return '<li id="' + item.id + '" tabindex="-1" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
       '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + heading + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
-      itemActions(locale, item) + '</div></li>';
+      capacity + application + itemActions(locale, item) + '</div></li>';
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
     '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +

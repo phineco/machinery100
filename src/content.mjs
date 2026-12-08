@@ -1,3 +1,5 @@
+const forkliftCollection = { en: 'Forklifts & warehouse equipment', 'zh-CN': '叉车与仓储搬运设备' };
+
 export const content = {
   en: {
     language: 'English',
@@ -8,6 +10,7 @@ export const content = {
       invalidFiles: 'Check the file type, count and size.', storageError: 'We could not save this inquiry. Please retry or email the files.',
       received: 'Inquiry reference: ', pending: 'Your inquiry was saved. Keep this reference for follow-up.',
       all: 'All', category: 'Category', weight: 'Excavator weight class', travel: 'Travel',
+      ratedCapacity: 'Rated capacity', tonnes: 't',
       travelLabels: { tracked: 'Tracked', wheeled: 'Wheeled', 'walk-behind': 'Walk-behind' },
       noResults: 'No matching categories. Try another search or choose All to clear a filter.',
       related: 'Related categories',
@@ -20,8 +23,8 @@ export const content = {
       resetFilters: 'Reset search and filters',
       empty: 'No matching category. Send your requirements so we can check availability and fit.',
       inquire: 'Ask about this item',
-      home: { label: 'Search the product catalog', placeholder: 'e.g. mini excavator', terms: ['Mini excavator 1–2t', 'Breaker', 'Filters', 'Quick coupler'] },
-      equipment: { label: 'Search machines', placeholder: 'e.g. mini excavator', terms: ['Mini excavator', 'Skid steer', 'Roller'] },
+      home: { label: 'Search the product catalog', placeholder: 'e.g. mini excavator', terms: ['Mini excavator 1–2t', forkliftCollection.en, 'Breaker', 'Filters', 'Quick coupler'] },
+      equipment: { label: 'Search machines', placeholder: 'e.g. diesel forklift', terms: ['Mini excavator', 'Skid steer', forkliftCollection.en, 'Roller'] },
       attachments: { label: 'Search attachments', placeholder: 'e.g. quick coupler', terms: ['Bucket', 'Breaker', 'Quick coupler'] },
       parts: { label: 'Search spare parts', placeholder: 'e.g. hydraulic pump', terms: ['Hydraulic pump', 'Filters', 'Track roller'] }
     },
@@ -47,7 +50,7 @@ export const content = {
       intro: 'Find mini machines, attachments for small to large carriers, and replacement parts. We check fit and availability with factories and suppliers in China.',
       sourcing: 'Browse by product',
       categoryNotes: {
-        equipment: 'Mini excavators, skid steers, loaders and rollers.',
+        equipment: 'Mini excavators, compact loaders, forklifts, warehouse equipment and rollers.',
         attachments: 'Buckets, breakers and couplers for small to large carriers.',
         parts: 'Hydraulic, engine and drivetrain parts. Match by model or part number.'
       },
@@ -82,10 +85,11 @@ export const content = {
       }
     },
     equipment: {
-      title: 'Mini & compact machines',
-      seoTitle: 'Mini Excavators & Compact Construction Equipment',
-      seoDescription: 'Browse 0.8–8 t excavator weight classes, skid steer loaders, compact wheel loaders, forklifts and rollers. Request a quote for your application and destination.',
-      description: 'Explore mini excavators, skid steers, compact loaders and rollers. Share the site access, operating weight and configuration you need.',
+      title: 'Compact machines & forklifts',
+      forkliftCollection: forkliftCollection.en,
+      seoTitle: 'Mini Excavators, Forklifts & Warehouse Equipment',
+      seoDescription: 'Source mini excavators, compact loaders, lithium-ion and diesel forklifts, electric pallet trucks and stackers. Request a quote for your application and destination.',
+      description: 'Browse compact construction machines, electric and diesel forklifts, and warehouse equipment. For forklift quotes, share the rated load, lift height and indoor or outdoor application.',
       checklistTitle: 'What to include',
       checklist: [
         ['Machine or application', 'Tell us the equipment type, target model or the job it needs to do.'],
@@ -235,6 +239,7 @@ export const content = {
       invalidFiles: '请检查文件格式、数量和大小。', storageError: '询盘暂未保存，请重试或通过邮件发送文件。',
       received: '询盘编号：', pending: '询盘已保存，请保留编号以便跟进。',
       all: '全部', category: '品类', weight: '挖掘机吨位', travel: '行走方式',
+      ratedCapacity: '额定载重', tonnes: '吨',
       travelLabels: { tracked: '履带式', wheeled: '轮式', 'walk-behind': '手扶式' },
       noResults: '没有符合条件的品类。可更换关键词，或选择「全部」清除对应筛选。',
       related: '相关品类',
@@ -247,8 +252,8 @@ export const content = {
       resetFilters: '重置搜索和筛选',
       empty: '暂无匹配品类。可提交采购需求，由我们核对适配和供货情况。',
       inquire: '询问此产品',
-      home: { label: '搜索产品目录', placeholder: '例如：微型挖掘机', terms: ['1–2 t 微型挖掘机', '破碎锤', '滤芯', '快换接头'] },
-      equipment: { label: '搜索整机', placeholder: '例如：微型挖掘机', terms: ['微型挖掘机', '滑移装载机', '压路机'] },
+      home: { label: '搜索产品目录', placeholder: '例如：微型挖掘机', terms: ['1–2 t 微型挖掘机', forkliftCollection['zh-CN'], '破碎锤', '滤芯', '快换接头'] },
+      equipment: { label: '搜索整机', placeholder: '例如：柴油叉车', terms: ['微型挖掘机', '滑移装载机', forkliftCollection['zh-CN'], '压路机'] },
       attachments: { label: '搜索属具', placeholder: '例如：快换接头', terms: ['挖斗', '破碎锤', '快换接头'] },
       parts: { label: '搜索配件', placeholder: '例如：液压泵', terms: ['液压泵', '滤芯', '支重轮'] }
     },
@@ -274,7 +279,7 @@ export const content = {
       intro: '整机、属具、配件均可按需询价。属具覆盖大、中、小型主机，我们与国内厂商核对适配和供货情况。',
       sourcing: '按产品浏览',
       categoryNotes: {
-        equipment: '微型挖掘机、滑移装载机、小型装载机和压路机。',
+        equipment: '微型挖掘机、小型装载机、叉车、仓储搬运设备和压路机。',
         attachments: '为大、中、小型主机选配挖斗、破碎锤和快换接头。',
         parts: '液压、发动机和传动配件，可按机型或件号核对。'
       },
@@ -309,10 +314,11 @@ export const content = {
       }
     },
     equipment: {
-      title: '小微工程机械',
-      seoTitle: '微型挖掘机、小型装载机与工程机械采购',
-      seoDescription: '浏览 0.8–8 吨挖掘机、滑移装载机、小型轮式装载机、叉车和压路机。提供工况、配置和目的地，确认供货并获取报价。',
-      description: '按作业空间和工作重量选微型挖掘机、滑移装载机、小型装载机或压路机，再与供应商核对具体配置。',
+      title: '小微工程机械与叉车',
+      forkliftCollection: forkliftCollection['zh-CN'],
+      seoTitle: '微型挖掘机、叉车与仓储搬运设备采购',
+      seoDescription: '采购微型挖掘机、小型装载机、锂电叉车、柴油叉车、电动托盘搬运车和堆垛车。提供工况、配置和目的地，确认供货并获取报价。',
+      description: '浏览小微工程机械、锂电和柴油叉车及仓储搬运设备。叉车询价请提供所需额定载重、起升高度和室内或室外工况。',
       checklistTitle: '建议提供的信息',
       checklist: [
         ['机型或应用场景', '提供设备类别、目标机型，或说明设备需要完成什么作业。'],

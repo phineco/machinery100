@@ -106,12 +106,88 @@
       "en": "Mini Forklift / Rough Terrain Forklift",
       "zh-CN": "迷你叉车 / 越野叉车",
       "group": "forklifts",
+      "archived": true,
       "travel": "wheeled",
       "aliases": [
         "mini forklift for construction"
       ],
       "imageUrl": "/assets/catalog/m09.webp",
       "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M09"
+    },
+    {
+      "id": "M12",
+      "en": "4-Wheel Lithium-Ion Forklift",
+      "zh-CN": "四轮锂电平衡重叉车",
+      "group": "electric-forklifts",
+      "travel": "wheeled",
+      "ratedCapacities": [1.5, 2, 2.5, 3, 3.5],
+      "application": {
+        "en": "General loading and unloading in factories, warehouses and paved yards.",
+        "zh-CN": "适合工厂、仓库和平整堆场的通用装卸。"
+      },
+      "aliases": ["electric counterbalance forklift", "four wheel forklift", "四轮电动叉车", "电瓶叉车"],
+      "imageUrl": "/assets/catalog/m12.webp",
+      "imageSource": "OpenAI ImageGen equipment type illustration"
+    },
+    {
+      "id": "M13",
+      "en": "3-Wheel Lithium-Ion Forklift",
+      "zh-CN": "三轮锂电叉车",
+      "group": "electric-forklifts",
+      "travel": "wheeled",
+      "ratedCapacities": [1.5, 1.8, 2],
+      "application": {
+        "en": "Indoor pallet handling where aisle width and turning space are limited.",
+        "zh-CN": "适合通道较窄、转弯空间有限的库内搬运。"
+      },
+      "aliases": ["3-wheel electric forklift", "three wheel forklift", "compact electric forklift", "三支点叉车", "三支点锂电叉车"],
+      "imageUrl": "/assets/catalog/m13.webp",
+      "imageSource": "OpenAI ImageGen equipment type illustration"
+    },
+    {
+      "id": "M14",
+      "en": "Diesel Counterbalance Forklift",
+      "zh-CN": "柴油平衡重叉车",
+      "group": "internal-combustion-forklifts",
+      "travel": "wheeled",
+      "ratedCapacities": [2, 2.5, 3, 3.5],
+      "application": {
+        "en": "Pallet handling and loading in outdoor yards and loading areas.",
+        "zh-CN": "适合室外堆场和装卸区的托盘搬运。"
+      },
+      "aliases": ["diesel forklift", "IC forklift", "柴油叉车", "内燃叉车"],
+      "imageUrl": "/assets/catalog/m14.webp",
+      "imageSource": "OpenAI ImageGen equipment type illustration"
+    },
+    {
+      "id": "M15",
+      "en": "Electric Pallet Truck",
+      "zh-CN": "电动托盘搬运车",
+      "group": "warehouse-equipment",
+      "travel": "walk-behind",
+      "ratedCapacities": [1.5, 2],
+      "application": {
+        "en": "Floor-level pallet transport in receiving and dispatch areas.",
+        "zh-CN": "适合收发货区和短距离的托盘水平搬运。"
+      },
+      "aliases": ["electric pallet jack", "powered pallet truck", "电动地牛", "电动托盘车"],
+      "imageUrl": "/assets/catalog/m15.webp",
+      "imageSource": "OpenAI ImageGen equipment type illustration"
+    },
+    {
+      "id": "M16",
+      "en": "Walkie Electric Stacker",
+      "zh-CN": "步行式电动堆垛车",
+      "group": "warehouse-equipment",
+      "travel": "walk-behind",
+      "ratedCapacities": [1.2, 1.5],
+      "application": {
+        "en": "Pallet stacking and shelving. Check pallet design and rack height for fit.",
+        "zh-CN": "适合托盘堆垛和上架，选型时需核对托盘结构与货架高度。"
+      },
+      "aliases": ["electric pallet stacker", "walk-behind stacker", "电动堆高车", "电动托盘堆垛车"],
+      "imageUrl": "/assets/catalog/m16.webp",
+      "imageSource": "OpenAI ImageGen equipment type illustration"
     },
     {
       "id": "M10",

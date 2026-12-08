@@ -19,6 +19,18 @@
     "en": "Forklifts",
     "zh-CN": "迷你叉车"
   },
+  "electric-forklifts": {
+    "en": "Electric forklifts",
+    "zh-CN": "电动叉车"
+  },
+  "internal-combustion-forklifts": {
+    "en": "Internal combustion forklifts",
+    "zh-CN": "内燃叉车"
+  },
+  "warehouse-equipment": {
+    "en": "Warehouse equipment",
+    "zh-CN": "仓储搬运设备"
+  },
   "rollers": {
     "en": "Rollers",
     "zh-CN": "小型压路机"
