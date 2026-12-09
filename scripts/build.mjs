@@ -204,6 +204,7 @@ function catalogSearch(locale, t, page, searchableItems) {
       : [];
     const searchTerms = [item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
       ...(item.verifiedCrossReferences ?? []), ...(item.models ?? []), group.en, group['zh-CN'],
+      content.en.purchase.batteryLabels[item.battery], content['zh-CN'].purchase.batteryLabels[item.battery],
       ...capacities, ...collection].filter(Boolean);
     const href = isHome ? pathFor(locale, item.type) : '#' + item.id;
     return '<li data-search-id="' + item.id + '" data-search-terms="' + escapeHtml(JSON.stringify(searchTerms)) +
@@ -295,11 +296,12 @@ function sourcing(locale, page, t) {
       ? '<p><strong>' + t.purchase.ratedCapacity + '</strong> ' + item.ratedCapacities.join(' / ') + ' ' + t.purchase.tonnes + '</p>'
       : '';
     const application = item.application ? '<p>' + escapeHtml(item.application[locale]) + '</p>' : '';
+    const battery = item.battery ? '<p>' + escapeHtml(t.purchase.batteryLabels[item.battery]) + '</p>' : '';
     return '<li id="' + item.id + '" tabindex="-1" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
       '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + heading + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
-      capacity + application + itemActions(locale, item) + '</div></li>';
+      capacity + battery + application + itemActions(locale, item) + '</div></li>';
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
     '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +

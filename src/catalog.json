@@ -120,6 +120,7 @@
       "zh-CN": "四轮锂电平衡重叉车",
       "group": "electric-forklifts",
       "travel": "wheeled",
+      "battery": "lithium-ion",
       "ratedCapacities": [1.5, 2, 2.5, 3, 3.5],
       "application": {
         "en": "General loading and unloading in factories, warehouses and paved yards.",
@@ -130,11 +131,28 @@
       "imageSource": "OpenAI ImageGen equipment type illustration"
     },
     {
+      "id": "M26",
+      "en": "4-Wheel Lead-Acid Forklift",
+      "zh-CN": "四轮铅酸电动平衡重叉车",
+      "group": "electric-forklifts",
+      "travel": "wheeled",
+      "battery": "lead-acid",
+      "ratedCapacities": [1, 1.5, 2, 2.5, 3, 3.5],
+      "application": {
+        "en": "3 m standard lift. Ask about longer forks, side shift or a fork positioner.",
+        "zh-CN": "标准起升高度 3 米，可询加长货叉、侧移器或调距叉。"
+      },
+      "aliases": ["lead acid counterbalance forklift", "1 ton electric forklift", "四轮铅酸叉车", "1吨电动叉车"],
+      "imageUrl": "/assets/catalog/m26.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
       "id": "M13",
       "en": "3-Wheel Lithium-Ion Forklift",
       "zh-CN": "三轮锂电叉车",
       "group": "electric-forklifts",
       "travel": "wheeled",
+      "battery": "lithium-ion",
       "ratedCapacities": [1.5, 1.8, 2],
       "application": {
         "en": "Indoor pallet handling where aisle width and turning space are limited.",
@@ -143,6 +161,22 @@
       "aliases": ["3-wheel electric forklift", "three wheel forklift", "compact electric forklift", "三支点叉车", "三支点锂电叉车"],
       "imageUrl": "/assets/catalog/m13.webp",
       "imageSource": "OpenAI ImageGen equipment type illustration"
+    },
+    {
+      "id": "M17",
+      "en": "Low-Profile 3-Wheel Electric Forklift",
+      "zh-CN": "低车身三轮电动叉车",
+      "group": "electric-forklifts",
+      "travel": "wheeled",
+      "battery": "lead-acid",
+      "ratedCapacities": [0.5, 0.8, 1, 1.5],
+      "application": {
+        "en": "Compact seated forklift for narrow work areas. Available lift heights listed in the catalog are 2.2 and 3 m.",
+        "zh-CN": "紧凑座驾式，适合狭窄作业空间。型录列示 2.2 米和 3 米起升高度。"
+      },
+      "aliases": ["mini lead acid forklift", "mini three wheel electric forklift", "低车身叉车", "小型铅酸三轮叉车"],
+      "imageUrl": "/assets/catalog/m17.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
     },
     {
       "id": "M14",
@@ -165,12 +199,12 @@
       "zh-CN": "电动托盘搬运车",
       "group": "warehouse-equipment",
       "travel": "walk-behind",
-      "ratedCapacities": [1.5, 2],
+      "ratedCapacities": [1.5, 2, 3],
       "application": {
-        "en": "Floor-level pallet transport in receiving and dispatch areas.",
-        "zh-CN": "适合收发货区和短距离的托盘水平搬运。"
+        "en": "Floor-level pallet transport in receiving and dispatch areas. Lead-acid options at 2 and 3 t.",
+        "zh-CN": "适合收发货区和短距离的托盘水平搬运。2 吨、3 吨可询铅酸电池配置。"
       },
-      "aliases": ["electric pallet jack", "powered pallet truck", "电动地牛", "电动托盘车"],
+      "aliases": ["electric pallet jack", "powered pallet truck", "lead-acid battery", "电动地牛", "电动托盘车", "铅酸电池"],
       "imageUrl": "/assets/catalog/m15.webp",
       "imageSource": "OpenAI ImageGen equipment type illustration"
     },
@@ -180,14 +214,135 @@
       "zh-CN": "步行式电动堆垛车",
       "group": "warehouse-equipment",
       "travel": "walk-behind",
-      "ratedCapacities": [1.2, 1.5],
+      "ratedCapacities": [1, 1.2, 1.5, 2],
       "application": {
-        "en": "Pallet stacking and shelving. Check pallet design and rack height for fit.",
-        "zh-CN": "适合托盘堆垛和上架，选型时需核对托盘结构与货架高度。"
+        "en": "The catalog lists 1.6, 2, 2.5 and 3 m lift heights for 1.5 t. A 48 V lead-acid version can be quoted. Confirm lift height and pallet fit.",
+        "zh-CN": "型录的 1.5 吨机型列示 1.6、2、2.5、3 米起升高度，可询 48 V 铅酸款。选型时请核对起升高度和托盘规格。"
       },
-      "aliases": ["electric pallet stacker", "walk-behind stacker", "电动堆高车", "电动托盘堆垛车"],
+      "aliases": ["electric pallet stacker", "walk-behind stacker", "lead-acid battery", "电动堆高车", "电动托盘堆垛车", "铅酸电池"],
       "imageUrl": "/assets/catalog/m16.webp",
       "imageSource": "OpenAI ImageGen equipment type illustration"
+    },
+    {
+      "id": "M18",
+      "en": "Manual Pallet Truck",
+      "zh-CN": "手动液压托盘搬运车",
+      "group": "warehouse-equipment",
+      "travel": "walk-behind",
+      "ratedCapacities": [2, 3],
+      "application": {
+        "en": "Hand-pumped lift for short, floor-level pallet moves.",
+        "zh-CN": "手动液压起升，适合短距离托盘水平搬运。"
+      },
+      "aliases": ["hand pallet jack", "manual hydraulic pallet jack", "手动地牛", "手动液压搬运车"],
+      "imageUrl": "/assets/catalog/m18.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M19",
+      "en": "Semi-Electric Pallet Truck",
+      "zh-CN": "半电动托盘搬运车",
+      "group": "warehouse-equipment",
+      "travel": "walk-behind",
+      "battery": "lead-acid",
+      "ratedCapacities": [2],
+      "application": {
+        "en": "Compact pallet truck. Confirm drive and lift functions for the selected configuration.",
+        "zh-CN": "紧凑型托盘搬运车，按配置确认行驶和起升方式。"
+      },
+      "aliases": ["semi electric pallet jack", "半电动地牛"],
+      "imageUrl": "/assets/catalog/m19.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M20",
+      "en": "Stand-On Electric Stacker",
+      "zh-CN": "站驾式电动堆垛车",
+      "group": "warehouse-equipment",
+      "travel": "stand-on",
+      "battery": "lead-acid",
+      "ratedCapacities": [1.5, 2],
+      "application": {
+        "en": "Operator platform for frequent pallet moves. The 2 t model lists lift heights from 1.6 to 3.5 m.",
+        "zh-CN": "配站驾踏板，适合频繁搬运。2 吨型号的起升高度选项为 1.6 至 3.5 米。"
+      },
+      "aliases": ["ride-on pallet stacker", "stand on electric stacker", "站立式堆垛车", "站驾堆高车"],
+      "imageUrl": "/assets/catalog/m20.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M21",
+      "en": "Manual Hydraulic Stacker",
+      "zh-CN": "手动液压堆垛车",
+      "group": "warehouse-equipment",
+      "travel": "walk-behind",
+      "ratedCapacities": [1.5],
+      "application": {
+        "en": "Hand-pumped mast for occasional pallet stacking. Confirm the required lift height when requesting a quote.",
+        "zh-CN": "手动液压门架，适合低频托盘堆垛。询价时请提供所需起升高度。"
+      },
+      "aliases": ["hand pallet stacker", "manual lift stacker", "手动堆高车"],
+      "imageUrl": "/assets/catalog/m21.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M22",
+      "en": "Semi-Electric Stacker",
+      "zh-CN": "半电动堆垛车",
+      "group": "warehouse-equipment",
+      "travel": "walk-behind",
+      "battery": "lead-acid",
+      "application": {
+        "en": "Push-type pallet stacker with electric lift. Confirm rated capacity and mast options with your pallet dimensions.",
+        "zh-CN": "手推行走、电动起升，按托盘尺寸确认额定载重及门架配置。"
+      },
+      "aliases": ["semi electric pallet stacker", "powered lift manual push stacker", "半电动堆高车"],
+      "imageUrl": "/assets/catalog/m22.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M23",
+      "en": "Large-Wheel Electric Stacker",
+      "zh-CN": "大轮电动堆垛车",
+      "group": "warehouse-equipment",
+      "battery": "lead-acid",
+      "ratedCapacities": [0.5, 1, 1.5],
+      "application": {
+        "en": "Large wheels and a raised chassis. Lift options of 2.2 or 3 m are listed. Confirm floor conditions and slope before selection.",
+        "zh-CN": "采用大轮和高底盘，型录列示 2.2 米、3 米起升选项。选型时请说明地面状况和坡度。"
+      },
+      "aliases": ["big wheel electric stacker", "高底盘堆垛车", "大轮堆高车"],
+      "imageUrl": "/assets/catalog/m23.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M24",
+      "en": "Legless Electric Stacker",
+      "zh-CN": "无前支腿电动堆垛车",
+      "group": "warehouse-equipment",
+      "battery": "lead-acid",
+      "application": {
+        "en": "Short- and long-wheelbase designs. Confirm capacity, pallet access and mast height for the chosen configuration.",
+        "zh-CN": "可询短轴距或长轴距设计，按配置确认载重、托盘进叉空间和门架高度。"
+      },
+      "aliases": ["counterbalance stacker", "stacker without outriggers", "无支腿堆垛车", "平衡重式堆垛车"],
+      "imageUrl": "/assets/catalog/m24.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
+    },
+    {
+      "id": "M25",
+      "en": "Dual-Lift Electric Stacker",
+      "zh-CN": "双起升电动堆垛车",
+      "group": "warehouse-equipment",
+      "battery": "lead-acid",
+      "ratedCapacities": [1.5],
+      "application": {
+        "en": "48 V configuration. Share the intended lifting sequence so we can confirm the rated load for each lifting function.",
+        "zh-CN": "48 V 配置。请说明所需起升方式，便于核对各起升功能对应的允许载荷。"
+      },
+      "aliases": ["dual lift pallet stacker", "双起升堆高车"],
+      "imageUrl": "/assets/catalog/m25.webp",
+      "imageSource": "OpenAI ImageGen equipment illustration based on supplier reference"
     },
     {
       "id": "M10",

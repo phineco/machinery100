@@ -11,7 +11,8 @@ export const content = {
       received: 'Inquiry reference: ', pending: 'Your inquiry was saved. Keep this reference for follow-up.',
       all: 'All', category: 'Category', weight: 'Excavator weight class', travel: 'Travel',
       ratedCapacity: 'Rated capacity', tonnes: 't',
-      travelLabels: { tracked: 'Tracked', wheeled: 'Wheeled', 'walk-behind': 'Walk-behind' },
+      travelLabels: { tracked: 'Tracked', wheeled: 'Wheeled', 'walk-behind': 'Walk-behind', 'stand-on': 'Stand-on' },
+      batteryLabels: { 'lead-acid': 'Lead-acid battery', 'lithium-ion': 'Lithium-ion battery' },
       noResults: 'No matching categories. Try another search or choose All to clear a filter.',
       related: 'Related categories',
       imageNote: 'Images show product types. Confirm the actual configuration and fit when requesting a quote.'
@@ -88,8 +89,8 @@ export const content = {
       title: 'Compact machines & forklifts',
       forkliftCollection: forkliftCollection.en,
       seoTitle: 'Mini Excavators, Forklifts & Warehouse Equipment',
-      seoDescription: 'Source mini excavators, compact loaders, lithium-ion and diesel forklifts, electric pallet trucks and stackers. Request a quote for your application and destination.',
-      description: 'Browse compact construction machines, electric and diesel forklifts, and warehouse equipment. For forklift quotes, share the rated load, lift height and indoor or outdoor application.',
+      seoDescription: 'Source compact construction machines, lead-acid and lithium-ion forklifts, diesel forklifts, pallet trucks and stackers. Request a quote for your application.',
+      description: 'Browse compact construction machines, lead-acid, lithium-ion and diesel forklifts, and warehouse equipment. For forklift quotes, share the rated load, lift height and working conditions.',
       checklistTitle: 'What to include',
       checklist: [
         ['Machine or application', 'Tell us the equipment type, target model or the job it needs to do.'],
@@ -251,7 +252,8 @@ export const content = {
       received: '询盘编号：', pending: '询盘已保存，请保留编号以便跟进。',
       all: '全部', category: '品类', weight: '挖掘机吨位', travel: '行走方式',
       ratedCapacity: '额定载重', tonnes: '吨',
-      travelLabels: { tracked: '履带式', wheeled: '轮式', 'walk-behind': '手扶式' },
+      travelLabels: { tracked: '履带式', wheeled: '轮式', 'walk-behind': '手扶式', 'stand-on': '站驾式' },
+      batteryLabels: { 'lead-acid': '铅酸电池', 'lithium-ion': '锂离子电池' },
       noResults: '没有符合条件的品类。可更换关键词，或选择「全部」清除对应筛选。',
       related: '相关品类',
       imageNote: '图片为品类示意，实际配置与适配信息请在询价时确认。'
@@ -328,8 +330,8 @@ export const content = {
       title: '小微工程机械与叉车',
       forkliftCollection: forkliftCollection['zh-CN'],
       seoTitle: '微型挖掘机、叉车与仓储搬运设备采购',
-      seoDescription: '采购微型挖掘机、小型装载机、锂电叉车、柴油叉车、电动托盘搬运车和堆垛车。提供工况、配置和目的地，确认供货并获取报价。',
-      description: '浏览小微工程机械、锂电和柴油叉车及仓储搬运设备。叉车询价请提供所需额定载重、起升高度和室内或室外工况。',
+      seoDescription: '采购小微工程机械、铅酸叉车、锂电叉车、柴油叉车、托盘搬运车和堆垛车。按工况和配置获取报价。',
+      description: '浏览小微工程机械、铅酸和锂电叉车、柴油叉车及仓储搬运设备。叉车询价请提供所需额定载重、起升高度和作业工况。',
       checklistTitle: '建议提供的信息',
       checklist: [
         ['机型或应用场景', '提供设备类别、目标机型，或说明设备需要完成什么作业。'],
