@@ -290,6 +290,7 @@ p { margin: 0; }
 .category-card a.text-link { display: inline; padding: 0; justify-self: start; }
 .category-card a.button { display: inline-flex; padding: .55rem .65rem; }
 .category-card .button-row { margin-top: .25rem; }
+.catalog-quote-option { display: grid; gap: .4rem; border-top: 1px solid var(--line); padding-top: .65rem; scroll-margin-block-start: 1rem; }
 .filter-empty { margin-top: 1rem; }
 .guide-layout { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 375px), 1fr)); }
 .guide-layout img { height: auto; border-radius: 5px; }

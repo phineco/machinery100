@@ -1,7 +1,7 @@
 import { open, readFile, unlink, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
-import { prepareArchive, saveArchive, privateInquiryDirectory, uploadLimit } from './inquiry-archive.mjs';
+import { prepareArchive, saveArchive, privateInquiryDirectory, selectedProductCode, uploadLimit } from './inquiry-archive.mjs';
 import { prepareInquiry } from '../src/assets/inquiry-payload.js';
 
 import { publicOrigin } from '../src/identity.mjs';
@@ -302,7 +302,9 @@ export function createInquiryHandler({ production = false, env = process.env } =
       return archiveInquiry(response, body, contentType, endpoint, uploadEndpoint, archivePath);
     }
 
-    const { payload, error } = prepareInquiry(data);
+    const code = selectedProductCode(data);
+    if (code === null) return json(response, 400, { error: 'invalid_fields' });
+    const { payload, error } = prepareInquiry(data, code ? [code] : []);
     if (error) return json(response, 400, { error });
     const delivery = await notify(endpoint, payload);
     if (delivery === 'unconfigured') return json(response, 503, { error: delivery });

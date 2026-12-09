@@ -13,6 +13,12 @@ const attachmentContentTypes = {
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', csv: 'text/csv'
 };
 
+export function selectedProductCode(data) {
+  const id = data?.itemId;
+  if (id === undefined) return '';
+  return catalogById.get(id)?.numbered ? id : null;
+}
+
 export async function privateInquiryDirectory(directory) {
   if (!directory) return null;
   if (!isAbsolute(directory)) throw new Error('INQUIRY_DATA_DIR must be absolute');
@@ -36,7 +42,8 @@ export async function prepareArchive(bytes, contentType) {
   } catch {
     return { error: 'invalid_fields' };
   }
-  if (!data || typeof data !== 'object' || typeof data.requirements !== 'string' ||
+  const itemId = selectedProductCode(data);
+  if (!data || typeof data !== 'object' || itemId === null || typeof data.requirements !== 'string' ||
       data.requirements.length > inquiryLimits.message ||
       typeof data.submissionId !== 'string' ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(data.submissionId) ||
@@ -83,18 +90,26 @@ export async function prepareArchive(bytes, contentType) {
   }
 
   const reference = 'CED-' + data.submissionId;
-  const notificationSummary = [
+  const productCodes = [...new Set([itemId, ...lines.map((line) => line.id)])]
+    .filter((id) => catalogById.get(id)?.numbered);
+  const requirements = data.requirements.trim();
+  const notificationSummary = (excerpt) => [
     'Inquiry reference: ' + reference,
     'Catalog lines: ' + lines.length + ' · Attachments: ' + files.length,
-    files.length ? data.requirements.trim() : data.requirements.trim().slice(0, 120)
+    excerpt
   ].join('\n');
-  const { payload, error } = prepareInquiry({ ...data, requirements: notificationSummary });
+  const excerpt = files.length ? requirements : requirements.slice(0, 120);
+  let result = prepareInquiry({ ...data, requirements: notificationSummary(excerpt) }, productCodes);
+  if (result.error === 'message_too_long' && productCodes.length && files.length) {
+    result = prepareInquiry({ ...data, requirements: notificationSummary(requirements.slice(0, 120)) }, productCodes);
+  }
+  const { payload, error } = result;
   if (error) return { error };
 
   const record = {
     reference, name: data.name, email: data.email, phoneNumber: data.phoneNumber,
     country: data.country, type: data.type, locale: data.locale, consent: data.consent,
-    requirements: data.requirements, lines,
+    requirements: data.requirements, ...(itemId ? { itemId } : {}), lines,
     files: files.map(({ originalName, storedName, size, buffer }) => ({
       originalName, storedName, size, sha256: createHash('sha256').update(buffer).digest('hex')
     }))

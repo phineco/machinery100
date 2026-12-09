@@ -12,13 +12,24 @@ const dist = join(root, 'dist');
 const catalog = JSON.parse(await readFile(new URL('../src/catalog.json', import.meta.url), 'utf8'));
 const groups = JSON.parse(await readFile(new URL('../src/catalog-groups.json', import.meta.url), 'utf8'));
 const entries = Object.entries(catalog).flatMap(([type, items]) => items.map((item) => ({ ...item, type })));
-const listedEntries = entries.filter((item) => !item.archived);
+const listedEntries = entries.filter((item) => !item.archived && !item.variantOf);
 const itemsById = new Map(entries.map((item) => [item.id, item]));
+const variantsByParent = new Map();
 const forkliftGroups = new Set(['electric-forklifts', 'internal-combustion-forklifts', 'warehouse-equipment']);
 const localCatalogImage = /^\/assets\/catalog\/[a-z0-9-]+\.(?:avif|jpe?g|png|webp)$/;
 if (itemsById.size !== entries.length || entries.some((item) =>
   !/^[MAS]\d{2}$/.test(item.id) || !item.en?.trim() || !item['zh-CN']?.trim() || !groups[item.group])) {
   throw new Error('Catalog entries must have unique IDs, bilingual names and a valid group');
+}
+for (const variant of entries.filter((item) => item.variantOf)) {
+  const parent = itemsById.get(variant.variantOf);
+  if (!parent?.numbered || parent.variantOf || parent.archived || !variant.numbered ||
+      variant.type !== parent.type || variant.group !== parent.group) {
+    throw new Error('Invalid catalog configuration ' + variant.id);
+  }
+  const options = variantsByParent.get(parent.id) ?? [];
+  options.push(variant);
+  variantsByParent.set(parent.id, options);
 }
 for (const { id, imageUrl } of entries) {
   if (imageUrl === undefined || localCatalogImage.test(imageUrl)) continue;
@@ -198,14 +209,16 @@ function catalogSearch(locale, t, page, searchableItems) {
   const isHome = page === 'home';
   const results = searchableItems.map((item) => {
     const group = groups[item.group];
-    const capacities = (item.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨']);
+    const options = [item, ...(variantsByParent.get(item.id) ?? [])];
+    const optionTerms = options.flatMap((option) => [option.en, option['zh-CN'], option.id,
+      content.en.purchase.batteryLabels[option.battery], content['zh-CN'].purchase.batteryLabels[option.battery],
+      ...(option.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨'])]);
     const collection = forkliftGroups.has(item.group)
       ? [content.en.equipment.forkliftCollection, content['zh-CN'].equipment.forkliftCollection]
       : [];
-    const searchTerms = [item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
+    const searchTerms = [item.partNumber, ...(item.aliases ?? []),
       ...(item.verifiedCrossReferences ?? []), ...(item.models ?? []), group.en, group['zh-CN'],
-      content.en.purchase.batteryLabels[item.battery], content['zh-CN'].purchase.batteryLabels[item.battery],
-      ...capacities, ...collection].filter(Boolean);
+      ...optionTerms, ...collection].filter(Boolean);
     const href = isHome ? pathFor(locale, item.type) : '#' + item.id;
     return '<li data-search-id="' + item.id + '" data-search-terms="' + escapeHtml(JSON.stringify(searchTerms)) +
       '"><a href="' + href + '">' + escapeHtml(item[locale]) + '</a></li>';
@@ -261,11 +274,22 @@ function breadcrumb(locale, page) {
     ).join('<span aria-hidden="true"> / </span>') + '</nav>';
 }
 
-function itemActions(locale, item) {
+function itemActions(locale, item, distinguishCode = false) {
   const t = content[locale];
-  return '<div class="button-row">' + button(quotePath(locale, item), t.request, 'outline') +
+  const suffix = distinguishCode ? ' ' + item.id : '';
+  return '<div class="button-row">' + button(quotePath(locale, item), t.request + suffix, 'outline') +
     '<button type="button" class="button button--outline" data-add-quote="' + item.id + '" hidden>' +
-    t.purchase.add + '</button></div>';
+    t.purchase.add + suffix + '</button></div>';
+}
+
+function itemDetails(t, locale, item) {
+  const code = item.numbered ? '<p><strong>' + t.purchase.productCode + '</strong> ' + item.id + '</p>' : '';
+  const capacity = item.ratedCapacities
+    ? '<p><strong>' + t.purchase.ratedCapacity + '</strong> ' + item.ratedCapacities.join(' / ') + ' ' + t.purchase.tonnes + '</p>'
+    : '';
+  const battery = item.battery ? '<p>' + escapeHtml(t.purchase.batteryLabels[item.battery]) + '</p>' : '';
+  const application = item.application ? '<p>' + escapeHtml(item.application[locale]) + '</p>' : '';
+  return code + capacity + battery + application;
 }
 
 function catalogImage(locale, item, lazy = false) {
@@ -292,16 +316,17 @@ function sourcing(locale, page, t) {
     const category = groups[item.group][locale];
     const title = escapeHtml(item[locale]);
     const heading = guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + title + '</a>' : title;
-    const capacity = item.ratedCapacities
-      ? '<p><strong>' + t.purchase.ratedCapacity + '</strong> ' + item.ratedCapacities.join(' / ') + ' ' + t.purchase.tonnes + '</p>'
-      : '';
-    const application = item.application ? '<p>' + escapeHtml(item.application[locale]) + '</p>' : '';
-    const battery = item.battery ? '<p>' + escapeHtml(t.purchase.batteryLabels[item.battery]) + '</p>' : '';
+    const variants = variantsByParent.get(item.id);
+    const options = variants
+      ? [item, ...variants].map((option) => '<div class="catalog-quote-option"' +
+        (option.variantOf ? ' id="' + option.id + '"' : '') + '>' +
+        itemDetails(t, locale, option) + itemActions(locale, option, true) + '</div>').join('')
+      : itemDetails(t, locale, item) + itemActions(locale, item);
     return '<li id="' + item.id + '" tabindex="-1" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
       '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + heading + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
-      capacity + battery + application + itemActions(locale, item) + '</div></li>';
+      options + '</div></li>';
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
     '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +
@@ -397,6 +422,7 @@ function contact(locale, t) {
     field('phoneNumber', 'tel', 'tel', false) + field('country', 'text', 'country-name') +
     '<label>' + requiredLabel('type') + '<select name="type" required><option value="">' + c.select + '</option>' +
     options + '</select></label></div>' +
+    '<p class="form-hint" data-selected-product hidden>' + t.purchase.productCode + ' <strong></strong></p>' +
     '<label>' + c.labels.requirements + '<textarea name="requirements" required maxlength="' +
     inquiryLimits.message + '" rows="5" aria-describedby="inquiry-hint inquiry-budget"></textarea></label>' +
     '<section id="quote-list" class="quote-list" hidden><h3 class="heading-3 heading--inquiry-list">' + t.purchase.list + '</h3><p data-quote-empty>' +
@@ -517,7 +543,9 @@ async function render() {
       const directory = join(dist, locale, routes[key]);
       await mkdir(directory, { recursive: true });
       const lookup = '<script type="application/json" id="inquiry-items">' +
-        JSON.stringify(Object.fromEntries(entries.map((item) => [item.id, { name: item[locale], type: item.type }])))
+        JSON.stringify(Object.fromEntries(entries.map((item) => [item.id, {
+          name: item[locale], type: item.type, ...(item.numbered ? { code: item.id } : {})
+        }])))
           .replaceAll('<', '\\u003c') + '</script>';
       const doc = '<!doctype html><html lang="' + locale + '"><head>' + head(locale, key, t) +
         '</head><body><a class="skip" href="#content">' + t.skip + '</a>' + header(locale, key, t) +

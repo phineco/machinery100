@@ -218,6 +218,12 @@ if (form) {
   const fromQuery = params.get('type');
   const id = params.get('item');
   const item = Object.hasOwn(items, id) && items[id].type === fromQuery ? items[id] : null;
+  const productCodes = item?.code ? [item.code] : [];
+  const selectedProduct = form.querySelector('[data-selected-product]');
+  if (item?.code) {
+    selectedProduct.querySelector('strong').textContent = item.code;
+    selectedProduct.hidden = false;
+  }
   const term = (params.get('q') ?? '').slice(0, 100);
   if (item || term) form.elements.requirements.value = item?.name ?? term;
   const initialType = validTypes.has(fromQuery) ? fromQuery : '';
@@ -230,6 +236,8 @@ if (form) {
   const uploads = form.elements.files;
   let submissionId;
 
+  const quoteItemLabel = (id) => items[id].name + (items[id].code ? ' · ' + items[id].code : '');
+
   function renderQuoteList() {
     quoteEmpty.hidden = quoteList.size > 0;
     quoteLines.replaceChildren();
@@ -237,7 +245,7 @@ if (form) {
       const line = document.createElement('div');
       line.className = 'quote-line';
       const name = document.createElement('span');
-      name.textContent = items[id].name;
+      name.textContent = quoteItemLabel(id);
       const label = document.createElement('label');
       label.textContent = quoteLines.dataset.quantity;
       const field = document.createElement('input');
@@ -246,7 +254,7 @@ if (form) {
       field.max = '99999';
       field.required = true;
       field.value = quantity;
-      field.setAttribute('aria-label', quoteLines.dataset.quantity + ' · ' + items[id].name);
+      field.setAttribute('aria-label', quoteLines.dataset.quantity + ' · ' + quoteItemLabel(id));
       field.addEventListener('change', () => {
         if (!field.checkValidity()) return;
         quoteList.set(id, field.valueAsNumber);
@@ -255,7 +263,7 @@ if (form) {
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = quoteLines.dataset.remove;
-      remove.setAttribute('aria-label', quoteLines.dataset.remove + ' · ' + items[id].name);
+      remove.setAttribute('aria-label', quoteLines.dataset.remove + ' · ' + quoteItemLabel(id));
       remove.addEventListener('click', () => {
         quoteList.delete(id);
         saveQuoteList();
@@ -278,7 +286,7 @@ if (form) {
   const values = () => {
     const data = new FormData(form);
     data.delete('files');
-    return { ...Object.fromEntries(data), locale };
+    return { ...Object.fromEntries(data), locale, ...(item?.code ? { itemId: item.code } : {}) };
   };
   const hasExtras = () => quoteList.size > 0 || uploads.files.length > 0;
 
@@ -299,7 +307,7 @@ if (form) {
   function updateBudget() {
     form.elements.requirements.required = !hasExtras();
     budget.parentElement.hidden = hasExtras();
-    const used = inquiryMessage(values()).length;
+    const used = inquiryMessage(values(), productCodes).length;
     budget.textContent = used + ' / ' + inquiryLimits.message;
     budget.classList.toggle('over', used > inquiryLimits.message);
   }
@@ -383,7 +391,8 @@ if (form) {
       const value = field === type ? type.selectedOptions[0].textContent : field.value.trim();
       return label + ': ' + value;
     });
-    for (const [id, quantity] of quoteList) lines.push(items[id].name + ' × ' + quantity);
+    if (item?.code) lines.push(selectedProduct.textContent);
+    for (const [id, quantity] of quoteList) lines.push(quoteItemLabel(id) + ' × ' + quantity);
     for (const file of uploads.files) lines.push(file.name);
     const text = lines.join('\n');
     draftUrl = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' }));
@@ -409,7 +418,7 @@ if (form) {
       status.focus();
       return;
     }
-    const { error } = prepareInquiry(extended ? { ...data, requirements: 'Inquiry with files or a quote list.' } : data);
+    const { error } = prepareInquiry(extended ? { ...data, requirements: 'Inquiry with files or a quote list.' } : data, productCodes);
     if (error) {
       showStatus(error === 'message_too_long' ? 'tooLong' : 'invalid');
       status.focus();

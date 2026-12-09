@@ -9,19 +9,20 @@ const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => escaped[c
 const text = (value) => typeof value === 'string' ? value.trim() : '';
 const line = (value) => text(value).replace(/\s+/g, ' ');
 
-export function inquiryMessage(values) {
+export function inquiryMessage(values, productCodes = []) {
   return [
     '[Machinery100]',
     'Destination: ' + line(values.country),
     'Inquiry type: ' + text(values.type),
     'Language: ' + text(values.locale),
+    ...(productCodes.length ? ['Product codes: ' + productCodes.join(', ')] : []),
     '',
     'Inquiry:',
     text(values.requirements)
   ].map(escapeHtml).join('\n');
 }
 
-export function prepareInquiry(values) {
+export function prepareInquiry(values, productCodes = []) {
   if (!values || typeof values !== 'object' || Array.isArray(values)) {
     return { error: 'invalid_fields' };
   }
@@ -44,7 +45,7 @@ export function prepareInquiry(values) {
   ) {
     return { error: 'invalid_fields' };
   }
-  const message = inquiryMessage(values);
+  const message = inquiryMessage(values, productCodes);
   if (message.length > inquiryLimits.message) return { error: 'message_too_long' };
 
   // Sourcing categories are not Java product IDs.
