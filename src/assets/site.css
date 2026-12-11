@@ -284,6 +284,7 @@ p { margin: 0; }
 .catalog-filters output { margin: 0 0 .6rem auto; color: var(--muted); font-size: .88rem; }
 .category-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap: 14px; }
 .category-list li { border-radius: 6px; overflow: clip; scroll-margin-block: 1rem; }
+.category-list > [data-group="rollers"] { align-self: start; }
 .category-image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--mist); }
 .category-list .category-card { display: grid; gap: .65rem; padding: 1rem; }
 .category-card p, .guide-layout figcaption { color: var(--muted); font-size: .85rem; }

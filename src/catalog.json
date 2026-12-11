@@ -387,6 +387,7 @@
     },
     {
       "id": "M10",
+      "archived": true,
       "en": "Walk-behind Roller",
       "zh-CN": "手扶式压路机",
       "group": "rollers",
@@ -399,6 +400,7 @@
     },
     {
       "id": "M11",
+      "archived": true,
       "en": "Ride-on Roller",
       "zh-CN": "座驾式压路机",
       "group": "rollers",
@@ -408,6 +410,252 @@
       ],
       "imageUrl": "/assets/catalog/m11.webp",
       "imageSource": "https://4ky1rrscgyh99.doubao.link/app/app_17jpayk25td/#/m/M11"
+    },
+    {
+      "id": "M29",
+      "numbered": true,
+      "en": "Walk-behind Single-drum Roller",
+      "zh-CN": "手扶单钢轮压路机",
+      "group": "rollers",
+      "travel": "walk-behind",
+      "rollerSpecs": {
+        "operatingWeightKg": 350,
+        "drumWidthMm": 600,
+        "excitationForceKn": 18
+      },
+      "application": {
+        "en": "One steel drum for narrow compaction areas.",
+        "zh-CN": "单钢轮结构，适合狭窄区域压实。"
+      },
+      "aliases": [
+        "single drum road roller",
+        "hand guided roller",
+        "手扶单轮"
+      ],
+      "imageUrl": "/assets/catalog/m29.webp",
+      "imageSource": "Equipment catalog photo edited with OpenAI ImageGen"
+    },
+    {
+      "id": "M30",
+      "numbered": true,
+      "en": "Walk-behind Tandem Roller",
+      "zh-CN": "手扶双钢轮压路机",
+      "group": "rollers",
+      "travel": "walk-behind",
+      "rollerSpecs": {
+        "operatingWeightKg": 600,
+        "drumWidthMm": 600,
+        "excitationForceKn": 25
+      },
+      "application": {
+        "en": "Air-cooled, water-cooled, gasoline and electromagnetic clutch configurations are available to quote.",
+        "zh-CN": "可询风冷、水冷、汽油和电磁离合配置。"
+      },
+      "aliases": [
+        "double drum walk behind roller",
+        "手扶双轮"
+      ],
+      "imageUrl": "/assets/catalog/m30.webp",
+      "imageSource": "Equipment catalog photo edited with OpenAI ImageGen"
+    },
+    {
+      "id": "M31",
+      "numbered": true,
+      "en": "Hydraulic Walk-behind Tandem Roller",
+      "zh-CN": "液压双驱手扶双钢轮压路机",
+      "group": "rollers",
+      "travel": "walk-behind",
+      "rollerSpecs": {
+        "operatingWeightKg": 800,
+        "drumWidthMm": 650,
+        "excitationForceKn": 30
+      },
+      "application": {
+        "en": "Hydraulic drive to both drums. Air-cooled and water-cooled options.",
+        "zh-CN": "前后钢轮液压双驱，可询风冷或水冷配置。"
+      },
+      "aliases": [
+        "hydraulic dual drive roller",
+        "double drum walk behind roller",
+        "手扶双轮"
+      ],
+      "imageUrl": "/assets/catalog/m31.webp",
+      "imageSource": "Cropped equipment catalog photo"
+    },
+    {
+      "id": "M32",
+      "numbered": true,
+      "en": "Compact Ride-on Tandem Roller",
+      "zh-CN": "紧凑型座驾双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 1000,
+        "drumWidthMm": 800,
+        "excitationForceKn": 30
+      },
+      "application": {
+        "en": "Hydraulic vibration. Standard and fully hydraulic configurations are available to quote.",
+        "zh-CN": "液压振动，可询基础座驾和全液压配置。"
+      },
+      "aliases": [
+        "small ride on road roller",
+        "双轮座驾压路机"
+      ],
+      "imageUrl": "/assets/catalog/m32.webp",
+      "imageSource": "Cropped equipment catalog photo"
+    },
+    {
+      "id": "M33",
+      "numbered": true,
+      "en": "Ride-on Tandem Roller",
+      "zh-CN": "座驾双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 1500,
+        "drumWidthMm": 900,
+        "excitationForceKn": 30
+      },
+      "application": {
+        "en": "Air-cooled and water-cooled engine configurations.",
+        "zh-CN": "可询风冷或水冷发动机配置。"
+      },
+      "imageUrl": "/assets/catalog/m33.webp",
+      "imageSource": "Cropped equipment catalog photo"
+    },
+    {
+      "id": "M34",
+      "numbered": true,
+      "en": "Water-cooled Tandem Roller",
+      "zh-CN": "水冷座驾双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 2000,
+        "drumWidthMm": 1000,
+        "excitationForceKn": 40
+      },
+      "application": {
+        "en": "Water-cooled engine, rated at 11.5 kW.",
+        "zh-CN": "水冷发动机，功率 11.5 kW。"
+      },
+      "aliases": [
+        "water cooled road roller",
+        "双轮座驾压路机"
+      ],
+      "imageUrl": "/assets/catalog/m34.webp",
+      "imageSource": "Cropped equipment catalog photo"
+    },
+    {
+      "id": "M35",
+      "numbered": true,
+      "en": "Fully Hydraulic Tandem Rollers",
+      "zh-CN": "全液压双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 2000,
+        "drumWidthMm": 1000,
+        "excitationForceKn": 40
+      },
+      "aliases": [
+        "full hydraulic double drum road roller",
+        "all hydraulic vibratory roller",
+        "全液压双轮"
+      ],
+      "imageUrl": "/assets/catalog/m35.webp",
+      "imageSource": "Cropped equipment catalog photo"
+    },
+    {
+      "id": "M36",
+      "numbered": true,
+      "variantOf": "M35",
+      "en": "2.5 t Fully Hydraulic Tandem Roller",
+      "zh-CN": "2.5 吨全液压双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 2500,
+        "drumWidthMm": 1100,
+        "excitationForceKn": 50
+      }
+    },
+    {
+      "id": "M37",
+      "numbered": true,
+      "variantOf": "M35",
+      "en": "3 t Fully Hydraulic Tandem Roller",
+      "zh-CN": "3 吨全液压双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 3000,
+        "drumWidthMm": 1100,
+        "excitationForceKn": 60
+      }
+    },
+    {
+      "id": "M38",
+      "numbered": true,
+      "variantOf": "M35",
+      "en": "3.5 t Fully Hydraulic Tandem Roller",
+      "zh-CN": "3.5 吨全液压双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 3500,
+        "drumWidthMm": 1200,
+        "excitationForceKn": 70
+      }
+    },
+    {
+      "id": "M39",
+      "numbered": true,
+      "en": "Wide-drum Tandem Roller",
+      "zh-CN": "宽钢轮座驾双钢轮压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 3000,
+        "drumWidthMm": 1200,
+        "excitationForceKn": 60
+      },
+      "application": {
+        "en": "Hydraulic vibration.",
+        "zh-CN": "液压振动。"
+      },
+      "aliases": [
+        "wide double drum roller",
+        "振动压路机"
+      ],
+      "imageUrl": "/assets/catalog/m39.webp",
+      "imageSource": "Cropped equipment catalog photo"
+    },
+    {
+      "id": "M40",
+      "numbered": true,
+      "en": "Steel Drum and Rubber Tire Combination Roller",
+      "zh-CN": "钢轮胶轮组合压路机",
+      "group": "rollers",
+      "travel": "wheeled",
+      "rollerSpecs": {
+        "operatingWeightKg": 3500,
+        "drumWidthMm": 1200,
+        "excitationForceKn": 55
+      },
+      "application": {
+        "en": "Front steel drum, rear pneumatic tires and fully hydraulic transmission.",
+        "zh-CN": "前钢轮、后胶轮，全液压传动。"
+      },
+      "aliases": [
+        "combo asphalt roller",
+        "pneumatic tire combination roller",
+        "胶轮复合压路机",
+        "轮胎式组合压路机"
+      ],
+      "imageUrl": "/assets/catalog/m40.webp",
+      "imageSource": "Cropped equipment catalog photo"
     }
   ],
   "attachments": [

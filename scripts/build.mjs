@@ -16,6 +16,7 @@ const listedEntries = entries.filter((item) => !item.archived && !item.variantOf
 const itemsById = new Map(entries.map((item) => [item.id, item]));
 const variantsByParent = new Map();
 const forkliftGroups = new Set(['electric-forklifts', 'internal-combustion-forklifts', 'warehouse-equipment']);
+const rollerSpecUnits = { operatingWeightKg: 'kg', drumWidthMm: 'mm', excitationForceKn: 'kN' };
 const localCatalogImage = /^\/assets\/catalog\/[a-z0-9-]+\.(?:avif|jpe?g|png|webp)$/;
 if (itemsById.size !== entries.length || entries.some((item) =>
   !/^[MAS]\d{2}$/.test(item.id) || !item.en?.trim() || !item['zh-CN']?.trim() || !groups[item.group])) {
@@ -210,9 +211,18 @@ function catalogSearch(locale, t, page, searchableItems) {
   const results = searchableItems.map((item) => {
     const group = groups[item.group];
     const options = [item, ...(variantsByParent.get(item.id) ?? [])];
-    const optionTerms = options.flatMap((option) => [option.en, option['zh-CN'], option.id,
-      content.en.purchase.batteryLabels[option.battery], content['zh-CN'].purchase.batteryLabels[option.battery],
-      ...(option.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨'])]);
+    const optionTerms = options.flatMap((option) => {
+      const tiers = (option.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨']);
+      const roller = option.rollerSpecs;
+      const rollerTerms = roller ? [
+        roller.operatingWeightKg + ' kg', roller.operatingWeightKg.toLocaleString('en') + ' kg',
+        roller.operatingWeightKg / 1000 + ' t', roller.operatingWeightKg / 1000 + ' 吨',
+        roller.drumWidthMm + ' mm', roller.drumWidthMm.toLocaleString('en') + ' mm', roller.drumWidthMm + ' 毫米'
+      ] : [];
+      return [option.en, option['zh-CN'], option.id,
+        content.en.purchase.batteryLabels[option.battery], content['zh-CN'].purchase.batteryLabels[option.battery],
+        ...tiers, ...rollerTerms];
+    });
     const collection = forkliftGroups.has(item.group)
       ? [content.en.equipment.forkliftCollection, content['zh-CN'].equipment.forkliftCollection]
       : [];
@@ -289,7 +299,11 @@ function itemDetails(t, locale, item) {
     : '';
   const battery = item.battery ? '<p>' + escapeHtml(t.purchase.batteryLabels[item.battery]) + '</p>' : '';
   const application = item.application ? '<p>' + escapeHtml(item.application[locale]) + '</p>' : '';
-  return code + capacity + battery + application;
+  const roller = item.rollerSpecs ? '<p>' + Object.entries(rollerSpecUnits).map(([key, unit]) =>
+    '<strong>' + t.purchase.rollerSpecs[key] + '</strong> ' +
+    escapeHtml(item.rollerSpecs[key].toLocaleString(locale)) + ' ' + unit
+  ).join(' · ') + '</p>' : '';
+  return code + capacity + battery + roller + application;
 }
 
 function catalogImage(locale, item, lazy = false) {
