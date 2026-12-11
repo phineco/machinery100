@@ -12,25 +12,14 @@ const dist = join(root, 'dist');
 const catalog = JSON.parse(await readFile(new URL('../src/catalog.json', import.meta.url), 'utf8'));
 const groups = JSON.parse(await readFile(new URL('../src/catalog-groups.json', import.meta.url), 'utf8'));
 const entries = Object.entries(catalog).flatMap(([type, items]) => items.map((item) => ({ ...item, type })));
-const listedEntries = entries.filter((item) => !item.archived && !item.variantOf);
+const listedEntries = entries.filter((item) => !item.archived);
 const itemsById = new Map(entries.map((item) => [item.id, item]));
-const variantsByParent = new Map();
 const forkliftGroups = new Set(['electric-forklifts', 'internal-combustion-forklifts', 'warehouse-equipment']);
 const rollerSpecUnits = { operatingWeightKg: 'kg', drumWidthMm: 'mm', excitationForceKn: 'kN' };
 const localCatalogImage = /^\/assets\/catalog\/[a-z0-9-]+\.(?:avif|jpe?g|png|webp)$/;
 if (itemsById.size !== entries.length || entries.some((item) =>
   !/^[MAS]\d{2}$/.test(item.id) || !item.en?.trim() || !item['zh-CN']?.trim() || !groups[item.group])) {
   throw new Error('Catalog entries must have unique IDs, bilingual names and a valid group');
-}
-for (const variant of entries.filter((item) => item.variantOf)) {
-  const parent = itemsById.get(variant.variantOf);
-  if (!parent?.numbered || parent.variantOf || parent.archived || !variant.numbered ||
-      variant.type !== parent.type || variant.group !== parent.group) {
-    throw new Error('Invalid catalog configuration ' + variant.id);
-  }
-  const options = variantsByParent.get(parent.id) ?? [];
-  options.push(variant);
-  variantsByParent.set(parent.id, options);
 }
 for (const { id, imageUrl } of entries) {
   if (imageUrl === undefined || localCatalogImage.test(imageUrl)) continue;
@@ -210,25 +199,20 @@ function catalogSearch(locale, t, page, searchableItems) {
   const isHome = page === 'home';
   const results = searchableItems.map((item) => {
     const group = groups[item.group];
-    const options = [item, ...(variantsByParent.get(item.id) ?? [])];
-    const optionTerms = options.flatMap((option) => {
-      const tiers = (option.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨']);
-      const roller = option.rollerSpecs;
-      const rollerTerms = roller ? [
-        roller.operatingWeightKg + ' kg', roller.operatingWeightKg.toLocaleString('en') + ' kg',
-        roller.operatingWeightKg / 1000 + ' t', roller.operatingWeightKg / 1000 + ' 吨',
-        roller.drumWidthMm + ' mm', roller.drumWidthMm.toLocaleString('en') + ' mm', roller.drumWidthMm + ' 毫米'
-      ] : [];
-      return [option.en, option['zh-CN'], option.id,
-        content.en.purchase.batteryLabels[option.battery], content['zh-CN'].purchase.batteryLabels[option.battery],
-        ...tiers, ...rollerTerms];
-    });
+    const capacities = (item.ratedCapacities ?? []).flatMap((value) => [value + ' t', value + ' ton', value + ' 吨']);
+    const roller = item.rollerSpecs;
+    const rollerTerms = roller ? [
+      roller.operatingWeightKg + ' kg', roller.operatingWeightKg.toLocaleString('en') + ' kg',
+      roller.operatingWeightKg / 1000 + ' t', roller.operatingWeightKg / 1000 + ' 吨',
+      roller.drumWidthMm + ' mm', roller.drumWidthMm.toLocaleString('en') + ' mm', roller.drumWidthMm + ' 毫米'
+    ] : [];
     const collection = forkliftGroups.has(item.group)
       ? [content.en.equipment.forkliftCollection, content['zh-CN'].equipment.forkliftCollection]
       : [];
-    const searchTerms = [item.partNumber, ...(item.aliases ?? []),
+    const searchTerms = [item.en, item['zh-CN'], item.id, item.partNumber, ...(item.aliases ?? []),
       ...(item.verifiedCrossReferences ?? []), ...(item.models ?? []), group.en, group['zh-CN'],
-      ...optionTerms, ...collection].filter(Boolean);
+      content.en.purchase.batteryLabels[item.battery], content['zh-CN'].purchase.batteryLabels[item.battery],
+      ...capacities, ...rollerTerms, ...collection].filter(Boolean);
     const href = isHome ? pathFor(locale, item.type) : '#' + item.id;
     return '<li data-search-id="' + item.id + '" data-search-terms="' + escapeHtml(JSON.stringify(searchTerms)) +
       '"><a href="' + href + '">' + escapeHtml(item[locale]) + '</a></li>';
@@ -284,12 +268,11 @@ function breadcrumb(locale, page) {
     ).join('<span aria-hidden="true"> / </span>') + '</nav>';
 }
 
-function itemActions(locale, item, distinguishCode = false) {
+function itemActions(locale, item) {
   const t = content[locale];
-  const suffix = distinguishCode ? ' ' + item.id : '';
-  return '<div class="button-row">' + button(quotePath(locale, item), t.request + suffix, 'outline') +
+  return '<div class="button-row">' + button(quotePath(locale, item), t.request, 'outline') +
     '<button type="button" class="button button--outline" data-add-quote="' + item.id + '" hidden>' +
-    t.purchase.add + suffix + '</button></div>';
+    t.purchase.add + '</button></div>';
 }
 
 function itemDetails(t, locale, item) {
@@ -330,17 +313,11 @@ function sourcing(locale, page, t) {
     const category = groups[item.group][locale];
     const title = escapeHtml(item[locale]);
     const heading = guide ? '<a class="text-link" href="' + itemPath(locale, item) + '">' + title + '</a>' : title;
-    const variants = variantsByParent.get(item.id);
-    const options = variants
-      ? [item, ...variants].map((option) => '<div class="catalog-quote-option"' +
-        (option.variantOf ? ' id="' + option.id + '"' : '') + '>' +
-        itemDetails(t, locale, option) + itemActions(locale, option, true) + '</div>').join('')
-      : itemDetails(t, locale, item) + itemActions(locale, item);
     return '<li id="' + item.id + '" tabindex="-1" data-group="' + item.group + '" data-travel="' + (item.travel ?? '') +
       '" data-weight-band="' + (item.weightBand ?? '') + '">' + catalogImage(locale, item, true) + '<div class="category-card">' +
       '<p>' + escapeHtml(category) + '</p><h2 class="heading-2 heading--card">' + heading + '</h2>' +
       (item.travel ? '<p>' + t.purchase.travelLabels[item.travel] + (item.weightBand ? ' · ' + item.weightBand + ' t' : '') + '</p>' : '') +
-      options + '</div></li>';
+      itemDetails(t, locale, item) + itemActions(locale, item) + '</div></li>';
   }).join('');
   return '<section class="section wrap catalog-page">' + breadcrumb(locale, page) +
     '<h1 class="heading-1">' + topic.title + '</h1><p class="catalog-intro">' + topic.description + '</p>' +

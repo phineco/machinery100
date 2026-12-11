@@ -217,13 +217,15 @@
     {
       "id": "M27",
       "numbered": true,
-      "variantOf": "M15",
       "en": "Lead-Acid Electric Pallet Truck",
       "zh-CN": "铅酸电动托盘搬运车",
       "group": "warehouse-equipment",
       "travel": "walk-behind",
       "battery": "lead-acid",
-      "ratedCapacities": [2, 3]
+      "ratedCapacities": [2, 3],
+      "aliases": ["electric pallet jack", "powered pallet truck", "铅酸电动地牛", "电动托盘车"],
+      "imageUrl": "/assets/catalog/m27.webp",
+      "imageSource": "Equipment catalog photo edited with OpenAI ImageGen"
     },
     {
       "id": "M16",
@@ -244,7 +246,6 @@
     {
       "id": "M28",
       "numbered": true,
-      "variantOf": "M16",
       "en": "Lead-Acid Walkie Electric Stacker",
       "zh-CN": "铅酸步行式电动堆垛车",
       "group": "warehouse-equipment",
@@ -254,7 +255,10 @@
       "application": {
         "en": "The 1.5 t catalog unit lists 1.6, 2, 2.5 and 3 m lift heights. A 48 V version can be quoted.",
         "zh-CN": "型录的 1.5 吨机型列示 1.6、2、2.5、3 米起升高度，可询 48 V 配置。"
-      }
+      },
+      "aliases": ["electric pallet stacker", "walk-behind stacker", "电动堆高车", "电动托盘堆垛车"],
+      "imageUrl": "/assets/catalog/m28.webp",
+      "imageSource": "Equipment catalog photo edited with OpenAI ImageGen"
     },
     {
       "id": "M18",
@@ -550,8 +554,8 @@
     {
       "id": "M35",
       "numbered": true,
-      "en": "Fully Hydraulic Tandem Rollers",
-      "zh-CN": "全液压双钢轮压路机",
+      "en": "2 t Fully Hydraulic Tandem Roller",
+      "zh-CN": "2 吨全液压双钢轮压路机",
       "group": "rollers",
       "travel": "wheeled",
       "rollerSpecs": {
@@ -570,7 +574,6 @@
     {
       "id": "M36",
       "numbered": true,
-      "variantOf": "M35",
       "en": "2.5 t Fully Hydraulic Tandem Roller",
       "zh-CN": "2.5 吨全液压双钢轮压路机",
       "group": "rollers",
@@ -579,12 +582,14 @@
         "operatingWeightKg": 2500,
         "drumWidthMm": 1100,
         "excitationForceKn": 50
-      }
+      },
+      "aliases": ["full hydraulic double drum road roller", "all hydraulic vibratory roller", "全液压双轮"],
+      "imageUrl": "/assets/catalog/m36.webp",
+      "imageSource": "Equipment catalog photo edited with OpenAI ImageGen"
     },
     {
       "id": "M37",
       "numbered": true,
-      "variantOf": "M35",
       "en": "3 t Fully Hydraulic Tandem Roller",
       "zh-CN": "3 吨全液压双钢轮压路机",
       "group": "rollers",
@@ -593,12 +598,14 @@
         "operatingWeightKg": 3000,
         "drumWidthMm": 1100,
         "excitationForceKn": 60
-      }
+      },
+      "aliases": ["full hydraulic double drum road roller", "all hydraulic vibratory roller", "全液压双轮"],
+      "imageUrl": "/assets/catalog/m37.webp",
+      "imageSource": "Cropped equipment catalog photo"
     },
     {
       "id": "M38",
       "numbered": true,
-      "variantOf": "M35",
       "en": "3.5 t Fully Hydraulic Tandem Roller",
       "zh-CN": "3.5 吨全液压双钢轮压路机",
       "group": "rollers",
@@ -607,7 +614,10 @@
         "operatingWeightKg": 3500,
         "drumWidthMm": 1200,
         "excitationForceKn": 70
-      }
+      },
+      "aliases": ["full hydraulic double drum road roller", "all hydraulic vibratory roller", "全液压双轮"],
+      "imageUrl": "/assets/catalog/m38.webp",
+      "imageSource": "Cropped equipment catalog photo"
     },
     {
       "id": "M39",
